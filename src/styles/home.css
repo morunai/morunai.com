@@ -127,7 +127,7 @@ footer .label { display: block; margin-bottom: 10px; }
 .lat-ruler button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .lat-mark { position: absolute; left: 0; top: 0; height: 0; opacity: 0; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .3s; }
 .lat-mark i { position: absolute; left: 80px; top: -1px; width: 50px; height: 2px; background: var(--accent); box-shadow: 0 0 10px rgb(91 140 255 / .7); }
-.lat-mark span { position: absolute; left: 92px; top: 5px; padding: 1px 4px; border-radius: 4px; background: rgb(9 9 11 / .85); font: 10px var(--mono); color: #ff7a7e; white-space: nowrap; }
+.lat-mark span { position: absolute; left: 92px; top: 5px; padding: 1px 4px; border-radius: 4px; background: rgb(9 9 11 / .85); font: 10px var(--mono); color: #9dbbff; white-space: nowrap; }
 @media (min-width: 1101px) { .hero > .hero-grid { padding-right: max(28px, calc(170px - (100vw - 1120px) / 2)); } }
 @media (max-width: 1100px) { .lat-ruler { display: none; } }
 @media (prefers-reduced-motion: reduce) { .lat-mark { transition: none; } }
