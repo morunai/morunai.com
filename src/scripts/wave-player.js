@@ -120,11 +120,11 @@
       if (!shapes) buildShapes();
       const px = (D() ? audio.currentTime / D() : 0) * w;
       const hx = hover >= 0 ? hover * w : -1;
-      band(0, px, 'rgb(59 108 235 / .48)', 'rgb(110 150 255 / .86)');                      // played: blue
+      band(0, px, 'rgb(47 95 240 / .78)', 'rgb(92 140 255 / 1)');                      // played: blue
       if (hx > px) band(px, hx, 'rgb(255 255 255 / .2)', 'rgb(255 255 255 / .4)');          // seek preview: lighter white
       band(Math.max(px, hx), w, 'rgb(255 255 255 / .1)', 'rgb(255 255 255 / .2)');           // still to come
       ctx.fillStyle = 'rgb(255 255 255 / .18)'; ctx.fillRect(0, shapes.mid, w, 1);          // zero line
-      if (px > 0) { ctx.fillStyle = 'rgb(90 135 255 / .95)'; ctx.fillRect(Math.round(px), 0, 2, h); }
+      if (px > 0) { ctx.fillStyle = 'rgb(120 165 255 / 1)'; ctx.fillRect(Math.round(px), 0, 2, h); }
       if (hx >= 0) { ctx.fillStyle = 'rgb(255 255 255 / .8)'; ctx.fillRect(Math.round(hx), 0, 1, h); }
       edgeFade();
     }
