@@ -161,24 +161,24 @@ function init(stage) {
     const lon = 104 + (calm.matches ? 0 : Math.sin(now / 5200) * 34), lat = 10;
     const cl = Math.cos(lon * RAD), sl = Math.sin(lon * RAD), cp = Math.cos(lat * RAD), sp = Math.sin(lat * RAD);
     const rim = ctx.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.3);
-    rim.addColorStop(0, 'rgb(229 72 77 / .28)'); rim.addColorStop(1, 'rgb(229 72 77 / 0)');
+    rim.addColorStop(0, 'rgb(91 140 255 / .28)'); rim.addColorStop(1, 'rgb(91 140 255 / 0)');
     ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R * 1.3, 0, Math.PI * 2); ctx.fill();
     const body = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .05, cx, cy, R);
     body.addColorStop(0, 'rgb(34 34 40)'); body.addColorStop(1, 'rgb(10 10 13)');
     ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
     dots(globe, () => 1, Math.max(.7, Math.min(1.3, 4.2 * RAD * R * .28)), cl, sl, cp, sp, R, cx, cy);
-    for (const p of places) if (p !== home) arc(home.v, p.v, 1, cl, sl, cp, sp, R, cx, cy, 'rgb(229 72 77 / .45)', .8);
+    for (const p of places) if (p !== home) arc(home.v, p.v, 1, cl, sl, cp, sp, R, cx, cy, 'rgb(91 140 255 / .45)', .8);
     const o = [0, 0, 0];
     for (const p of places) {
       project(p.v[0], p.v[1], p.v[2], cl, sl, cp, sp, R, cx, cy, o);
       if (o[2] <= 0) continue;
       if (p === home && !calm.matches) {
         const ph = (now / 1700) % 1;
-        ctx.strokeStyle = `rgb(229 72 77 / ${(1 - ph) * .8})`; ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgb(91 140 255 / ${(1 - ph) * .8})`; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(o[0], o[1], 2 + ph * 11, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.fillStyle = p === home ? '#ff5a5f' : 'rgb(229 72 77 / .9)';
-      ctx.shadowColor = 'rgb(229 72 77 / .9)'; ctx.shadowBlur = p === home ? 8 : 3;
+      ctx.fillStyle = p === home ? '#7aa2ff' : 'rgb(91 140 255 / .9)';
+      ctx.shadowColor = 'rgb(91 140 255 / .9)'; ctx.shadowBlur = p === home ? 8 : 3;
       ctx.beginPath(); ctx.arc(o[0], o[1], p === home ? 2.4 : 1.4, 0, Math.PI * 2); ctx.fill();
       ctx.shadowBlur = 0;
     }
@@ -211,9 +211,9 @@ function init(stage) {
     const vlon = view.lon - lean.x * 6, vlat = view.lat + lean.y * 4;
     const cl = Math.cos(vlon * RAD), sl = Math.sin(vlon * RAD), cp = Math.cos(vlat * RAD), sp = Math.sin(vlat * RAD);
 
-    // Body and a soft red rim so the globe reads as a sphere when zoomed out.
+    // Body and a soft accent rim so the globe reads as a sphere when zoomed out.
     const rim = ctx.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.22);
-    rim.addColorStop(0, 'rgb(229 72 77 / .16)'); rim.addColorStop(1, 'rgb(229 72 77 / 0)');
+    rim.addColorStop(0, 'rgb(91 140 255 / .16)'); rim.addColorStop(1, 'rgb(91 140 255 / 0)');
     ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2); ctx.fill();
     const body = ctx.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R);
     body.addColorStop(0, 'rgb(28 28 34 / .9)'); body.addColorStop(1, 'rgb(12 12 15 / .95)');
@@ -229,13 +229,13 @@ function init(stage) {
     for (let i = 0; i < places.length; i++) {
       const p = places[i];
       if (p === home) continue;
-      arc(home.v, p.v, 1, cl, sl, cp, sp, R, cx, cy, 'rgb(229 72 77 / .22)', 1);
+      arc(home.v, p.v, 1, cl, sl, cp, sp, R, cx, cy, 'rgb(91 140 255 / .22)', 1);
     }
     const cur = places[idx];
     if (cur && cur !== home) {
       const t = calm.matches ? 1 : Math.min(1, (now - arcStart) / 1400);
       const e = 1 - Math.pow(1 - t, 3);
-      const headPt = arc(home.v, cur.v, e, cl, sl, cp, sp, R, cx, cy, 'rgb(229 72 77 / .95)', 1.8);
+      const headPt = arc(home.v, cur.v, e, cl, sl, cp, sp, R, cx, cy, 'rgb(91 140 255 / .95)', 1.8);
       if (headPt && t < 1) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(headPt[0], headPt[1], 2.4, 0, Math.PI * 2); ctx.fill(); }
     }
 
@@ -248,12 +248,12 @@ function init(stage) {
       if (on && !calm.matches) {
         for (let r = 0; r < 2; r++) {
           const ph = ((now / 1600) + r / 2) % 1;
-          ctx.strokeStyle = `rgb(229 72 77 / ${(1 - ph) * .7})`; ctx.lineWidth = 1.2;
+          ctx.strokeStyle = `rgb(91 140 255 / ${(1 - ph) * .7})`; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.arc(o[0], o[1], 4 + ph * 22, 0, Math.PI * 2); ctx.stroke();
         }
       }
-      ctx.fillStyle = on ? '#ff5a5f' : 'rgb(229 72 77 / .85)';
-      ctx.shadowColor = 'rgb(229 72 77 / .9)'; ctx.shadowBlur = on ? 14 : 6;
+      ctx.fillStyle = on ? '#7aa2ff' : 'rgb(91 140 255 / .85)';
+      ctx.shadowColor = 'rgb(91 140 255 / .9)'; ctx.shadowBlur = on ? 14 : 6;
       ctx.beginPath(); ctx.arc(o[0], o[1], on ? 4.2 : 2.8, 0, Math.PI * 2); ctx.fill();
       ctx.shadowBlur = 0;
       if (on) {

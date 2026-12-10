@@ -53,7 +53,7 @@ if (cv) {
           if (band > 0) { a += band * fade * (0.8 + 0.25 * over); r += band * fade * 1.4; red = Math.max(red, band * fade); }
         }
         a = Math.min(1, a);
-        ctx.fillStyle = red > 0.05 ? `rgba(${Math.round(230 - 1 * red)}, ${Math.round(237 - 165 * red)}, ${Math.round(243 - 166 * red)}, ${a.toFixed(3)})` : `rgba(230, 237, 243, ${a.toFixed(3)})`;
+        ctx.fillStyle = red > 0.05 ? `rgba(${Math.round(230 - 139 * red)}, ${Math.round(237 - 97 * red)}, ${Math.round(243 + 12 * red)}, ${a.toFixed(3)})` : `rgba(230, 237, 243, ${a.toFixed(3)})`;
         ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.fill();
       }
     }

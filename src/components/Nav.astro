@@ -8,7 +8,7 @@ const { current } = Astro.props;
 <nav id="nav" aria-label="Main navigation">
   <div class="wrap">
     <a class="logo" href="/" aria-label="moru. home">
-      <svg viewBox="-6 40 480 120" role="img" aria-label="moru."><g fill="none" stroke="#E6EDF3" stroke-width="26"><path d="M13 150V50M13 90A27 27 0 0 1 67 90V150M67 90A27 27 0 0 1 121 90V150"/><circle cx="202" cy="100" r="37"/><path d="M283 150V50M283 90A27 27 0 0 1 310 63H324"/><path d="M353 50V110A27 27 0 0 0 407 110M407 50V150"/></g><circle cx="452" cy="133" r="17" fill="#E5484D"/></svg>
+      <svg viewBox="-6 40 480 120" role="img" aria-label="moru."><g fill="none" stroke="#E6EDF3" stroke-width="26"><path d="M13 150V50M13 90A27 27 0 0 1 67 90V150M67 90A27 27 0 0 1 121 90V150"/><circle cx="202" cy="100" r="37"/><path d="M283 150V50M283 90A27 27 0 0 1 310 63H324"/><path d="M353 50V110A27 27 0 0 0 407 110M407 50V150"/></g><circle cx="452" cy="133" r="17" fill="#5B8CFF"/></svg>
     </a>
     <div class="links">
       {navLinks.map((l) => <a href={l.href} aria-current={l.key === current ? 'page' : undefined}>{l.label}</a>)}

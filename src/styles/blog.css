@@ -10,5 +10,5 @@
 .blog-footer p { margin: 0; }
 .blog-footer a { color: var(--muted); text-decoration: none; }
 .blog-footer a:hover { color: var(--text); }
-.blog-footer a:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+.blog-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 @media (max-width: 560px) { .blog-page { padding-top: 32px; padding-bottom: 56px; } .blog-page .back-home { margin-bottom: 38px; } }

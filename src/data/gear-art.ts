@@ -11,7 +11,7 @@ function keyboard(): string {
   return keys + key(4, 3, 36.6);
 }
 
-// Line art for the gear cards. Strokes come from the card (currentColor); .ac marks the red accent.
+// Line art for the gear cards. Strokes come from the card (currentColor); .ac marks the accent colour.
 
 export const gearArt: Record<string, { viewBox: string; body: string }> = {
   camera: {

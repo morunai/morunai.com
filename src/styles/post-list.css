@@ -8,21 +8,21 @@
 .blog-list > li { border-bottom: 1px solid var(--edge); }
 .blog-link { display: grid; grid-template-columns: 112px minmax(0, 1fr) 20px; align-items: baseline; gap: 24px; padding: 24px 10px; text-decoration: none; border-radius: 8px; transition: background .2s; }
 .blog-link:hover { background: var(--card); }
-.blog-link:focus-visible, .blog-source:focus-visible, .blog-all:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+.blog-link:focus-visible, .blog-source:focus-visible, .blog-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .blog-link time { font: 12px/1.6 var(--mono); color: var(--faint); white-space: nowrap; }
 .blog-title { display: block; margin: 0; font-size: 19px; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .blog-publisher { display: block; margin-top: 7px; color: var(--muted); font: 11px/1.6 var(--mono); }
 .blog-arrow { color: var(--faint); transition: color .2s, transform .2s; }
-.blog-link:hover .blog-arrow { color: var(--red); transform: translate(2px, -2px); }
+.blog-link:hover .blog-arrow { color: var(--accent); transform: translate(2px, -2px); }
 .blog-all { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 8px 0; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
-.blog-all span { color: var(--red); transition: transform .2s; }
+.blog-all span { color: var(--accent); transition: transform .2s; }
 .blog-all:hover span { transform: translateX(3px); }
 .blog-filters { margin-bottom: 24px; gap: 8px; flex-wrap: wrap; }
 .blog-filters:not([hidden]) { display: flex; }
 .blog-filter { min-height: 40px; padding: 8px 15px; border: 1px solid var(--edge2); border-radius: 999px; background: transparent; color: var(--muted); font: 500 13px/1.4 var(--sans); cursor: pointer; }
 .blog-filter:hover { background: var(--card); color: var(--text); }
-.blog-filter[aria-pressed="true"] { background: var(--red-dim); border-color: var(--red); color: var(--text); }
-.blog-filter:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.blog-filter[aria-pressed="true"] { background: var(--accent-dim); border-color: var(--accent); color: var(--text); }
+.blog-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 560px) {
   .blog-link { grid-template-columns: minmax(0, 1fr) 20px; gap: 8px 14px; padding: 22px 4px; }
   .blog-link time { grid-column: 1; }

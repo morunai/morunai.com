@@ -1,4 +1,4 @@
-// Latitude ruler: every place sits at its real latitude on a vertical scale. A red mark follows the globe tour;
+// Latitude ruler: every place sits at its real latitude on a vertical scale. An accent mark follows the globe tour;
 // clicking a name flies the globe there. Labels that would collide are spread apart with a leader to their tick.
 (() => {
   const el = document.querySelector('.lat-ruler');

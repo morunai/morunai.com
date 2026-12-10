@@ -1,8 +1,5 @@
 /* Gear page: intro and desk photo with a waveform player, then the kit as bento cards.
    Same 1120px column as the nav and footer, so every edge lines up. */
-
-/* This page uses the blue of the song on its player instead of the site red. --red is the accent token everywhere. */
-:root { --red: #5b8cff; --red-dim: rgb(91 140 255 / .14); --accent-rgb: 91 140 255; }
 body { position: relative; overflow-x: clip; }
 .grain { mix-blend-mode: normal; opacity: .035; } /* a blended grain over the live field cost too much GPU */
 
@@ -18,7 +15,7 @@ body { position: relative; overflow-x: clip; }
 .workspace-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "head photo"; align-items: center; column-gap: 56px; }
 .workspace-header { grid-area: head; position: relative; z-index: 1; pointer-events: none; } /* clicks fall through to the waveform */
 .workspace-header h1 { margin: 14px 0 16px; font-size: clamp(46px, 6vw, 76px); line-height: 1; letter-spacing: -.05em; }
-.workspace-header h1 .dot { color: var(--red); }
+.workspace-header h1 .dot { color: var(--accent); }
 .workspace-lede { margin: 0; max-width: 30ch; color: #b2b9c3; font-size: 18px; }
 
 .ws-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; width: fit-content; margin: 30px 0 0; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; overflow: hidden; background: rgb(12 12 15 / .82); }
@@ -40,7 +37,7 @@ body { position: relative; overflow-x: clip; }
   background: rgb(0 0 0 / .25); color: #fff; border: 1.5px solid rgb(255 255 255 / .85); transition: transform .2s cubic-bezier(.22,1,.36,1), background .4s, border-color .4s, box-shadow .4s; }
 .wp-play:hover { background: rgb(255 255 255 / .12); transform: scale(1.06); }
 .wp-play:active { transform: scale(.94); }
-.wp-play:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.wp-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wp-play svg { width: 20px; height: 20px; }
 .wp-play .i-pause, .wave-player.playing .wp-play .i-play { display: none; }
 .wave-player.playing .wp-play .i-pause { display: block; }
@@ -80,14 +77,14 @@ body { position: relative; overflow-x: clip; }
 .gear-art { flex: none; align-self: flex-start; width: auto; max-width: 100%; height: 64px; color: rgb(214 222 232 / .72); margin: 4px 0 6px; transition: transform .5s cubic-bezier(.22,1,.36,1), color .3s; }
 .b-big .gear-art { height: 176px; margin-bottom: auto; }
 .gear-art * { vector-effect: non-scaling-stroke; }
-.gear-art .ac { stroke: var(--red); color: var(--red); }
+.gear-art .ac { stroke: var(--accent); color: var(--accent); }
 .bento-cell:hover .gear-art { transform: translateY(-4px) scale(1.04); color: var(--text); }
 .gear-entry { position: relative; z-index: 3; display: grid; gap: 4px; }
 .gear-entry.sub { padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .07); }
-.gear-kind { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.gear-kind { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .gear-name { color: var(--text); font-size: 17px; line-height: 1.45; font-weight: 650; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration: none; text-underline-offset: 4px; }
 .gear-name:hover { text-decoration: underline; }
-.gear-name:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.gear-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .b-big .gear-name { font-size: 20px; }
 .gear-external { color: var(--faint); font-size: 12px; font-weight: 400; }
 .chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
@@ -98,7 +95,7 @@ body { position: relative; overflow-x: clip; }
 .workspace-footer p { margin: 0; }
 .workspace-footer a { color: var(--muted); text-decoration: none; }
 .workspace-footer a:hover { color: var(--text); }
-.workspace-footer a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.workspace-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 @media (max-width: 980px) {
   .workspace-layout { grid-template-columns: 1fr; grid-template-areas: "head" "photo"; row-gap: 36px; }
