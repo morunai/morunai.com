@@ -64,8 +64,12 @@ function init(stage) {
     const [a, b] = (stage.dataset.focus || '').split(',').map((q) => q && document.querySelector(q));
     if (!a || !b) { focusPt = null; return; }
     const s = stage.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-    if (!ra.width || !rb.width) { focusPt = null; return; }
-    focusPt = { x: (ra.left + ra.right) / 2 - s.left - 30, y: (ra.bottom + rb.top) / 2 - s.top };
+    if (!ra.width) { focusPt = null; return; }
+    // Small screens hide the second card: the place then sits in the free space right of the places card,
+    // or just above it when there is no room beside it.
+    focusPt = rb.width ? { x: (ra.left + ra.right) / 2 - s.left - 30, y: (ra.bottom + rb.top) / 2 - s.top }
+      : s.right - ra.right > 220 ? { x: (ra.right + s.right) / 2 - s.left, y: (ra.top + ra.bottom) / 2 - s.top }
+      : { x: ra.left + ra.width * .72 - s.left, y: ra.top - s.top - 70 };
   }
   function resize() {
     if (hero) measureFocus();
@@ -197,11 +201,11 @@ function init(stage) {
     ctx.clearRect(0, 0, w, h);
     // Hero: a big planet rising from the bottom right, leaning a little toward the cursor.
     const narrow = hero && w < 700;
-    const base = hero ? (narrow ? h * .5 : Math.max(h * .62, w * .36)) : Math.min(w, h) * .4, R = base * view.zoom;
+    const base = hero ? (narrow ? Math.min(w * .95, h * .5) : Math.max(h * .62, w * .36)) : Math.min(w, h) * .4, R = base * view.zoom;
     let cx = hero ? w * (narrow ? .92 : .74) : w * .5, cy = hero ? h * (narrow ? .84 : .66) : h * (w < 600 ? .36 : .44);
-    // Hero on wide screens: put the current place in the gap between the two cards. The place sits 15 degrees
+    // Hero: put the current place in the gap between the two cards (or above the one card on small screens). The place sits 15 degrees
     // above the globe's centre (see go), so the centre goes that far below the gap.
-    if (hero && !narrow && focusPt) { cx = focusPt.x; cy = focusPt.y + R * Math.sin(15 * RAD); }
+    if (hero && focusPt) { cx = focusPt.x; cy = focusPt.y + R * Math.sin(15 * RAD); }
     if (hero) stage.globeCircle = { x: cx, y: cy, r: R }; // read by the hero dot field to fade its grid over the globe
     lean.x += (lean.tx - lean.x) * .06; lean.y += (lean.ty - lean.y) * .06;
     const vlon = view.lon - lean.x * 6, vlat = view.lat + lean.y * 4;

@@ -31,6 +31,10 @@ export const gearArt: Record<string, { viewBox: string; body: string }> = {
     body: "<rect x=\"20\" y=\"6\" width=\"70\" height=\"42\" rx=\"3\"/><path d=\"M8 52h94l-5 6H13z\"/><path d=\"M48 52h14\" opacity=\".4\"/><path d=\"M50 9h10\" class=\"ac\"/>",
   },
   keyboard: { viewBox: "0 0 124 52", body: keyboard() },
+  speakers: {
+    viewBox: "0 0 96 64",
+    body: "<rect x=\"8\" y=\"6\" width=\"34\" height=\"54\" rx=\"4\"/><circle cx=\"25\" cy=\"19\" r=\"5\" class=\"ac\"/><circle cx=\"25\" cy=\"41\" r=\"11\"/><circle cx=\"25\" cy=\"41\" r=\"3.5\" opacity=\".5\"/><rect x=\"54\" y=\"6\" width=\"34\" height=\"54\" rx=\"4\"/><circle cx=\"71\" cy=\"19\" r=\"5\"/><circle cx=\"71\" cy=\"41\" r=\"11\"/><circle cx=\"71\" cy=\"41\" r=\"3.5\" opacity=\".5\"/>",
+  },
   mouse: {
     viewBox: "0 0 64 70",
     body: "<rect x=\"18\" y=\"6\" width=\"28\" height=\"56\" rx=\"14\"/><path d=\"M32 6v20\"/><rect x=\"29.5\" y=\"12\" width=\"5\" height=\"8\" rx=\"2.5\" class=\"ac\"/>",
@@ -51,9 +55,13 @@ export const gearArt: Record<string, { viewBox: string; body: string }> = {
     viewBox: "0 0 64 76",
     body: "<rect x=\"16\" y=\"4\" width=\"32\" height=\"66\" rx=\"8\"/><rect x=\"20\" y=\"9\" width=\"13\" height=\"13\" rx=\"4\"/><circle cx=\"24.5\" cy=\"13.5\" r=\"2\"/><circle cx=\"28.5\" cy=\"18\" r=\"2\"/><rect x=\"36\" y=\"9\" width=\"8\" height=\"3\" rx=\"1.5\" opacity=\".5\"/><path d=\"M28 64h8\" class=\"ac\"/>",
   },
+  powerbank: {
+    viewBox: "0 0 64 76",
+    body: "<rect x=\"16\" y=\"8\" width=\"32\" height=\"62\" rx=\"7\"/><path d=\"M25 4h5M34 4h5\" opacity=\".6\"/><rect x=\"23\" y=\"40\" width=\"18\" height=\"5\" rx=\"1.5\" opacity=\".35\"/><rect x=\"23\" y=\"48\" width=\"18\" height=\"5\" rx=\"1.5\" opacity=\".35\"/><rect x=\"23\" y=\"56\" width=\"18\" height=\"5\" rx=\"1.5\" class=\"ac\"/><path d=\"M33 16l-5 9h6l-5 9\"/>",
+  },
   desk: {
-    viewBox: "0 0 120 70",
-    body: "<rect x=\"6\" y=\"14\" width=\"108\" height=\"8\" rx=\"2\"/><rect x=\"22\" y=\"22\" width=\"7\" height=\"34\"/><rect x=\"91\" y=\"22\" width=\"7\" height=\"34\"/><path d=\"M14 58h22M84 58h22\"/><path d=\"M60 30v18M55 35l5-5 5 5M55 43l5 5 5-5\" class=\"ac\"/>",
+    viewBox: "0 0 156 70",
+    body: "<rect x=\"6\" y=\"14\" width=\"96\" height=\"8\" rx=\"2\"/><rect x=\"20\" y=\"22\" width=\"7\" height=\"34\"/><rect x=\"81\" y=\"22\" width=\"7\" height=\"34\"/><path d=\"M12 58h22M74 58h22\"/><path d=\"M54 30v18M49 35l5-5 5 5M49 43l5 5 5-5\" class=\"ac\"/><rect x=\"126\" y=\"4\" width=\"16\" height=\"6\" rx=\"3\"/><rect x=\"122\" y=\"13\" width=\"24\" height=\"26\" rx=\"6\"/><path d=\"M114 43h34M134 39v4M134 43v12M120 59l14-4 14 4M114 30v9h6\"/><circle cx=\"120\" cy=\"62\" r=\"2\"/><circle cx=\"148\" cy=\"62\" r=\"2\"/>",
   },
   lamp: {
     viewBox: "0 0 100 70",

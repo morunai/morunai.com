@@ -1,5 +1,5 @@
 // Page background: the homepage's dot-matrix funnel (after Dotspeed), fixed behind the whole page.
-// The grid is pulled into a dark well around the cursor and red pulses sweep outward from it.
+// The grid is pulled into a dark well around the cursor and blue pulses sweep outward from it.
 // Idle, the well drifts on its own. Pauses when the tab is hidden; static with reduced motion.
 (() => {
   const cv = document.querySelector('.page-field');
@@ -23,7 +23,7 @@
   // Dots are grouped by brightness and each group is filled once: a dozen fills a frame instead of thousands.
   const LEVELS = 8;
   const white = Array.from({ length: LEVELS }, (_, i) => `rgba(230, 237, 243, ${((i + 1) / LEVELS * 0.62).toFixed(3)})`);
-  const reds = Array.from({ length: 4 }, (_, i) => `rgba(229, ${Math.round(150 - i * 25)}, ${Math.round(152 - i * 25)}, ${(0.35 + i * 0.17).toFixed(2)})`);
+  const reds = Array.from({ length: 4 }, (_, i) => `rgba(${95 - i * 12}, ${140 - i * 20}, 255, ${(0.35 + i * 0.17).toFixed(2)})`); // blue pulses: the Gear accent
   function draw(now) {
     const t = now / 1000;
     const idle = { x: w * (0.7 + 0.12 * Math.sin(t * 0.21)), y: h * (0.5 + 0.18 * Math.cos(t * 0.17)) };

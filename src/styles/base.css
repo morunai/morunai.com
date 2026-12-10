@@ -1,7 +1,7 @@
 /* Shared by every page: colour tokens, type, the nav and buttons. */
 :root {
   --bg: #09090b; --card: #111114; --card2: #16161a; --edge: #222228; --edge2: #2d2d35;
-  --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --red: #e5484d; --red-dim: rgb(229 72 77 / .14);
+  --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --red: #e5484d; --red-dim: rgb(229 72 77 / .14); --accent-rgb: 229 72 77;
   --sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

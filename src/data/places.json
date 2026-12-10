@@ -1,111 +1,20 @@
 [
-  {
-    "name": "Hà Nội",
-    "lat": 21.03,
-    "lon": 105.85,
-    "sub": "Vietnam · 21.03°N 105.85°E"
-  },
-  {
-    "name": "Sa Pa",
-    "lat": 22.34,
-    "lon": 103.84,
-    "sub": "Vietnam · 22.34°N 103.84°E"
-  },
-  {
-    "name": "Thái Bình",
-    "lat": 20.45,
-    "lon": 106.34,
-    "sub": "Vietnam · 20.45°N 106.34°E"
-  },
-  {
-    "name": "Ninh Bình",
-    "lat": 20.25,
-    "lon": 105.97,
-    "sub": "Vietnam · 20.25°N 105.97°E"
-  },
-  {
-    "name": "Quảng Bình",
-    "lat": 17.47,
-    "lon": 106.62,
-    "sub": "Vietnam · 17.47°N 106.62°E"
-  },
-  {
-    "name": "Quảng Trị",
-    "lat": 16.75,
-    "lon": 107.19,
-    "sub": "Vietnam · 16.75°N 107.19°E"
-  },
-  {
-    "name": "Huế",
-    "lat": 16.46,
-    "lon": 107.59,
-    "sub": "Vietnam · 16.46°N 107.59°E"
-  },
-  {
-    "name": "Đà Nẵng",
-    "lat": 16.05,
-    "lon": 108.2,
-    "sub": "Vietnam · Where I work",
-    "home": true
-  },
-  {
-    "name": "Quảng Nam",
-    "lat": 15.57,
-    "lon": 108.47,
-    "sub": "Vietnam · Hometown"
-  },
-  {
-    "name": "Quảng Ngãi",
-    "lat": 15.12,
-    "lon": 108.8,
-    "sub": "Vietnam · 15.12°N 108.80°E"
-  },
-  {
-    "name": "Măng Đen",
-    "lat": 14.62,
-    "lon": 108.27,
-    "sub": "Vietnam · 14.62°N 108.27°E"
-  },
-  {
-    "name": "Quy Nhơn",
-    "lat": 13.78,
-    "lon": 109.22,
-    "sub": "Vietnam · 13.78°N 109.22°E"
-  },
-  {
-    "name": "Nha Trang",
-    "lat": 12.24,
-    "lon": 109.19,
-    "sub": "Vietnam · 12.24°N 109.19°E"
-  },
-  {
-    "name": "Đắk Lắk",
-    "lat": 12.67,
-    "lon": 108.04,
-    "sub": "Vietnam · 12.67°N 108.04°E"
-  },
-  {
-    "name": "Sài Gòn",
-    "lat": 10.78,
-    "lon": 106.7,
-    "sub": "Vietnam · 10.78°N 106.70°E"
-  },
-  {
-    "name": "Thailand",
-    "lat": 13.75,
-    "lon": 100.5,
-    "sub": "Two trips"
-  },
-  {
-    "name": "Malaysia",
-    "lat": 3.14,
-    "lon": 101.69,
-    "sub": "Southeast Asia"
-  },
-  {
-    "name": "Singapore",
-    "lat": 1.35,
-    "lon": 103.82,
-    "sub": "Southeast Asia · 1.35°N 103.82°E"
-  }
+  {"name":"Hà Nội","country":"Vietnam","lat":21.03,"lon":105.85},
+  {"name":"Sa Pa","country":"Vietnam","lat":22.34,"lon":103.84},
+  {"name":"Thái Bình","country":"Vietnam","lat":20.45,"lon":106.34},
+  {"name":"Ninh Bình","country":"Vietnam","lat":20.25,"lon":105.97},
+  {"name":"Quảng Bình","country":"Vietnam","lat":17.47,"lon":106.62},
+  {"name":"Quảng Trị","country":"Vietnam","lat":16.75,"lon":107.19},
+  {"name":"Huế","country":"Vietnam","lat":16.46,"lon":107.59},
+  {"name":"Đà Nẵng","country":"Vietnam","lat":16.05,"lon":108.2,"home":true},
+  {"name":"Quảng Nam","country":"Vietnam","lat":15.57,"lon":108.47},
+  {"name":"Quảng Ngãi","country":"Vietnam","lat":15.12,"lon":108.8},
+  {"name":"Măng Đen","country":"Vietnam","lat":14.62,"lon":108.27},
+  {"name":"Quy Nhơn","country":"Vietnam","lat":13.78,"lon":109.22},
+  {"name":"Nha Trang","country":"Vietnam","lat":12.24,"lon":109.19},
+  {"name":"Đắk Lắk","country":"Vietnam","lat":12.67,"lon":108.04},
+  {"name":"Sài Gòn","country":"Vietnam","lat":10.78,"lon":106.7},
+  {"name":"Thailand","country":"Thailand","lat":13.75,"lon":100.5},
+  {"name":"Malaysia","country":"Malaysia","lat":3.14,"lon":101.69},
+  {"name":"Singapore","country":"Singapore","lat":1.35,"lon":103.82}
 ]

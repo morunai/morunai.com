@@ -9,9 +9,15 @@ import xp from '../../data/experience.json';
       <h2>Backend engineering for enterprise clients.</h2>
       <p>At Classmethod Danang, I develop and maintain e-commerce and identity systems for Japanese enterprise clients, from implementation to technical design and documentation.</p>
     </div>
+    <figure class="xp-cover reveal">
+      <img src="/assets/award-1600.webp" srcset="/assets/award-900.webp 900w, /assets/award-1600.webp 1600w" sizes="(max-width: 1240px) 100vw, 1200px" width="1600" height="1066" alt="On stage receiving the Ownership Responsibility Project Award" loading="lazy" decoding="async" />
+      <figcaption>
+        <h3>{xp.org}</h3>
+        <p>{xp.where}</p>
+      </figcaption>
+    </figure>
     <div class="exp2 reveal">
       <div class="xp">
-        <div class="org"><h3>{xp.org}</h3><p>{xp.where}</p></div>
         {xp.roles.map((role) => (
           <div class="role">
             <div class="when"><b>{role.title}</b><span>{role.when}</span></div>

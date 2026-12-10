@@ -85,7 +85,6 @@
         ]
       },
       {
-        "size": "wide",
         "art": "keyboard",
         "entries": [
           {
@@ -97,6 +96,21 @@
               "Aluminium case",
               "Hot-swappable",
               "USB-C / 2.4 GHz / Bluetooth"
+            ]
+          }
+        ]
+      },
+      {
+        "art": "speakers",
+        "entries": [
+          {
+            "kind": "Speakers",
+            "name": "Edifier R1380DB",
+            "url": "https://www.edifier.com/global/p/bookshelf-speakers/r1380db",
+            "specs": [
+              "2.0 bookshelf",
+              "21 W + 21 W RMS",
+              "Bluetooth / Optical / Coaxial / RCA"
             ]
           }
         ]
@@ -176,7 +190,31 @@
         ]
       },
       {
-        "size": "wide",
+        "art": "powerbank",
+        "entries": [
+          {
+            "kind": "Power bank",
+            "name": "CUKTECH No.15",
+            "url": "https://cellphones.com.vn/pin-sac-du-phong-cuktech-15-2c1a-20000mah-100w-pb200.html",
+            "specs": [
+              "20,000 mAh",
+              "100 W max",
+              "2 × USB-C + 1 × USB-A"
+            ]
+          },
+          {
+            "kind": "Wall charger",
+            "name": "Anker Zolo 140W",
+            "url": "https://anker.vn/products/sac-anker-zolo-140w-gan-b2697-co-man-hinh-led-3-usb-c-pd-pps-2-0",
+            "specs": [
+              "140 W GaN",
+              "3 × USB-C",
+              "LED display"
+            ]
+          }
+        ]
+      },
+      {
         "art": "desk",
         "entries": [
           {
@@ -187,6 +225,16 @@
               "160 × 60 cm",
               "Electric sit–stand desk",
               "Single motor"
+            ]
+          },
+          {
+            "kind": "Chair",
+            "name": "Sihoo M18",
+            "url": "https://sihoooffice.com/products/m18-ergonomic-chair",
+            "specs": [
+              "Mesh back",
+              "Adjustable headrest",
+              "Adjustable lumbar support"
             ]
           }
         ]

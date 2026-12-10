@@ -2,9 +2,12 @@
 // Hero: the places globe fills the background (scripts/globe.js), the dot field draws over it
 // (scripts/hero-field.js), and a latitude ruler lists every place on the right (scripts/lat-ruler.js).
 import Icon from '../Icon.astro';
-import places from '../../data/places.json';
+import placeList from '../../data/places.json';
 import { site } from '../../data/site';
 
+// Every place gets the same subtitle: country, then coordinates.
+const coord = (n: number, pos: string, neg: string) => `${Math.abs(n).toFixed(2)}°${n < 0 ? neg : pos}`;
+const places = placeList.map((p) => ({ ...p, sub: `${p.country} · ${coord(p.lat, 'N', 'S')} ${coord(p.lon, 'E', 'W')}` }));
 const first = places[0];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
