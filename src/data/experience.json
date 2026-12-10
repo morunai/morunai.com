@@ -1,0 +1,26 @@
+{
+  "org": "Classmethod Danang Co., Ltd.",
+  "where": "Da Nang, Vietnam · Aug 2023 to present",
+  "roles": [
+    {
+      "title": "Software Engineer",
+      "when": "Aug 2024 to present",
+      "items": [
+        ["E-commerce and identity backends", "Develop and maintain systems using Laravel, Magento, Auth0, AWS/GCP, MySQL, and Terraform."],
+        ["Cross-cloud PII encryption contributions", "Contributed to design and implementation with AWS KMS and Google Cloud KMS: envelope encryption, integrity checks, key rotation, and cost evaluation."],
+        ["Auth0 member platform changes", "Design and deliver user data migrations, batch processing, authentication flows, API integrations, and reliability improvements."],
+        ["Production investigation and observability", "Investigate application and cloud issues; improve observability with Datadog, CloudWatch, Auth0 event streams, metrics, and alarms."],
+        ["AI-assisted engineering workflows", "Design Claude Code and GitHub Actions workflows for cross-repository issue routing, automated implementation, draft PRs, AI review and fixes, and human approval gates."]
+      ]
+    },
+    {
+      "title": "Associate Software Engineer",
+      "when": "Aug 2023 to Aug 2024",
+      "items": [
+        ["Magento backend development", "Developed and maintained promotion and coupon flows, APIs, and integrations for Japanese enterprise e-commerce systems to meet operational requirements."],
+        ["Authentication rewrite contributions", "Contributed to a PHP-to-Laravel rewrite and Auth0 integration while preserving existing authentication flows and compatibility with surrounding systems."],
+        ["Requirements and technical specifications", "Worked with Japanese-facing project teams to clarify business rules and turn e-commerce requirements into technical specifications and backend code."]
+      ]
+    }
+  ]
+}

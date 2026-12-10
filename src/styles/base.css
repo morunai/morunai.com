@@ -1,0 +1,54 @@
+/* Shared by every page: colour tokens, type, the nav and buttons. */
+:root {
+  --bg: #09090b; --card: #111114; --card2: #16161a; --edge: #222228; --edge2: #2d2d35;
+  --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --red: #e5484d; --red-dim: rgb(229 72 77 / .14);
+  --sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { margin: 0; background: transparent; color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.label { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.label b { color: var(--red); font-weight: 500; }
+h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.035em; margin: 14px 0 14px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Nav: the bottom border only shows once the page is scrolled. The current page gets a floating
+   red underline, so marking a link never changes the nav's height. */
+nav { position: sticky; top: 0; z-index: 20; background: rgb(9 9 11 / .7); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+nav.scrolled { border-bottom-color: var(--edge); }
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.logo svg { height: 24px; width: auto; display: block; }
+nav .links { margin-left: auto; display: flex; gap: 24px; font-size: 14px; }
+nav .links a { color: var(--muted); text-decoration: none; }
+nav .links a:hover, nav .links a[aria-current="page"] { color: var(--text); }
+nav .links a[aria-current="page"] { position: relative; }
+nav .links a[aria-current="page"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--red); }
+nav a:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+/* Small screens keep the standalone pages reachable. */
+@media (max-width: 980px) {
+  nav .links { gap: 18px; }
+  nav .links a:not([href="/blog/"]):not([href="/gear/"]) { display: none; }
+  nav .btn { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  nav .wrap { gap: 16px; }
+  nav .links { gap: 16px; }
+  nav .links a { font-size: 13px; }
+  nav .btn { display: none; }
+}
+
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--edge2); background: var(--card); color: var(--text); text-decoration: none; font: 600 14.5px var(--sans); transition: background .15s, transform .15s, border-color .15s; }
+.btn:hover { background: var(--card2); border-color: #3a3a44; transform: translateY(-1px); }
+.btn.primary { background: var(--text); color: #0b0b0d; border-color: var(--text); }
+.btn.primary:hover { background: #fff; }
+.btn svg { width: 16px; height: 16px; }
+nav .btn { height: 38px; padding: 0 14px; font-size: 13.5px; }
+
+/* Standalone pages open with a link back to the homepage. */
+.back-home { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.back-home:hover { color: var(--text); }
+.back-home:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }

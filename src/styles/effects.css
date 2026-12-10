@@ -1,0 +1,13 @@
+/* Page atmosphere shared by the homepage and Gear: a vignette, film grain, and the card spotlight. */
+.vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / .45) 100%); }
+.grain { position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Spotlight: a soft light and a lit border follow the mouse across a card (see scripts/spotlight.ts). */
+.spot { position: relative; isolation: isolate; }
+.spot::before, .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.spot::before { z-index: 1; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .055), transparent 45%); }
+.spot::after { z-index: 2; padding: 1px; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(229 72 77 / .85), rgb(255 255 255 / .25) 30%, transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.spot:hover::before, .spot:hover::after { opacity: 1; }
+@media (hover: none) { .spot::before, .spot::after { display: none; } }

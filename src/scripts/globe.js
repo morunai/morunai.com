@@ -1,8 +1,8 @@
 // Places globe: a dot-matrix Earth that tours the places in the list, with a broadcast-style lower third.
-// Places come from the .place buttons beside the stage (Workspace) or from the stage's data-places JSON (homepage).
+// Places come from .place buttons beside the stage, or from the stage's data-places JSON (the homepage hero).
+import { GLOBE_DOTS as data } from './globe-dots.js';
+
 (() => {
-  const data = window.GLOBE_DOTS;
-  if (!data) return;
   document.querySelectorAll('.places-stage').forEach(init);
 
 function init(stage) {

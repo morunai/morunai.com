@@ -1,0 +1,212 @@
+[
+  {
+    "id": "photography",
+    "title": "Photography.",
+    "items": [
+      {
+        "size": "wide",
+        "art": "camera",
+        "entries": [
+          {
+            "kind": "Camera",
+            "name": "Sony α6700",
+            "url": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-6700/spec",
+            "specs": [
+              "26 MP APS-C Exmor R CMOS",
+              "Sony E-mount"
+            ]
+          }
+        ]
+      },
+      {
+        "size": "wide",
+        "art": "lens",
+        "entries": [
+          {
+            "kind": "Lens",
+            "name": "Sigma 18–50mm F2.8 DC DN",
+            "url": "https://www.sigma-global.com/en/lenses/c021_18_50_28/",
+            "specs": [
+              "Contemporary",
+              "APS-C zoom",
+              "Constant F2.8 aperture"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hardware",
+    "title": "The hardware.",
+    "items": [
+      {
+        "size": "big",
+        "art": "displays",
+        "entries": [
+          {
+            "kind": "Main display",
+            "name": "LG UltraGear 27G610A-B",
+            "url": "https://www.lg.com/us/monitors/lg-27g610a-b-gaming-monitor",
+            "specs": [
+              "27-inch",
+              "2560 × 1440 IPS",
+              "200 Hz",
+              "1 ms GtG"
+            ]
+          },
+          {
+            "kind": "Secondary",
+            "name": "LG UltraGear 27GN800",
+            "url": "https://www.lg.com/us/monitors/lg-27gn800-b-gaming-monitor",
+            "specs": [
+              "27-inch",
+              "2560 × 1440 IPS",
+              "144 Hz",
+              "1 ms GtG"
+            ]
+          }
+        ]
+      },
+      {
+        "size": "wide",
+        "art": "laptop",
+        "entries": [
+          {
+            "kind": "Computer",
+            "name": "MacBook Pro",
+            "url": "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/",
+            "specs": [
+              "M4 Pro",
+              "24 GB unified memory",
+              "512 GB SSD"
+            ]
+          }
+        ]
+      },
+      {
+        "size": "wide",
+        "art": "keyboard",
+        "entries": [
+          {
+            "kind": "Keyboard",
+            "name": "Lucky65",
+            "url": "https://www.velocifiretech.com/products/lucky-65",
+            "specs": [
+              "65%",
+              "Aluminium case",
+              "Hot-swappable",
+              "USB-C / 2.4 GHz / Bluetooth"
+            ]
+          }
+        ]
+      },
+      {
+        "art": "mouse",
+        "entries": [
+          {
+            "kind": "Mouse",
+            "name": "VXE / ATK X1 SE",
+            "url": "https://www.atk.store/products/atk-blazing-sky-x1-series-wireless-mouse",
+            "specs": [
+              "Tri-mode",
+              "1,000 Hz polling",
+              "Approx. 54 g"
+            ]
+          }
+        ]
+      },
+      {
+        "art": "mousepad",
+        "entries": [
+          {
+            "kind": "Mousepad",
+            "name": "BYTHERE TFG1 Series",
+            "url": "https://ttkgear.com/search?q=bythere+tfg1",
+            "specs": [
+              "Micro-etched tempered glass",
+              "4 mm"
+            ]
+          }
+        ]
+      },
+      {
+        "art": "headphones",
+        "entries": [
+          {
+            "kind": "Headphones",
+            "name": "Sony WH-1000XM5",
+            "url": "https://www.sony.co.uk/electronics/headband-headphones/wh-1000xm5/specifications",
+            "specs": [
+              "Over-ear ANC",
+              "LDAC",
+              "Up to 30 hours with noise cancelling"
+            ]
+          }
+        ]
+      },
+      {
+        "art": "earbuds",
+        "entries": [
+          {
+            "kind": "Earbuds",
+            "name": "AirPods Pro 2",
+            "url": "https://support.apple.com/en-us/111834",
+            "specs": [
+              "H2",
+              "Active Noise Cancellation",
+              "SpinFit SuperFine ear tips (blue)"
+            ]
+          }
+        ]
+      },
+      {
+        "art": "phone",
+        "entries": [
+          {
+            "kind": "Phone",
+            "name": "iPhone 16 Pro Max",
+            "url": "https://support.apple.com/en-us/121032",
+            "specs": [
+              "6.9-inch Super Retina XDR",
+              "ProMotion up to 120 Hz",
+              "A18 Pro"
+            ]
+          }
+        ]
+      },
+      {
+        "size": "wide",
+        "art": "desk",
+        "entries": [
+          {
+            "kind": "Desk",
+            "name": "Manson SmartDesk",
+            "url": "https://themanson.vn/ban-van-phong-nang-ha-manson-smart-desk",
+            "specs": [
+              "160 × 60 cm",
+              "Electric sit–stand desk",
+              "Single motor"
+            ]
+          }
+        ]
+      },
+      {
+        "art": "lamp",
+        "entries": [
+          {
+            "kind": "Lighting",
+            "name": "HyperWork Luna HPW-DL01",
+            "url": "https://hyperwork.vn/products/den-man-hinh-luna",
+            "specs": [
+              "Up to 1,000 lm",
+              "2700–6500 K",
+              "CRI ≥95",
+              "Wireless dial control"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

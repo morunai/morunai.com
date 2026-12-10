@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Overtake",
+    "kind": "Open source · Browser tooling",
+    "summary": "Workspaces for AI agents in your existing Chrome browser, with a Chrome MV3 extension, local broker, and MCP server.",
+    "points": [
+      "Agents use separate Chrome windows with your existing logins.",
+      "Take control of an agent's window, then return control when ready.",
+      "Writes repro reports and captioned recordings while an agent reproduces a bug."
+    ],
+    "stats": [["90+", "end-to-end tests on main"], ["70+", "unit tests on main"], ["MIT", "license"]],
+    "tags": ["TypeScript", "Chrome MV3", "MCP", "Local broker"],
+    "media": { "type": "video", "fit": "fit", "src": "/assets/overtake.mp4", "poster": "/assets/overtake-poster.jpg", "label": "Agents work in their own Chrome windows; a person takes over one of them and gives control back" },
+    "links": [
+      { "label": "Visit Overtake", "href": "https://overtake.morunai.com" },
+      { "label": "View on GitHub", "href": "https://github.com/morunai/overtake" }
+    ]
+  },
+  {
+    "name": "Dotspeed",
+    "kind": "iPhone speedometer · SwiftUI",
+    "summary": "An iPhone speedometer that fuses GPS and the accelerometer with a Kalman filter, shown inside a dot-matrix funnel that pulses faster as you accelerate.",
+    "points": [
+      "The 100 Hz accelerometer predicts speed between GPS fixes, so the reading reacts as soon as you accelerate.",
+      "Learns the car's forward axis on its own, however the phone is mounted.",
+      "Draws about 1,000 dots with Canvas in roughly 16 fill calls per frame."
+    ],
+    "stats": [["100 Hz", "accelerometer"], ["~1,000", "dots per frame"], ["×1–×5", "speed multiplier"]],
+    "tags": ["Swift", "SwiftUI", "Core Motion", "Kalman filter"],
+    "media": { "type": "video", "fit": "ds", "src": "/assets/dotspeed.mp4", "label": "Dotspeed accelerating from 0 to 200 km/h in landscape" },
+    "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/dotspeed" }]
+  },
+  {
+    "name": "Reasoning Tribunal",
+    "kind": "Python · Decision review",
+    "summary": "Evidence integrity over model agreement. When several LLMs give different, equally convincing answers, it does not pick a winner: it shows what each answer rests on, with deterministic arithmetic and replay verification.",
+    "points": [
+      "Uses deterministic arithmetic in decision review.",
+      "Never decides by majority vote; an inconclusive result is a valid result.",
+      "Runs a local-first offline demo with no API key."
+    ],
+    "stats": [["0", "majority votes"], ["Offline", "demo, no API key"], ["MIT", "license"]],
+    "tags": ["Python", "Offline demo", "Multi-LLM", "Replay verification"],
+    "media": { "type": "image", "src": "/assets/tribunal.jpg", "alt": "Three robot judges hold up different answers while an engineer scratches their head" },
+    "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/reasoning-tribunal" }]
+  }
+]

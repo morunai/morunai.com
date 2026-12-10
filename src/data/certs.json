@@ -1,0 +1,7 @@
+[
+  { "name": "AWS Certified AI Practitioner", "issuer": "Amazon Web Services", "date": "Oct 2026", "badge": "/assets/badge-1.png", "url": "https://www.credly.com/badges/4e21b1dd-8dce-4c8a-b2bc-5380c9b91ac4" },
+  { "name": "Claude Certified Developer, Foundations", "issuer": "Anthropic", "date": "Dec 2026", "badge": "/assets/badge-2.png", "url": "https://www.credly.com/badges/5abc4a2a-a98f-46e2-acd4-a29278025d9a" },
+  { "name": "Claude Certified Architect, Foundations", "issuer": "Anthropic", "date": "Nov 2026", "badge": "/assets/badge-3.png", "url": "https://www.credly.com/badges/6b500293-4f92-4def-a070-88f71fe226c7" },
+  { "name": "Claude Certified Developer, Professional", "issuer": "Anthropic", "date": "Dec 2026", "badge": "/assets/badge-4.png", "url": "https://www.credly.com/badges/1c5893de-fc47-4a9b-b07f-a62bfee1476d" },
+  { "name": "Claude Certified Architect, Professional", "issuer": "Anthropic", "date": "Dec 2026", "badge": "/assets/badge-5.png", "url": "https://www.credly.com/badges/2f002f4b-855d-476a-a13f-e332d34700e5" }
+]

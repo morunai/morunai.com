@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { allPosts, topics } from '../data/posts';
+import { site } from '../data/site';
+import '../styles/post-list.css';
+import '../styles/blog.css';
+---
+<Base
+  title={`Blog · ${site.name}`}
+  description="Personal notes and experiments by Phan Văn Quốc Tuấn on software engineering, developer tools, AI, and the things he builds."
+  ogDescription="Things I build, things I learn, and the occasional rabbit hole."
+  current="blog"
+>
+  <main class="wrap blog-page">
+    <a class="back-home" href="/"><span aria-hidden="true">←</span> Back to portfolio</a>
+    <header>
+      <span class="label">Notes &amp; experiments</span>
+      <h1>Blog.</h1>
+      <div class="blog-intro">
+        <p>Things I build, things I learn, and the occasional rabbit hole.</p>
+      </div>
+    </header>
+    <!-- Shown by scripts/blog-filters.js; without JavaScript every post stays listed. -->
+    <div class="blog-filters" role="group" aria-label="Filter posts by topic" hidden>
+      {[{ key: 'all', label: 'All' }, ...topics].map((t) => (
+        <button class="blog-filter" type="button" data-topic={t.key} aria-pressed={String(t.key === 'all')} aria-controls="blog-posts">{t.label}</button>
+      ))}
+    </div>
+    <p class="blog-count" id="article-count" role="status" aria-live="polite" aria-atomic="true">{allPosts.length} posts · Newest first</p>
+    <PostList posts={allPosts} label="All articles, newest first" id="blog-posts" describedby="article-count" withTopics />
+  </main>
+  <footer class="blog-footer">
+    <div class="wrap"><p>© {site.name} · {site.role}</p><a href="/">Back to portfolio ↑</a></div>
+  </footer>
+</Base>
+
+<script>
+  import '../scripts/blog-filters.js';
+</script>

@@ -1,0 +1,18 @@
+---
+import { gearArt } from '../data/gear-art';
+
+interface Entry { kind: string; name: string; url: string; specs: string[] }
+interface Props { item: { size?: string; art: string; entries: Entry[] } }
+const { item } = Astro.props;
+const art = gearArt[item.art];
+---
+<article class:list={['bento-cell spot', item.size && `b-${item.size}`]}>
+  <svg class="gear-art" viewBox={art.viewBox} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={art.body} />
+  {item.entries.map((e, i) => (
+    <div class:list={['gear-entry', { sub: i > 0 }]}>
+      <span class="gear-kind">{e.kind}</span>
+      <a class="gear-name" href={e.url}>{e.name}<span class="gear-external" aria-hidden="true"> ↗</span></a>
+      <ul class="chips">{e.specs.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  ))}
+</article>
