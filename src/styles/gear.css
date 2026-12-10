@@ -11,14 +11,15 @@ body { position: relative; overflow-x: clip; }
 .workspace-page { position: relative; padding-top: 56px; padding-bottom: 96px; }
 .workspace-page .back-home { margin-bottom: 48px; }
 
-/* Top row: intro on the left, photo on the right, a huge waveform running behind both */
-.workspace-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "head photo"; align-items: center; column-gap: 56px; }
-.workspace-header { grid-area: head; position: relative; z-index: 1; pointer-events: none; } /* clicks fall through to the waveform */
+/* Intro on top: title and line on the left, the stats on the right. Nothing sits on the waveform below. */
+.workspace-header { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px; }
+/* Then the photo on the right with a huge waveform running behind the whole row */
+.workspace-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: ". photo"; align-items: center; column-gap: 56px; }
 .workspace-header h1 { margin: 14px 0 16px; font-size: clamp(46px, 6vw, 76px); line-height: 1; letter-spacing: -.05em; }
 .workspace-header h1 .dot { color: var(--accent); }
 .workspace-lede { margin: 0; max-width: 30ch; color: #b2b9c3; font-size: 18px; }
 
-.ws-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; width: fit-content; margin: 30px 0 0; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; overflow: hidden; background: rgb(12 12 15 / .82); }
+.ws-stats { flex: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; width: fit-content; margin: 0; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; overflow: hidden; background: rgb(12 12 15 / .82); }
 .ws-stats div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px 18px; border-right: 1px solid rgb(255 255 255 / .08); }
 .ws-stats div:last-child { border-right: 0; }
 .ws-stats dd { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -98,7 +99,8 @@ body { position: relative; overflow-x: clip; }
 .workspace-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 @media (max-width: 980px) {
-  .workspace-layout { grid-template-columns: 1fr; grid-template-areas: "head" "photo"; row-gap: 36px; }
+  .workspace-header { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .workspace-layout { grid-template-columns: 1fr; grid-template-areas: "photo"; }
   .wp-backdrop { top: auto; bottom: 0; transform: none; height: 240px; }
   /* dense: a single cell left before a wide one is filled by the next single cell instead of leaving a hole. */
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }

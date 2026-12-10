@@ -22,19 +22,21 @@ const count = (s: (typeof sections)[number]) => s.items.reduce((n, item) => n + 
 
   <main class="wrap workspace-page">
     <a class="back-home" href="/"><span aria-hidden="true">←</span> Back to portfolio</a>
-    <div class="workspace-layout">
-      <canvas class="wp-backdrop" id="deskWave" data-quiet-field data-style="literal" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
-      <header class="workspace-header">
+    <header class="workspace-header">
+      <div class="ws-intro">
         <span class="label">Behind the builds</span>
         <h1>Gear<span class="dot">.</span></h1>
         <p class="workspace-lede">A self-confessed tech enjoyer. What’s on the desk, and in the bag.</p>
-        <dl class="ws-stats">
-          <div><dt>Displays</dt><dd>2</dd></div>
-          <div><dt>Hz, combined</dt><dd>344</dd></div>
-          <div><dt>GB memory</dt><dd>24</dd></div>
-          <div><dt>Gram mouse</dt><dd>54</dd></div>
-        </dl>
-      </header>
+      </div>
+      <dl class="ws-stats">
+        <div><dt>Displays</dt><dd>2</dd></div>
+        <div><dt>Hz, combined</dt><dd>344</dd></div>
+        <div><dt>GB memory</dt><dd>24</dd></div>
+        <div><dt>Gram mouse</dt><dd>54</dd></div>
+      </dl>
+    </header>
+    <div class="workspace-layout">
+      <canvas class="wp-backdrop" id="deskWave" data-quiet-field data-style="literal" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
       <figure class="workspace-photo">
         <div class="photo-stage" data-quiet-field>
           <img src="/assets/workspace-stock.jpg" width="1920" height="1315" alt="Stock photo of a dark desk with a monitor, laptop, keyboard, desk lamp, and plants" fetchpriority="high" />

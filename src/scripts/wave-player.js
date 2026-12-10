@@ -105,9 +105,10 @@
     function edgeFade() {
       if (!backdrop) return;
       if (!fade) {
+        // Only the outer edges fade out; the part behind the title is as strong as the rest.
         const narrow = innerWidth <= 980;
         fade = ctx.createLinearGradient(0, 0, w, 0);
-        const stops = narrow ? [[0, 0], [.1, 1], [.9, 1], [1, 0]] : [[0, 0], [.08, .4], [.44, .4], [.5, 1], [.92, 1], [1, 0]];
+        const stops = narrow ? [[0, 0], [.1, 1], [.9, 1], [1, 0]] : [[0, 0], [.08, 1], [.92, 1], [1, 0]];
         for (const [o, a] of stops) fade.addColorStop(o, `rgba(0, 0, 0, ${a})`);
       }
       ctx.globalCompositeOperation = 'destination-in';
