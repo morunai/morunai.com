@@ -15,7 +15,7 @@ body { position: relative; overflow-x: clip; }
 .ws-title { display: flex; align-items: flex-end; gap: 36px; }
 /* Then the stats floating on the waveform on the left, the photo on the right, the waveform behind the whole row */
 .workspace-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "stats photo"; align-items: center; column-gap: 56px; }
-.workspace-header h1 { flex: none; margin: 14px 0 0; font-size: clamp(46px, 6vw, 76px); line-height: 1; letter-spacing: -.05em; }
+.workspace-header h1 { flex: none; margin: 0; font-size: clamp(46px, 6vw, 76px); line-height: 1; letter-spacing: -.05em; }
 .workspace-header h1 .dot { color: var(--accent); }
 .workspace-lede { margin: 0 0 6px; max-width: 30ch; color: #b2b9c3; font-size: 18px; }
 
