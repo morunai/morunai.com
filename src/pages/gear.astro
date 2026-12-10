@@ -21,21 +21,20 @@ const count = (s: (typeof sections)[number]) => s.items.reduce((n, item) => n + 
   </Fragment>
 
   <main class="wrap workspace-page">
-    <a class="back-home" href="/"><span aria-hidden="true">←</span> Back to portfolio</a>
     <header class="workspace-header">
-      <div class="ws-intro">
-        <span class="label">Behind the builds</span>
+      <span class="label">Behind the builds</span>
+      <div class="ws-title">
         <h1>Gear<span class="dot">.</span></h1>
         <p class="workspace-lede">A self-confessed tech enjoyer. What’s on the desk, and in the bag.</p>
       </div>
+    </header>
+    <div class="workspace-layout">
       <dl class="ws-stats">
         <div><dt>Displays</dt><dd>2</dd></div>
         <div><dt>Hz, combined</dt><dd>344</dd></div>
         <div><dt>GB memory</dt><dd>24</dd></div>
         <div><dt>Gram mouse</dt><dd>54</dd></div>
       </dl>
-    </header>
-    <div class="workspace-layout">
       <canvas class="wp-backdrop" id="deskWave" data-quiet-field data-style="literal" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
       <figure class="workspace-photo">
         <div class="photo-stage" data-quiet-field>
