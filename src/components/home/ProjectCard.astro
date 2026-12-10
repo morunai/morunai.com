@@ -1,0 +1,27 @@
+---
+interface Props {
+  project: {
+    name: string; kind: string; summary: string; points: string[]; stats: string[][]; tags: string[];
+    media: { type: string; src: string; fit?: string; poster?: string; label?: string; alt?: string };
+    links: { label: string; href: string }[];
+  };
+  flip?: boolean;
+}
+const { project: p, flip = false } = Astro.props;
+---
+<article class:list={['proj', { flip }, 'spot reveal']}>
+  <div class:list={['media', p.media.fit]}>
+    {p.media.type === 'video'
+      ? <video src={p.media.src} poster={p.media.poster} autoplay muted loop playsinline preload="metadata" aria-label={p.media.label}></video>
+      : <img src={p.media.src} alt={p.media.alt} loading="lazy" />}
+  </div>
+  <div class="body">
+    <span class="kind">{p.kind}</span>
+    <h3>{p.name}</h3>
+    <p>{p.summary}</p>
+    <ul>{p.points.map((t) => <li>{t}</li>)}</ul>
+    <div class="stats">{p.stats.map(([n, t]) => <span><b>{n}</b>{t}</span>)}</div>
+    <div class="tags">{p.tags.map((t) => <span>{t}</span>)}</div>
+    <div class="links">{p.links.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={l.href}>{l.label}</a>)}</div>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+{
+  "name": "morunai.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "package": "astro build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

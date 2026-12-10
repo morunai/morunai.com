@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import Hero from '../components/home/Hero.astro';
+import ProjectCard from '../components/home/ProjectCard.astro';
+import Experience from '../components/home/Experience.astro';
+import projects from '../data/projects.json';
+import certs from '../data/certs.json';
+import { allPosts, featuredPosts } from '../data/posts';
+import { site } from '../data/site';
+import '../styles/effects.css';
+import '../styles/home.css';
+import '../styles/post-list.css';
+
+const services = [
+  ['Backend engineering', 'Backend APIs, integrations, authentication, and platform migrations.'],
+  ['Cloud infrastructure', 'AWS infrastructure, Terraform, production investigation, and observability.'],
+  ['Developer tooling', 'Claude Code and GitHub Actions workflows for issue routing, draft PRs, and review.'],
+  ['AI-assisted engineering', 'Agent tools, review and fix loops, and human approval gates.'],
+  ['Side projects', 'Browser tooling, iPhone sensor fusion, and auditable LLM decision review.'],
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base
+  title={`${site.name} · ${site.role}`}
+  description="Phan Văn Quốc Tuấn is a software engineer with about 3 years of experience in backend systems, cloud infrastructure, and AI-assisted engineering."
+  ogDescription="Software engineer at Classmethod Danang with about 3 years of experience in backend systems, cloud infrastructure, and AI-assisted engineering."
+  current="home"
+>
+  <Fragment slot="backdrop">
+    <div class="ambient" aria-hidden="true"><i class="a1"></i></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </Fragment>
+
+  <Hero />
+
+  <section id="work" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label"><b>01</b> · Projects</span>
+        <h2>Selected projects.</h2>
+        <p>Browser tooling for AI agents, an iPhone speedometer, and a tool for reviewing LLM decisions. Source code is linked below.</p>
+      </div>
+      <div class="work">
+        {projects.map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} />)}
+      </div>
+    </div>
+  </section>
+
+  <Experience />
+
+  <section id="blog" aria-labelledby="blog-heading" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label"><b>03</b> · Blog</span>
+        <h2 id="blog-heading">From the blog.</h2>
+      </div>
+      <div class="reveal">
+        <div class="blog-intro">
+          <p>Things I build, things I learn, and the occasional rabbit hole.</p>
+        </div>
+        <PostList posts={featuredPosts} label="Featured articles" />
+        <a class="blog-all" href="/blog/">View all {allPosts.length} posts <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="do" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label"><b>04</b> · What I do</span>
+        <h2>Backend, cloud, and developer tools.</h2>
+      </div>
+      <div class="dos reveal">
+        {services.map(([title, text], i) => <div class="do spot"><span class="n">{pad(i + 1)}</span><h3>{title}</h3><p>{text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="certs" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="label"><b>05</b> · Certifications</span>
+        <h2>Verified certifications.</h2>
+        <p>AWS and Claude certifications. Each badge links to its Credly verification.</p>
+      </div>
+      <div class="certs">
+        {certs.map((c) => <a class="cert spot reveal" href={c.url}><img src={c.badge} alt={`${c.name} badge`} loading="lazy" /><b>{c.name}</b><small>{c.issuer} · {c.date}</small></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="est" style="padding-top:40px">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="label"><b>06</b> · One more thing</span>
+        <h2>Most side projects start as <em>"an afternoon."</em></h2>
+        <p>This page included. Here is how that went.</p>
+      </div>
+      <div class="term glass spot reveal" id="term">
+        <div class="bar"><i></i><i></i><i></i><span>~/morunai</span></div>
+        <pre id="termOut"><span class="caret"></span></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div>
+        <span class="label">Contact</span>
+        <h3>Get in touch.</h3>
+        <p>For engineering roles or conversations about backend systems, cloud infrastructure, and developer tools, email me or connect on LinkedIn.</p>
+        <p class="small">© {site.name} · {site.role} · Da Nang, Vietnam</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary js-mail" data-u={site.email.user} data-d={site.email.domain} href="#contact"><Icon name="mail" /><span>Email me</span></a>
+        <noscript><span class="btn">{site.email.user} [at] {site.email.domain}</span></noscript>
+        <a class="btn" href={site.linkedin}><Icon name="linkedin" />LinkedIn</a>
+        <a class="btn" href={site.github}><Icon name="github" />GitHub</a>
+      </div>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  import '../scripts/reveal.js';
+  import '../scripts/spotlight.js';
+  import '../scripts/terminal.js';
+  import '../scripts/mail.js';
+  import '../scripts/scrollspy.js';
+</script>

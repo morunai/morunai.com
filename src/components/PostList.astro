@@ -1,0 +1,26 @@
+---
+import { formatDate, type Post } from '../data/posts';
+
+interface Props {
+  posts: Post[];
+  label: string;
+  id?: string;
+  describedby?: string;
+  withTopics?: boolean; // tag each row for the blog page's topic filter
+}
+const { posts, label, id, describedby, withTopics = false } = Astro.props;
+---
+<ul class="blog-list" id={id} aria-label={label} aria-describedby={describedby}>
+  {posts.map((p) => (
+    <li data-topics={withTopics ? p.topics.join(' ') : undefined}>
+      <a class="blog-link" href={p.url}>
+        <time datetime={p.date}>{formatDate(p.date)}</time>
+        <span class="blog-copy">
+          <span class="blog-title" lang={p.lang}>{p.title}</span>
+          <span class="blog-publisher">Published on {p.publisher ?? 'Builder · Classmethod Da Nang'}{p.note && <><br />{p.note}</>}</span>
+        </span>
+        <span class="blog-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  ))}
+</ul>

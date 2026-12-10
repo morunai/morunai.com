@@ -1,0 +1,48 @@
+---
+// Hero: the places globe fills the background (scripts/globe.js), the dot field draws over it
+// (scripts/hero-field.js), and a latitude ruler lists every place on the right (scripts/lat-ruler.js).
+import Icon from '../Icon.astro';
+import places from '../../data/places.json';
+import { site } from '../../data/site';
+
+const first = places[0];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<header class="hero">
+  <div class="places-stage hero-globe" data-mode="hero" data-next="#heroNext" data-focus="#heroLt,#heroBuild" data-lt="#heroLt" data-places={JSON.stringify(places)}><canvas aria-hidden="true"></canvas></div>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+      <span class="hello glass"><i>T</i>{site.name} · {site.role} at Classmethod Danang</span>
+      <h1>Software engineer by profession. <em>Overengineering</em> <span class="soft">by choice.</span></h1>
+      <p class="lede">Software engineer with about 3 years at Classmethod Danang, building backend systems for Japanese enterprise clients. My work spans e-commerce, identity, cloud infrastructure, and AI-assisted engineering.</p>
+      <p class="aside">Outside work, I build open-source tools for AI agents and the occasional iPhone app.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">View projects</a>
+        <a class="btn" href={site.linkedin}><Icon name="linkedin" />LinkedIn</a>
+        <a class="btn" href={site.github}><Icon name="github" />GitHub</a>
+      </div>
+    </div>
+    <div class="now where lt-card glass spot" id="heroLt">
+      <span class="lt-bar" aria-hidden="true"></span>
+      <span class="lt-tag"><b>Places I have been</b><span class="lt-count">01 / {pad(places.length)}</span></span>
+      <strong class="lt-name">{first.name}</strong>
+      <span class="row"><span class="lt-sub">{first.sub}</span></span>
+      <button type="button" class="lt-next" id="heroNext" aria-label="Next place"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+    </div>
+    <a class="now glass spot" id="heroBuild" href="https://overtake.morunai.com" aria-label="Currently building Overtake">
+      <span class="label"><i></i>Currently building</span>
+      <b>Overtake</b>
+      <span class="d">AI agent workspaces in your existing Chrome browser, with human takeover and return of control.</span>
+      <span class="row"><span>TypeScript · MCP</span><span class="go">View project ↗</span></span>
+    </a>
+  </div>
+  <div class="lat-ruler" role="navigation" data-globe=".hero-globe" aria-label="Places by latitude"></div>
+  <span class="scroll-hint">SCROLL</span>
+</header>
+
+<script>
+  import '../../scripts/globe.js';
+  import '../../scripts/lat-ruler.js';
+  import '../../scripts/hero-field.js';
+</script>

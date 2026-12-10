@@ -1,0 +1,123 @@
+/* Gear page: intro and desk photo with a waveform player, then the kit as bento cards.
+   Same 1120px column as the nav and footer, so every edge lines up. */
+body { position: relative; overflow-x: clip; }
+.grain { mix-blend-mode: normal; opacity: .035; } /* a blended grain over the live field cost too much GPU */
+
+/* Living background: the homepage dot field, fixed behind the page (scripts/dot-field.js).
+   It fades out while the cursor is on the player. */
+.page-field { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; transition: opacity .4s ease; }
+.page-field.is-quiet { opacity: 0; }
+
+.workspace-page { position: relative; padding-top: 56px; padding-bottom: 96px; }
+.workspace-page .back-home { margin-bottom: 48px; }
+
+/* Top row: intro on the left, photo on the right, a huge waveform running behind both */
+.workspace-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "head photo"; align-items: center; column-gap: 56px; }
+.workspace-header { grid-area: head; position: relative; z-index: 1; pointer-events: none; } /* clicks fall through to the waveform */
+.workspace-header h1 { margin: 14px 0 16px; font-size: clamp(46px, 6vw, 76px); line-height: 1; letter-spacing: -.05em; }
+.workspace-header h1 .dot { color: var(--red); }
+.workspace-lede { margin: 0; max-width: 30ch; color: #b2b9c3; font-size: 18px; }
+
+.ws-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; width: fit-content; margin: 30px 0 0; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; overflow: hidden; background: rgb(12 12 15 / .82); }
+.ws-stats div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px 18px; border-right: 1px solid rgb(255 255 255 / .08); }
+.ws-stats div:last-child { border-right: 0; }
+.ws-stats dd { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ws-stats dt { order: 2; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+
+.workspace-photo { grid-area: photo; position: relative; z-index: 1; margin: 0; }
+.photo-stage { position: relative; overflow: hidden; isolation: isolate; border-radius: 18px; }
+.photo-stage img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% 70%; border-radius: 18px; }
+
+/* Waveform player over the photo (scripts/wave-player.js) */
+.wp-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(180deg, rgb(0 0 0 / .55) 0%, rgb(0 0 0 / .15) 40%, rgb(0 0 0 / .1) 70%, rgb(0 0 0 / .45) 100%); }
+.wave-player { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 22px 22px 26px; border-radius: inherit; }
+.wp-head { display: flex; align-items: center; gap: 16px; }
+.wp-play { all: unset; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgb(0 0 0 / .25); color: #fff; border: 1.5px solid rgb(255 255 255 / .85); transition: transform .2s cubic-bezier(.22,1,.36,1), background .2s; }
+.wp-play:hover { background: rgb(255 255 255 / .12); transform: scale(1.06); }
+.wp-play:active { transform: scale(.94); }
+.wp-play:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.wp-play svg { width: 20px; height: 20px; }
+.wp-play .i-pause, .wave-player.playing .wp-play .i-play { display: none; }
+.wave-player.playing .wp-play .i-pause { display: block; }
+.wave-player.playing .wp-play { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 6px rgb(229 72 77 / .2); }
+.wp-meta { display: grid; gap: 3px; min-width: 0; }
+.wp-title { font-size: 24px; font-weight: 700; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 16px rgb(0 0 0 / .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wp-sub { font-size: 13px; color: rgb(255 255 255 / .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wp-time { position: absolute; right: 22px; bottom: 20px; display: flex; gap: 8px; align-items: baseline; font: 600 13px var(--sans); color: #fff; text-shadow: 0 1px 10px rgb(0 0 0 / .6); }
+.wp-cur, .wp-dur { font: 600 12px var(--sans); pointer-events: none; }
+.wp-dur { color: rgb(255 255 255 / .6); font-weight: 500; }
+.wp-dur::before { content: '/ '; }
+/* The waveform itself: full viewport width, centred on the row. Its edge fade is drawn into the canvas. */
+.wp-backdrop { position: absolute; z-index: 0; display: block; left: calc(50% - 50vw); width: 100vw; top: 50%; height: 340px; transform: translateY(-50%); cursor: pointer; }
+.wp-backdrop:focus-visible { outline: none; }
+
+/* Bento: the kit as cards with line art */
+.bento-section { margin-top: 96px; }
+.bento-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.bento-head h2 { margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; }
+.bento-head span { color: var(--faint); font: 12px var(--mono); }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(200px, auto); gap: 16px; }
+/* Frosted glass like the homepage cards. If it ever stalls on a machine, drop the backdrop-filter:
+   the fill alone still reads as a card. */
+.bento-cell {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; padding: 22px;
+  border: 1px solid rgb(255 255 255 / .1); border-radius: 22px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / .05), transparent 60%), rgb(18 18 22 / .5);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 20px 60px rgb(0 0 0 / .25);
+  animation: cell-in .6s calc(.15s + var(--i, 0) * 50ms) cubic-bezier(.2,.7,.2,1) both;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s;
+}
+@keyframes cell-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.bento-cell:hover { transform: translateY(-3px); border-color: rgb(255 255 255 / .16); }
+.b-wide { grid-column: span 2; }
+.b-big { grid-column: span 2; grid-row: span 2; }
+.gear-art { flex: none; align-self: flex-start; width: auto; max-width: 100%; height: 64px; color: rgb(214 222 232 / .72); margin: 4px 0 6px; transition: transform .5s cubic-bezier(.22,1,.36,1), color .3s; }
+.b-big .gear-art { height: 176px; margin-bottom: auto; }
+.gear-art * { vector-effect: non-scaling-stroke; }
+.gear-art .ac { stroke: var(--red); color: var(--red); }
+.bento-cell:hover .gear-art { transform: translateY(-4px) scale(1.04); color: var(--text); }
+.gear-entry { position: relative; z-index: 3; display: grid; gap: 4px; }
+.gear-entry.sub { padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .07); }
+.gear-kind { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.gear-name { color: var(--text); font-size: 17px; line-height: 1.45; font-weight: 650; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration: none; text-underline-offset: 4px; }
+.gear-name:hover { text-decoration: underline; }
+.gear-name:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.b-big .gear-name { font-size: 20px; }
+.gear-external { color: var(--faint); font-size: 12px; font-weight: 400; }
+.chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.chips li { padding: 3px 8px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .08); background: rgb(255 255 255 / .03); font: 10.5px/1.5 var(--mono); color: #aab2be; }
+
+.workspace-footer { border-top: 1px solid var(--edge); padding: 30px 0; color: var(--faint); font-size: 13px; }
+.workspace-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.workspace-footer p { margin: 0; }
+.workspace-footer a { color: var(--muted); text-decoration: none; }
+.workspace-footer a:hover { color: var(--text); }
+.workspace-footer a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+@media (max-width: 980px) {
+  .workspace-layout { grid-template-columns: 1fr; grid-template-areas: "head" "photo"; row-gap: 36px; }
+  .wp-backdrop { top: auto; bottom: 0; transform: none; height: 240px; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-big { grid-row: span 1; }
+}
+@media (max-width: 900px) {
+  .workspace-photo { max-width: 520px; }
+}
+@media (max-width: 560px) {
+  .workspace-page { padding-top: 32px; padding-bottom: 56px; }
+  .workspace-page .back-home { margin-bottom: 32px; }
+  .workspace-lede { font-size: 16px; }
+  .ws-stats { grid-template-columns: repeat(2, auto); }
+  .ws-stats div:nth-child(2) { border-right: 0; }
+  .ws-stats div:nth-child(-n+2) { border-bottom: 1px solid rgb(255 255 255 / .08); }
+  .wave-player { padding: 14px 14px 16px; }
+  .wp-play { width: 46px; height: 46px; }
+  .wp-title { font-size: 18px; }
+  .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .b-wide, .b-big { grid-column: auto; }
+  .chips li { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .bento-cell { animation: none; } }

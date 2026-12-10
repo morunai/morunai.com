@@ -1,0 +1,243 @@
+[
+  {
+    "title": "Laravel Rust/Go: cha đẻ Laravel cũng “vibecode”. Còn bạn thì sao?",
+    "url": "https://builder.classmethod.vn/blog/laravel-rust-go-cha-de-laravel-cung-vibecode-con-ban-thi-sao/",
+    "date": "2026-12-05",
+    "topics": [
+      "engineering",
+      "ai"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "I Don't Want to Hear Myself Yap for 45 Minutes, So I Built LocalNotes",
+    "url": "https://builder.classmethod.vn/blog/i-dont-want-to-hear-myself-yap-for-45-minutes-so-i-built-localnotes/",
+    "date": "2026-11-30",
+    "topics": [
+      "ai",
+      "projects"
+    ]
+  },
+  {
+    "title": "Your AI Writes Slop. Mine Doesn't.",
+    "url": "https://builder.classmethod.vn/blog/your-ai-writes-slop-mine-doesnt/",
+    "date": "2026-11-30",
+    "topics": [
+      "engineering",
+      "ai"
+    ]
+  },
+  {
+    "title": "Sony WH-1000XM5: Premium Headphones, Premium Problems",
+    "url": "https://builder.classmethod.vn/blog/sony-wh-1000xm5-premium-headphones-premium-problems/",
+    "date": "2026-11-28",
+    "topics": [
+      "personal"
+    ]
+  },
+  {
+    "title": "RLHF, AI tà đạo và cán cân đạo đức của model",
+    "url": "https://builder.classmethod.vn/blog/rlhf-ai-ta-dao-va-can-can-dao-duc-cua-model/",
+    "date": "2026-11-23",
+    "topics": [
+      "ai"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "Download More RAM là có thật? Legit? =))) (Local LLM)",
+    "url": "https://builder.classmethod.vn/blog/download-more-ram-la-co-that-legit-local-llm/",
+    "date": "2026-11-23",
+    "topics": [
+      "engineering",
+      "ai"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "I Didn't Want Another Browser, So I Built Overtake.",
+    "url": "https://builder.classmethod.vn/blog/i-didnt-want-another-browser-so-i-built-overtake/",
+    "date": "2026-11-22",
+    "topics": [
+      "ai",
+      "projects"
+    ],
+    "featured": true
+  },
+  {
+    "title": "Reasoning Tribunal: hỏi ba model, nhận ba đáp án, rồi tự hỏi mình đang tin vào cái gì",
+    "url": "https://builder.classmethod.vn/blog/reasoning-tribunal-hoi-ba-model-nhan-ba-dap-an/",
+    "date": "2026-11-16",
+    "topics": [
+      "ai",
+      "projects"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "LocalStack Now Needs an Account and AWS Has Its Own Emulator: Which One Should You Use?",
+    "url": "https://builder.classmethod.vn/blog/localstack-vs-aws-emulator-which-should-you-use/",
+    "date": "2026-11-14",
+    "topics": [
+      "engineering"
+    ],
+    "featured": true
+  },
+  {
+    "title": "Phương trình hạnh phúc: An optimization problem with no known solution.",
+    "url": "https://builder.classmethod.vn/blog/phuong-trinh-hanh-phuc-an-optimization-problem-with-no-known-solution/",
+    "date": "2026-11-14",
+    "topics": [
+      "personal"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "I saw a real-time AI try-on demo and tried to recreate it on my MacBook",
+    "url": "https://builder.classmethod.vn/blog/i-saw-a-real-time-ai-try-on-demo-and-tried-to-recreate-it-on-my-macbook/",
+    "date": "2026-11-13",
+    "topics": [
+      "ai",
+      "projects"
+    ]
+  },
+  {
+    "title": "I Can Build More Than Ever. But Am I Learning Less?",
+    "url": "https://builder.classmethod.vn/blog/i-can-build-more-than-ever-but-am-i-learning-less/",
+    "date": "2026-11-12",
+    "topics": [
+      "ai",
+      "personal"
+    ]
+  },
+  {
+    "title": "Wait, Claude Can Edit Videos Now? We're So Cooked.",
+    "url": "https://builder.classmethod.vn/blog/wait-claude-can-edit-videos-now-were-so-cooked/",
+    "date": "2026-11-09",
+    "topics": [
+      "ai",
+      "projects"
+    ]
+  },
+  {
+    "title": "I Watched a 100-Second Video About a $12 Server, Then Spent About 25 Cents Checking It",
+    "url": "https://builder.classmethod.vn/blog/12-dollar-rust-server-64000-users-io-uring-test/",
+    "date": "2026-11-08",
+    "topics": [
+      "engineering"
+    ]
+  },
+  {
+    "title": "Vì sao web phâu lịm biết bạn vừa bấm F12?",
+    "url": "https://builder.classmethod.vn/blog/vi-sao-web-phau-lim-biet-ban-vua-bam-f12/",
+    "date": "2026-11-01",
+    "topics": [
+      "engineering"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "Claude in the Thread: In the workload, but not in the workflow?",
+    "url": "https://builder.classmethod.vn/blog/claude-in-the-thread-in-the-workload-but-not-in-the-workflow/",
+    "date": "2026-08-26",
+    "topics": [
+      "engineering",
+      "ai"
+    ],
+    "featured": true
+  },
+  {
+    "title": "Lid-Safe Mode: Đừng Ôm MacBook Đi Khắp Nhà Chỉ Vì Muốn Agent Tiếp Tục Chạy",
+    "url": "https://builder.classmethod.vn/blog/lid-safe-mode-dung-om-macbook-di-khap-nha-chi-vi-muon-agent-tiep-tuc-chay/",
+    "date": "2026-07-26",
+    "topics": [
+      "ai",
+      "projects"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "Two AI agents, one HR system, and the one thing nobody told the next agent",
+    "url": "https://builder.classmethod.vn/blog/two-ai-agents-one-hr-system-and-the-one-thing-nobody-told-the-next-agent/",
+    "date": "2026-07-25",
+    "topics": [
+      "engineering",
+      "ai",
+      "projects"
+    ]
+  },
+  {
+    "title": "Đẹp Nhất CM – Từ một buổi Tech Sharing đến một cuộc thi ảnh bằng AI",
+    "url": "https://builder.classmethod.vn/blog/dep-nhat-cm-tu-mot-buoi-tech-sharing-den-mot-cuoc-thi-anh-bang-ai/",
+    "date": "2026-07-22",
+    "topics": [
+      "ai",
+      "projects"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "Managing Multiple Git Accounts: SSH Keys, includeIf, and Commit Metadata",
+    "url": "https://builder.classmethod.vn/blog/managing-multiple-git-accounts-ssh-keys-includeif-and-commit-metadata/",
+    "date": "2026-07-22",
+    "topics": [
+      "engineering"
+    ]
+  },
+  {
+    "title": "SideStore + LiveContainer: Cài App Ngoài App Store Trên iPhone Miễn Phí Không Lo Hết Hạn Sau 7 Ngày",
+    "url": "https://builder.classmethod.vn/blog/sidestore-livecontainer-cai-app-ngoai-app-store-tren-iphone-mien-phi-khong-lo-het-han-sau-7-ngay/",
+    "date": "2026-07-22",
+    "topics": [
+      "personal"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "FFmpeg: Tại Sao Chỉ Đổi Định Dạng Video Đôi Khi Chỉ Mất Vài Giây?",
+    "url": "https://builder.classmethod.vn/blog/ffmpeg-tai-sao-chi-doi-dinh-dang-video-doi-khi-chi-mat-vai-giay/",
+    "date": "2026-07-16",
+    "topics": [
+      "engineering"
+    ],
+    "lang": "vi"
+  },
+  {
+    "title": "Why Every Claude Code User Should Know Git Worktrees",
+    "url": "https://builder.classmethod.vn/blog/why-every-claude-code-user-should-know-git-worktrees/",
+    "date": "2026-07-15",
+    "topics": [
+      "engineering",
+      "ai"
+    ]
+  },
+  {
+    "title": "From PM Request to Internal Dashboard: Building with Claude Code and Claude Design",
+    "url": "https://builder.classmethod.vn/blog/from-pm-request-to-internal-dashboard-building-with-claude-code-and-claude-design/",
+    "date": "2026-06-25",
+    "topics": [
+      "ai",
+      "projects"
+    ],
+    "featured": true
+  },
+  {
+    "title": "I got tired of AI review ping-pong, so I taught Claude Code to review my reviewers",
+    "url": "https://builder.classmethod.vn/blog/i-got-tired-of-ai-review-ping-pong-so-i-taught-claude-code-to-review-my-reviewers/",
+    "date": "2026-06-25",
+    "topics": [
+      "engineering",
+      "ai"
+    ]
+  },
+  {
+    "title": "Control & Script Network Traffic with mitmproxy",
+    "url": "https://dev.classmethod.jp/articles/control-and-script-network-traffic-with-mitmproxy/",
+    "date": "2025-03-17",
+    "topics": [
+      "engineering"
+    ],
+    "publisher": "DevelopersIO",
+    "note": "Authored by me; published under Tien Le Huu’s byline."
+  }
+]

@@ -1,0 +1,49 @@
+---
+// Experience: roles as a checklist on the left, the kind of systems on the right, then education.
+import xp from '../../data/experience.json';
+---
+<section id="experience" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="label"><b>02</b> · Experience</span>
+      <h2>Backend engineering for enterprise clients.</h2>
+      <p>At Classmethod Danang, I develop and maintain e-commerce and identity systems for Japanese enterprise clients, from implementation to technical design and documentation.</p>
+    </div>
+    <div class="exp2 reveal">
+      <div class="xp">
+        <div class="org"><h3>{xp.org}</h3><p>{xp.where}</p></div>
+        {xp.roles.map((role) => (
+          <div class="role">
+            <div class="when"><b>{role.title}</b><span>{role.when}</span></div>
+            <ul class="checks">
+              {role.items.map(([title, text]) => (
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b>{title}</b><span>{text}</span></div></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <figure class="sys" aria-label="Work areas and tools across projects; a skills summary, not a client system diagram.">
+        <div class="sys-top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span>Work areas and tools</span><s>cross-project summary</s></div>
+        <div class="cloud">
+          <span class="tag">Backend · Identity · Cloud</span>
+          <div class="sn"><span class="si"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.5c1.5.7 2.6 2.2 3 4.5"/></svg></span><div><b>Backend systems</b><small>Laravel · Magento · MySQL</small></div></div>
+          <div class="sl"><i></i><span>E-commerce APIs and integrations</span></div>
+          <div class="sn acc"><span class="si"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Identity platforms</b><small>Auth0 · Authentication flows</small></div></div>
+          <div class="sl"><i></i><span>User migrations and batch processing</span></div>
+          <div class="sn"><span class="si"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span><div><b>Cloud infrastructure</b><small>AWS · GCP · Terraform</small></div></div>
+          <div class="sl"><i></i><span>PII encryption contributions</span><em><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Envelope encryption · KMS</em></div>
+          <div class="sn"><span class="si"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><div><b>Data protection</b><small>AWS KMS · Google Cloud KMS</small></div></div>
+        </div>
+        <div class="side">
+          <div class="sc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><div><b>Observability</b><small>Datadog · CloudWatch · alarms</small></div></div>
+          <div class="sc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><div><b>AI-assisted workflows</b><small>issue routing → draft PR → AI review → human approval</small></div></div>
+        </div>
+      </figure>
+    </div>
+    <div class="edu2 reveal">
+      <div class="eb"><span class="label">Education<span class="yr">2019 to 2024</span></span><div class="er"><div><b>Vietnam - Korea University of Information and Communication Technology</b><small>Bachelor of Engineering, Information Technology</small></div></div></div>
+      <div class="eb"><span class="label">Languages</span><div class="er"><div><b>English</b><small>TOEIC Listening &amp; Reading 920</small></div><div><b>Vietnamese</b><small>Native</small></div></div></div>
+    </div>
+  </div>
+</section>

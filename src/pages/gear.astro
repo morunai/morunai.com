@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import GearCell from '../components/GearCell.astro';
+import sections from '../data/gear.json';
+import { site } from '../data/site';
+import '../styles/effects.css';
+import '../styles/gear.css';
+
+const count = (s: (typeof sections)[number]) => s.items.reduce((n, item) => n + item.entries.length, 0);
+---
+<Base
+  title={`Gear · ${site.name}`}
+  description="A self-confessed tech enjoyer. The desk setup and camera kit behind the builds, with a stock photo standing in for the desk."
+  ogDescription="A self-confessed tech enjoyer. What is on the desk, and in the bag."
+  current="gear"
+>
+  <Fragment slot="backdrop">
+    <canvas class="page-field" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </Fragment>
+
+  <main class="wrap workspace-page">
+    <a class="back-home" href="/"><span aria-hidden="true">←</span> Back to portfolio</a>
+    <div class="workspace-layout">
+      <canvas class="wp-backdrop" id="deskWave" data-quiet-field data-style="literal" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <header class="workspace-header">
+        <span class="label">Behind the builds</span>
+        <h1>Gear<span class="dot">.</span></h1>
+        <p class="workspace-lede">A self-confessed tech enjoyer. What’s on the desk, and in the bag.</p>
+        <dl class="ws-stats">
+          <div><dt>Displays</dt><dd>2</dd></div>
+          <div><dt>Hz, combined</dt><dd>344</dd></div>
+          <div><dt>GB memory</dt><dd>24</dd></div>
+          <div><dt>Gram mouse</dt><dd>54</dd></div>
+        </dl>
+      </header>
+      <figure class="workspace-photo">
+        <div class="photo-stage" data-quiet-field>
+          <img src="/assets/workspace-stock.jpg" width="1920" height="1315" alt="Stock photo of a dark desk with a monitor, laptop, keyboard, desk lamp, and plants" fetchpriority="high" />
+          <span class="wp-scrim" aria-hidden="true"></span>
+          <div class="wave-player wp-overlay" data-src="/assets/music/reinvention.mp3" data-peaks="/assets/music/reinvention.peaks.json" data-canvas="#deskWave">
+            <div class="wp-head">
+              <button type="button" class="wp-play" aria-label="Play">
+                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor" /></svg>
+                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor" /></svg>
+              </button>
+              <div class="wp-meta"><span class="wp-title">Reinvention</span><span class="wp-sub">Sauce</span></div>
+            </div>
+            <div class="wp-time"><span class="wp-cur">0:00</span><span class="wp-dur">0:00</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    {sections.map((s) => (
+      <section class="bento-section" aria-labelledby={`${s.id}-heading`}>
+        <div class="bento-head"><h2 id={`${s.id}-heading`}>{s.title}</h2><span>{count(s)} items</span></div>
+        <div class="bento">
+          {s.items.map((item) => <GearCell item={item} />)}
+        </div>
+      </section>
+    ))}
+  </main>
+
+  <footer class="workspace-footer">
+    <div class="wrap"><p>© {site.name} · {site.role}</p><a href="/blog/">Read the blog ↗</a></div>
+  </footer>
+</Base>
+
+<script>
+  import '../scripts/dot-field.js';
+  import '../scripts/wave-player.js';
+  import '../scripts/gear.js';
+  import '../scripts/spotlight.js';
+</script>
