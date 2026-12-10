@@ -18,9 +18,9 @@ Personal site of Phan Văn Quốc Tuấn, software engineer.
   browser runs only plain JavaScript. The animated backgrounds stop when they are off screen or the
   tab is hidden, and stay still with reduced motion.
 
-| Gear page | Hardware |
-| --- | --- |
-| ![Gear page: the song's waveform across the page, with the player over a desk photo](docs/gear.jpg) | ![A bento grid of hardware cards with line art and specs](docs/hardware.jpg) |
+![Gear page: the song's waveform across the page, with the player over a desk photo](docs/gear.jpg)
+
+![A bento grid of hardware cards with line art and specs](docs/hardware.jpg)
 
 ## Run it locally
 
