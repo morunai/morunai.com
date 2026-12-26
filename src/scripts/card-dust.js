@@ -1,7 +1,7 @@
 // Gear cards: where the blue flood runs out it breaks into dust that drifts right and fades.
 // Runs for the lead cards while they are on screen, and for any other card while it is hovered or focused.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const COLORS = ['120 150 255', '92 104 250', '150 190 255', '128 108 255'];
+const COLORS = ['140 168 255', '104 118 255', '178 208 255', '146 126 255'];
 
 document.querySelectorAll('.bento-cell').forEach((cell) => {
   const lead = cell.matches(':first-child');
@@ -15,12 +15,12 @@ document.querySelectorAll('.bento-cell').forEach((cell) => {
       const d = Math.min(devicePixelRatio || 1, 2);
       W = cell.clientWidth; H = cell.clientHeight;
       cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      const n = Math.min(1100, Math.round((W * H) / 170));
+      const n = Math.min(1700, Math.round((W * H) / 115));
       dots = Array.from({ length: n }, () => ({
         // Thickest around the flood's edge, a third of the way across.
-        x: .12 + (Math.random() + Math.random()) * .21, y: Math.random(), go: .1 + .42 * Math.random() ** 2,
-        age: Math.random(), life: 5 + 6 * Math.random(), r: .45 + .95 * Math.random() ** 3,
-        a: .35 + .6 * Math.random(), up: Math.random(), w: Math.random() * 6.3, c: COLORS[(Math.random() * 4) | 0],
+        x: .12 + (Math.random() + Math.random()) * .21, y: Math.random(), go: .12 + .6 * Math.random() ** 2,
+        age: Math.random(), life: 4 + 5 * Math.random(), r: .5 + 1.15 * Math.random() ** 3,
+        a: .55 + .45 * Math.random(), up: Math.random(), w: Math.random() * 6.3, c: COLORS[(Math.random() * 4) | 0],
       }));
       draw();
     }).observe(cell);
