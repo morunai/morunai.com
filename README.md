@@ -62,10 +62,12 @@ The song is not in git: `public/assets/music/` is ignored. It is kept as the ass
 [`music` release](https://github.com/morunai/morunai.com/releases/tag/music), and the deploy
 workflow downloads them into that folder before it builds.
 
-To change the song, precompute its waveform (needs ffmpeg), replace the release assets and point
-`data-src` and `data-peaks` in `src/pages/gear.astro` at the new files:
+To change the song, rewrite it as a plain (not fragmented) MP4 with its index at the start, so
+the player can start at once, precompute its waveform (both need ffmpeg), replace the release
+assets and point `data-src` and `data-peaks` in `src/pages/gear.astro` at the new files:
 
 ```sh
+ffmpeg -i download.m4a -c copy -movflags +faststart public/assets/music/song.m4a
 node scripts/peaks.mjs public/assets/music/song.m4a
 gh release upload music public/assets/music/song.m4a public/assets/music/song.peaks.json --clobber
 gh release delete-asset music old-song.m4a    # and its old .peaks.json
