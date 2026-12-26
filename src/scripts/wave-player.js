@@ -26,6 +26,11 @@
       : { top: 'rgb(214 222 232 / .38)', bot: 'rgb(214 222 232 / .14)', pTop: '#5b8cff', pBot: 'rgb(59 108 235 / .35)', hTop: 'rgb(59 108 235 / .55)', hBot: 'rgb(59 108 235 / .2)' };
     let peaks = null, hover = -1, w = 0, h = 0, raf = 0;
     const literal = cv.dataset.style === 'literal';
+    // The literal waveform is scenery until it is used: low and dim at rest, a bit clearer under the pointer,
+    // and up to full height and colour while playing, when it also swells with the loudness of the song.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let lift = 0, level = 0;
+    const aim = () => !audio.paused ? 1 : hover >= 0 ? .4 : 0;
     let env = null, shapes = null, fade = null; // literal mode: cached outer (peak) and inner (RMS) paths
 
     let knownDuration = 0;
@@ -105,11 +110,13 @@
     function edgeFade() {
       if (!backdrop) return;
       if (!fade) {
-        // Only the outer edges fade out; the part behind the title is as strong as the rest.
-        const narrow = innerWidth <= 980;
+        // Both ends dissolve slowly: an eased ramp over a quarter of the width, so no edge shows.
         fade = ctx.createLinearGradient(0, 0, w, 0);
-        const stops = narrow ? [[0, 0], [.1, 1], [.9, 1], [1, 0]] : [[0, 0], [.08, 1], [.92, 1], [1, 0]];
-        for (const [o, a] of stops) fade.addColorStop(o, `rgba(0, 0, 0, ${a})`);
+        const span = innerWidth <= 980 ? .18 : .27;
+        for (let i = 0; i <= 8; i++) {
+          const t = i / 8, a = t * t * (3 - 2 * t);
+          fade.addColorStop(t * span, `rgba(0, 0, 0, ${a})`); fade.addColorStop(1 - t * span, `rgba(0, 0, 0, ${a})`);
+        }
       }
       ctx.globalCompositeOperation = 'destination-in';
       ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
@@ -121,13 +128,18 @@
       if (!shapes) buildShapes();
       const px = (D() ? audio.currentTime / D() : 0) * w;
       const hx = hover >= 0 ? hover * w : -1;
+      const tall = .62 + .2 * lift + .16 * level * lift, mid = shapes.mid;
+      ctx.save();
+      ctx.globalAlpha = .38 + .5 * lift;
+      ctx.translate(0, mid); ctx.scale(1, tall); ctx.translate(0, -mid);
       // The whole song is deep blue; the played part is lighter, the seek preview sits in between.
       band(0, px, 'rgb(90 140 255 / .9)', 'rgb(175 200 255 / 1)');                         // played
       if (hx > px) band(px, hx, 'rgb(60 110 245 / .8)', 'rgb(130 170 255 / .95)');         // seek preview
       band(Math.max(px, hx), w, 'rgb(47 95 240 / .6)', 'rgb(92 140 255 / .8)');            // still to come
-      ctx.fillStyle = 'rgb(255 255 255 / .18)'; ctx.fillRect(0, shapes.mid, w, 1);          // zero line
+      ctx.fillStyle = 'rgb(255 255 255 / .18)'; ctx.fillRect(0, mid, w, 1);                 // zero line
       if (px > 0) { ctx.fillStyle = 'rgb(220 232 255 / 1)'; ctx.fillRect(Math.round(px), 0, 2, h); }
       if (hx >= 0) { ctx.fillStyle = 'rgb(255 255 255 / .8)'; ctx.fillRect(Math.round(hx), 0, 1, h); }
+      ctx.restore();
       edgeFade();
     }
 
@@ -152,26 +164,37 @@
       if (hover >= 0) { ctx.fillStyle = overlay ? 'rgb(130 165 255 / .9)' : 'rgb(255 255 255 / .7)'; ctx.fillRect(Math.round(hover * w), 0, 1, h); }
     }
 
-    function tick() { raf = 0; cur.textContent = fmt(audio.currentTime); draw(); if (!audio.paused) raf = requestAnimationFrame(tick); }
+    function tick() {
+      raf = 0; cur.textContent = fmt(audio.currentTime);
+      let settling = false;
+      if (literal) {
+        const to = aim(), loud = !audio.paused && env && D() && !calm.matches ? env.rms[Math.min(env.n - 1, Math.floor(audio.currentTime / D() * env.n))] : 0;
+        lift = calm.matches ? to : lift + (to - lift) * .07;
+        level += (Math.min(1, loud * 1.6) - level) * .16;
+        settling = Math.abs(to - lift) > .004 || level > .01;
+        if (!settling) lift = to;
+      }
+      draw();
+      if (!audio.paused || settling) kick();
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const setPlaying = (on) => { root.classList.toggle('playing', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
 
     btn.addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
-    audio.addEventListener('play', () => { setPlaying(true); if (!raf) raf = requestAnimationFrame(tick); });
-    audio.addEventListener('pause', () => { setPlaying(false); tick(); });
-    audio.addEventListener('ended', () => { audio.currentTime = 0; setPlaying(false); tick(); });
+    audio.addEventListener('play', () => { setPlaying(true); kick(); });
+    audio.addEventListener('pause', () => { setPlaying(false); kick(); });
+    audio.addEventListener('ended', () => { audio.currentTime = 0; setPlaying(false); kick(); });
     audio.addEventListener('loadedmetadata', () => { dur.textContent = fmt(audio.duration); draw(); });
     audio.addEventListener('timeupdate', () => { cv.setAttribute('aria-valuenow', Math.round(audio.currentTime)); cv.setAttribute('aria-valuetext', `${fmt(audio.currentTime)} of ${fmt(audio.duration)}`); });
 
     const at = (e) => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
-    let queued = 0;
-    const redraw = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; if (audio.paused) draw(); }); }; // while playing, tick() already draws every frame
-    cv.addEventListener('pointermove', (e) => { hover = at(e); redraw(); }, { passive: true });
-    cv.addEventListener('pointerleave', () => { hover = -1; redraw(); });
+    cv.addEventListener('pointermove', (e) => { hover = at(e); kick(); }, { passive: true });
+    cv.addEventListener('pointerleave', () => { hover = -1; kick(); });
     cv.addEventListener('click', (e) => {
       if (!D()) return;
       audio.currentTime = at(e) * D();
       if (audio.paused) audio.play().catch(() => {});
-      tick();
+      kick();
     });
     // Keyboard: the waveform is a slider; arrows seek 5 s.
     cv.addEventListener('keydown', (e) => {
@@ -180,7 +203,7 @@
       else if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
       else if (e.key === ' ' || e.key === 'Enter') { btn.click(); }
       else return;
-      e.preventDefault(); tick();
+      e.preventDefault(); kick();
     });
 
     new ResizeObserver(size).observe(cv);
