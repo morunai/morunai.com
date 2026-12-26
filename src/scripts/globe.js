@@ -257,7 +257,7 @@ function init(stage) {
       ctx.beginPath(); ctx.arc(o[0], o[1], on ? 4.2 : 2.8, 0, Math.PI * 2); ctx.fill();
       ctx.shadowBlur = 0;
       if (on) {
-        ctx.font = '500 11px "JetBrains Mono", ui-monospace, Menlo, monospace';
+        ctx.font = '500 11px "JetBrains Mono Variable", ui-monospace, Menlo, monospace';
         ctx.fillStyle = 'rgb(230 237 243 / .9)';
         ctx.fillText(p.name.toUpperCase(), o[0] + 12, o[1] - 10);
       }

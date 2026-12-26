@@ -1,5 +1,11 @@
 ---
 // Every page: head and meta, the nav, then the page itself.
+// Fonts ship with the site, so every device shows the same ones. Archivo (with its width axis) is for headings.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import archivoFile from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import interFile from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/base.css';
 import Nav from '../components/Nav.astro';
 import type { NavKey } from '../data/site';
@@ -26,6 +32,7 @@ const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#07080d">
 <link rel="icon" href={favicon}>
+{[archivoFile, interFile].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <slot name="head" />
 </head>
 <body>
