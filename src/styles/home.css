@@ -164,20 +164,28 @@ footer .label { display: block; margin-bottom: 10px; }
 @media (max-width: 980px) {
   .hero-grid .now.lt-card { display: grid; grid-column: 1; grid-row: auto; justify-self: stretch; align-self: start; width: auto; max-width: 440px; margin: 36px 0 0; }
 }
-/* Experience: a 16:9 photo cover with the company on top; darkens toward the bottom where the text sits. */
-.xp-cover { position: relative; margin: 0 0 40px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--edge2); background: var(--card); }
-.xp-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* Experience: a 16:9 photo with no frame. Its sides crumble into the page (award-mask.webp) and dust drifts on
+   into the margins; it darkens toward the bottom where the company name sits. */
+.xp-cover { position: relative; margin: 0 0 40px; aspect-ratio: 16 / 9; }
+.xp-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+  /* Two masks multiplied: the grainy sides, and a soft fade at the top and bottom. */
+  --fade: linear-gradient(180deg, transparent, rgb(0 0 0 / .12) 4%, rgb(0 0 0 / .5) 11%, rgb(0 0 0 / .88) 18%, #000 24%, #000 80%, rgb(0 0 0 / .5) 90%, transparent);
+  -webkit-mask: url(/assets/award-mask.webp) 0 0 / 100% 100% no-repeat, var(--fade); -webkit-mask-composite: source-in;
+  mask: url(/assets/award-mask.webp) 0 0 / 100% 100% no-repeat, var(--fade); mask-composite: intersect; }
 .xp-cover::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgb(9 9 11 / .05) 0%, rgb(9 9 11 / .15) 40%, rgb(9 9 11 / .7) 72%, rgb(9 9 11 / .92) 100%); }
-.xp-cover figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 36px 32px; }
+/* Dust drifting off the photo (scripts/dust.js). */
+.xp-cover canvas.dust { position: absolute; z-index: 1; left: 0; top: 0; max-width: none; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.xp-cover canvas.dust.on { opacity: 1; }
+.xp-cover figcaption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 0 24px; }
 .xp-cover h3 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.025em; margin: 0 0 4px; }
 .xp-cover p { margin: 0; color: var(--muted); font-size: 15px; }
 /* Phones: a 16:9 frame is too short for text over it, so the text moves under the photo, which fades into the card. */
 @media (max-width: 560px) {
-  .xp-cover { aspect-ratio: auto; border-radius: 16px; margin-bottom: 32px; }
+  .xp-cover { aspect-ratio: auto; margin-bottom: 32px; }
   .xp-cover img { position: relative; display: block; height: auto; aspect-ratio: 4 / 3; object-position: 50% 45%; }
-  .xp-cover::after { bottom: auto; aspect-ratio: 4 / 3; background: linear-gradient(180deg, transparent 55%, var(--card) 100%); }
-  .xp-cover figcaption { position: relative; padding: 4px 20px 20px; }
+  .xp-cover::after { bottom: auto; aspect-ratio: 4 / 3; background: linear-gradient(180deg, transparent 55%, var(--bg) 100%); }
+  .xp-cover figcaption { position: relative; padding: 4px 0 0; }
   .xp-cover h3 { font-size: 22px; }
   .xp-cover p { font-size: 14px; }
 }
