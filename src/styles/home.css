@@ -20,20 +20,21 @@ h1 em { font-style: normal; background: linear-gradient(92deg, #fff 0%, #c3d3ff 
 .scroll-hint { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; z-index: 1; font: 12px var(--mono); color: var(--faint); letter-spacing: .1em; }
 
 section { padding: 104px 0; }
-/* Beams: long tilted ellipses of light, hot at one end, mostly off the page edge. Three on the whole page, none
-   behind the award photo. They sit under the content and never animate. */
+/* Beams: a slanted streak of light drawn only with dots, on the hero's 16px grid. No blur, no colour wash.
+   ::before is the whole streak in quiet grey, ::after its core: bigger dots in the accent colour.
+   They live mostly in the page margin, clear of the text. */
 .beam { position: relative; overflow-x: clip; }
-.beam::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: max(1100px, 96vw); height: 620px; rotate: -24deg;
-  background:
-    radial-gradient(22% 26% at 24% 50%, rgb(190 225 255 / .4), transparent),
-    radial-gradient(38% 36% at 32% 50%, rgb(72 142 255 / .4), transparent),
-    radial-gradient(50% 50% at 50% 50%, rgb(26 76 206 / .42), transparent); }
-#work.beam::before { right: -36vw; top: -250px; scale: -1 1; rotate: 24deg; opacity: .85; }
-#do.beam::before { left: -37vw; top: -270px; }
-footer.beam::before { left: 50%; bottom: -470px; height: 640px; translate: -50% 0; rotate: none;
-  background: radial-gradient(26% 40% at 50% 50%, rgb(150 200 255 / .34), transparent), radial-gradient(50% 50% at 50% 50%, rgb(26 76 206 / .5), transparent); }
+.beam::before, .beam::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: clamp(200px, 50vw - 270px, 1080px); height: 720px;
+  --slope: 156deg; --reach: 90deg; --half: 26%; --far: 94%;
+  background: radial-gradient(circle, rgb(214 224 236 / .62) 1.1px, transparent 1.6px) 0 0 / 16px 16px;
+  -webkit-mask: linear-gradient(var(--slope), transparent calc(50% - var(--half)), #000 50%, transparent calc(50% + var(--half))), linear-gradient(var(--reach), #000, transparent var(--far)), linear-gradient(transparent, #000 30%, #000 70%, transparent); -webkit-mask-composite: source-in, source-in;
+  mask: linear-gradient(var(--slope), transparent calc(50% - var(--half)), #000 50%, transparent calc(50% + var(--half))), linear-gradient(var(--reach), #000, transparent var(--far)), linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-composite: intersect, intersect; }
+.beam::after { --half: 14%; --far: 70%; background-image: radial-gradient(circle, rgb(var(--accent-rgb)) 1.9px, transparent 2.5px); }
+#do.beam::before, #do.beam::after { left: 0; top: -400px; }
+#work.beam::before, #work.beam::after { right: 0; top: -250px; --slope: 204deg; --reach: 270deg; }
+footer.beam::before, footer.beam::after { right: 0; bottom: -260px; --slope: 156deg; --reach: 270deg; }
 footer.beam { overflow: clip; }
-@media (max-width: 700px) { .beam::before { width: 900px; height: 460px; } #work.beam::before { right: -500px; } #do.beam::before { left: -420px; } }
+@media (max-width: 700px) { .beam::before, .beam::after { opacity: .4; } }
 #blog, #do, #certs, .est { padding-bottom: 64px; }
 .head p { text-wrap: pretty; color: var(--muted); font-size: 18px; max-width: 60ch; margin: 0 0 44px; }
 .head p q { color: var(--text); }
@@ -292,6 +293,9 @@ footer .label { display: block; margin-bottom: 10px; }
 /* Certifications */
 .certs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .cert { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 26px 16px 22px; border-radius: 18px; text-decoration: none; }
+/* The badges' own colours: Claude terracotta, AWS slate and orange. */
+.cert.lit { --c1: 255 196 168; --c2: 206 104 72; --c3: 120 62 46; }
+.cert.lit.aws { --c1: 190 214 236; --c2: 74 108 140; --c3: 232 146 40; }
 .cert:hover { transform: translateY(-4px) rotate(-.5deg); }
 .cert img { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 10px 22px rgb(0 0 0 / .5)); transition: transform .4s cubic-bezier(.22,1,.36,1); }
 .cert:hover img { transform: scale(1.06) rotate(-4deg); }
