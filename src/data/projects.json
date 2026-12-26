@@ -8,9 +8,8 @@
       "Take control of an agent's window, then return control when ready.",
       "Writes repro reports and captioned recordings while an agent reproduces a bug."
     ],
-    "stats": [["90+", "end-to-end tests on main"], ["70+", "unit tests on main"], ["MIT", "license"]],
     "tags": ["TypeScript", "Chrome MV3", "MCP", "Local broker"],
-    "media": { "type": "video", "fit": "fit", "src": "/assets/overtake.mp4", "poster": "/assets/overtake-poster.jpg", "label": "Agents work in their own Chrome windows; a person takes over one of them and gives control back" },
+    "media": { "type": "video", "fit": "fit", "src": "/assets/overtake.mp4", "poster": "/assets/overtake-poster.jpg", "start": 3, "label": "Agents work in their own Chrome windows; a person takes over one of them and gives control back" },
     "links": [
       { "label": "Visit Overtake", "href": "https://overtake.morunai.com" },
       { "label": "View on GitHub", "href": "https://github.com/morunai/overtake" }
@@ -25,7 +24,6 @@
       "Shows the untouched Claude Code TUI, so every flag, slash command, hook and plugin works as it does in a terminal.",
       "Threads name themselves and can hand work to each other through a small MCP server."
     ],
-    "stats": [["Native", "SwiftUI and AppKit"], ["Mac + iPhone", "the iPhone app is experimental"], ["MIT", "license"]],
     "tags": ["Swift", "SwiftUI", "tmux", "MCP"],
     "media": { "type": "image", "fit": "left", "src": "/assets/undercut.webp", "alt": "Undercut's main window: a sidebar of projects and threads, and a tab where Claude Code edits a file and runs tests" },
     "links": [
@@ -42,9 +40,8 @@
       "Learns the car's forward axis on its own, however the phone is mounted.",
       "Draws about 1,000 dots with Canvas in roughly 16 fill calls per frame."
     ],
-    "stats": [["100 Hz", "accelerometer"], ["~1,000", "dots per frame"], ["×1–×5", "speed multiplier"]],
     "tags": ["Swift", "SwiftUI", "Core Motion", "Kalman filter"],
-    "media": { "type": "video", "fit": "ds", "src": "/assets/dotspeed.mp4", "label": "Dotspeed accelerating from 0 to 200 km/h in landscape" },
+    "media": { "type": "video", "fit": "ds", "src": "/assets/dotspeed.mp4", "poster": "/assets/dotspeed-poster.jpg", "label": "Dotspeed accelerating from 0 to 200 km/h in landscape" },
     "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/dotspeed" }]
   },
   {
@@ -56,7 +53,6 @@
       "Never decides by majority vote; an inconclusive result is a valid result.",
       "Runs a local-first offline demo with no API key."
     ],
-    "stats": [["0", "majority votes"], ["Offline", "demo, no API key"], ["MIT", "license"]],
     "tags": ["Python", "Offline demo", "Multi-LLM", "Replay verification"],
     "media": { "type": "image", "src": "/assets/tribunal.jpg", "alt": "Three robot judges hold up different answers while an engineer scratches their head" },
     "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/reasoning-tribunal" }]

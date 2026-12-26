@@ -41,10 +41,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="head reveal">
         <span class="label"><b>01</b> · Projects</span>
         <h2>Selected projects.</h2>
-        <p>Browser tooling for AI agents, an iPhone speedometer, and a tool for reviewing LLM decisions. Source code is linked below.</p>
+        <p>Browser tooling for AI agents, a native Mac app for Claude Code, an iPhone speedometer, and a tool for reviewing LLM decisions. Source code is linked below.</p>
       </div>
       <div class="work">
-        {projects.map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} />)}
+        {projects.map((p, i) => <ProjectCard project={p} open={i === 0} />)}
       </div>
     </div>
   </section>
@@ -126,6 +126,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import '../scripts/reveal.js';
+  import '../scripts/deck.js';
   import '../scripts/dust.js';
   import '../scripts/spotlight.js';
   import '../scripts/terminal.js';
