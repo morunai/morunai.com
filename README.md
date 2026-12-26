@@ -35,7 +35,6 @@ npm run dev      # http://localhost:4321
 | --- | --- |
 | `npm run build` | Build the site into `dist/` |
 | `npm run preview` | Serve the built `dist/` locally |
-| `npm run package` | Build, then zip `dist/` into `morunai-site.zip` for upload |
 
 ## Where things live
 
@@ -48,7 +47,7 @@ src/
   styles/       base.css (shared), effects.css (vignette, grain, spotlight), one file per page
   scripts/      Browser scripts: globe, dot fields, waveform player, scrollspy, terminal
 public/assets/  Images, video and audio, served as is
-scripts/        Build helpers: package.mjs (zip), peaks.mjs (waveform data)
+scripts/        Build helpers: peaks.mjs (waveform data)
 ```
 
 Most edits are data edits:
@@ -59,26 +58,33 @@ Most edits are data edits:
 
 ## Music on the Gear page
 
-The song is licensed, so it is not in this repository: `public/assets/music/` is ignored by git.
-To build the full site, put an audio file there and precompute its waveform (needs ffmpeg):
+The song is not in git: `public/assets/music/` is ignored. It is kept as the assets of the
+[`music` release](https://github.com/morunai/morunai.com/releases/tag/music), and the deploy
+workflow downloads them into that folder before it builds.
+
+To change the song, precompute its waveform (needs ffmpeg), replace the release assets and point
+`data-src` and `data-peaks` in `src/pages/gear.astro` at the new files:
 
 ```sh
-node scripts/peaks.mjs public/assets/music/song.mp3
+node scripts/peaks.mjs public/assets/music/song.m4a
+gh release upload music public/assets/music/song.m4a public/assets/music/song.peaks.json --clobber
+gh release delete-asset music old-song.m4a    # and its old .peaks.json
 ```
 
-Then point `data-src` and `data-peaks` in `src/pages/gear.astro` at the two files. Without them the
-player shows a flat line and stays silent. Everything else works.
+For a local build, download the same files with `gh release download music --dir public/assets/music`.
+Without them the player shows a flat line and stays silent. Everything else works.
 
 ## Deploy
 
-The site is hosted on cPanel. Run `npm run package`, then upload `morunai-site.zip` to `public_html`
-and extract it there.
+Every push to `main` builds the site and publishes it to GitHub Pages
+(`.github/workflows/pages.yml`), served at [morunai.com](https://morunai.com).
 
 ## Credits and license
 
 - The code is MIT licensed (see `LICENSE`).
 - The content is not. The text, photos, project media and the award photo are © Phan Văn Quốc Tuấn, all rights reserved.
 - Certification badges belong to their issuers.
+- The song on the Gear page belongs to its artist, Lunoca. It is not covered by the license.
 - The desk photo on the Gear page is from [Unsplash](https://unsplash.com), under the Unsplash License.
 - Globe land data is from Natural Earth 1:50m (public domain), via world-atlas. It is stored in
   `src/scripts/globe-dots.js` as base64 Int16 pairs.
