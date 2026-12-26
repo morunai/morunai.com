@@ -85,19 +85,17 @@ footer.beam { overflow: clip; }
   .proj.lit.reveal { transition: flex-grow .6s cubic-bezier(.22,1,.36,1), --lit .45s ease, opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
   .proj.open { flex-grow: var(--grow); }
   .proj.open.lit:is(:hover, :focus-within) { --lit: .5; } /* the open card is hovered while it is read: keep the light off the text */
-  .proj .media { aspect-ratio: auto; height: 100%; transition: height .6s cubic-bezier(.22,1,.36,1); }
-  .proj.open .media { height: calc(100% - var(--panel)); }
-  .proj.open .media img { object-position: 50% 24%; }
-  .proj.open .media.left img { object-position: 0 9%; }
-  .proj .media :is(img, video) { transition: filter .5s, scale .6s cubic-bezier(.22,1,.36,1); }
-  .proj:not(.open) .media :is(img, video) { filter: brightness(.62) saturate(.8); object-position: 22% 50%; }
-  .proj:not(.open) .media.ds video { object-position: 14% 50%; }
-  .proj:not(.open) .media.left img { object-position: 5% 50%; }
-  .proj:not(.open):hover .media :is(img, video) { filter: brightness(.85); scale: 1.04; }
+  /* The picture always has the open card's size; a strip is a window onto part of it, and opening only uncovers
+     the rest. --f picks the part: 0 is the left end, 1 the right. */
+  .proj .media { --f: .5; aspect-ratio: auto; height: calc(100% - var(--panel)); }
+  .proj .media.fit { --f: .015; }
+  .proj .media.left { --f: .06; }
+  .proj .media :is(img, video) { inset: 0 auto auto calc((100% - var(--open)) * var(--f)); width: var(--open); max-width: none; transition: filter .5s; }
+  .proj .media img { object-position: 50% 24%; }
+  .proj .media.left img { object-position: 0 9%; }
   .proj .media.fit video { object-position: 50% 0; }
-  .proj:not(.open) .media.fit video { object-position: 2% 50%; }
-  .proj .media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(var(--bg-rgb) / .92), rgb(var(--bg-rgb) / .25) 60%, transparent); transition: opacity .4s; }
-  .proj.open .media::after { opacity: 0; }
+  .proj:not(.open) .media :is(img, video) { filter: brightness(.6) saturate(.8); }
+  .proj:not(.open):hover .media :is(img, video) { filter: brightness(.9); }
   .proj-tab { all: unset; display: block; position: absolute; z-index: 3; inset: 0; cursor: pointer; border-radius: inherit; transition: opacity .3s .15s, visibility 0s; }
   .proj-tab span { position: absolute; left: 50%; bottom: 28px; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; white-space: nowrap; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: #fff; }
   .proj-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; }
