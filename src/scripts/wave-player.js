@@ -1,5 +1,5 @@
 // Waveform player: plays a self-hosted audio file and draws its waveform, SoundCloud style.
-// Bars above the line, a faint reflection below; the played part is blue (the Gear page accent), hovering previews the seek point.
+// Bars above the line, a faint reflection below; the played part is ivory (the site accent), hovering previews the seek point.
 // The waveform is decoded in the browser from the file itself (Web Audio), no API or key.
 (() => {
   document.querySelectorAll('.wave-player').forEach(init);
@@ -17,13 +17,13 @@
     const backdrop = cv.classList.contains('wp-backdrop');
     const BAR = backdrop ? 5 : 2, GAP = backdrop ? 4 : 1;
     const overlay = root.classList.contains('wp-overlay');
-    // Card player: blue progress on grey. Overlay on a photo: white bars like SoundCloud, blue seek preview.
+    // Card player: ivory progress on grey. Overlay on a photo: white bars like SoundCloud, ivory seek preview.
     const C = backdrop
       // Huge waveform behind the page: quiet enough to sit under the title, brighter where it has played.
-      ? { top: 'rgb(255 255 255 / .12)', bot: 'rgb(255 255 255 / .045)', pTop: 'rgb(110 150 255 / .8)', pBot: 'rgb(59 108 235 / .3)', hTop: 'rgb(255 255 255 / .38)', hBot: 'rgb(255 255 255 / .12)' }
+      ? { top: 'rgb(255 255 255 / .12)', bot: 'rgb(255 255 255 / .045)', pTop: 'rgb(242 231 212 / .8)', pBot: 'rgb(218 198 161 / .3)', hTop: 'rgb(255 255 255 / .38)', hBot: 'rgb(255 255 255 / .12)' }
       : overlay
-      ? { top: 'rgb(255 255 255 / .42)', bot: 'rgb(255 255 255 / .16)', pTop: '#fff', pBot: 'rgb(255 255 255 / .42)', hTop: 'rgb(130 165 255 / .9)', hBot: 'rgb(59 108 235 / .35)' }
-      : { top: 'rgb(214 222 232 / .38)', bot: 'rgb(214 222 232 / .14)', pTop: '#5b8cff', pBot: 'rgb(59 108 235 / .35)', hTop: 'rgb(59 108 235 / .55)', hBot: 'rgb(59 108 235 / .2)' };
+      ? { top: 'rgb(255 255 255 / .42)', bot: 'rgb(255 255 255 / .16)', pTop: '#fff', pBot: 'rgb(255 255 255 / .42)', hTop: 'rgb(244 234 218 / .9)', hBot: 'rgb(218 198 161 / .35)' }
+      : { top: 'rgb(214 222 232 / .38)', bot: 'rgb(214 222 232 / .14)', pTop: '#f0e4ce', pBot: 'rgb(218 198 161 / .35)', hTop: 'rgb(218 198 161 / .55)', hBot: 'rgb(218 198 161 / .2)' };
     let peaks = null, hover = -1, w = 0, h = 0, raf = 0;
     const literal = cv.dataset.style === 'literal';
     // The literal waveform is scenery until it is used: low and dim at rest, a bit clearer under the pointer,
@@ -134,12 +134,12 @@
       ctx.save();
       ctx.globalAlpha = .38 + .5 * lift;
       ctx.translate(0, mid); ctx.scale(1, tall); ctx.translate(0, -mid);
-      // The song is silver; only the played part is in the accent blue, the seek preview sits in between.
-      band(0, px, 'rgb(74 122 236 / .9)', 'rgb(140 176 255 / 1)');                         // played
-      if (hx > px) band(px, hx, 'rgb(126 146 190 / .75)', 'rgb(186 202 236 / .9)');         // seek preview
+      // The song is silver; only the played part is in the accent ivory, the seek preview sits in between.
+      band(0, px, 'rgb(224 207 176 / .9)', 'rgb(244 236 221 / 1)');                         // played
+      if (hx > px) band(px, hx, 'rgb(160 156 148 / .75)', 'rgb(243 239 233 / .9)');         // seek preview
       band(Math.max(px, hx), w, 'rgb(112 120 134 / .6)', 'rgb(170 178 192 / .7)');            // still to come
       ctx.fillStyle = 'rgb(255 255 255 / .18)'; ctx.fillRect(0, mid, w, 1);                 // zero line
-      if (px > 0) { ctx.fillStyle = 'rgb(220 232 255 / 1)'; ctx.fillRect(Math.round(px), 0, 2, h); }
+      if (px > 0) { ctx.fillStyle = 'rgb(251 249 243 / 1)'; ctx.fillRect(Math.round(px), 0, 2, h); }
       if (hx >= 0) { ctx.fillStyle = 'rgb(255 255 255 / .8)'; ctx.fillRect(Math.round(hx), 0, 1, h); }
       ctx.restore();
       edgeFade();
@@ -162,8 +162,8 @@
         ctx.fillStyle = bot; ctx.fillRect(x, base + 1, BAR, down);
       }
       if (overlay && !backdrop) { ctx.fillStyle = 'rgb(255 255 255 / .35)'; ctx.fillRect(0, base, w, 1); }
-      if (overlay && played > 0) { ctx.fillStyle = backdrop ? 'rgb(90 135 255 / .9)' : '#fff'; ctx.fillRect(Math.round(played * w), 0, backdrop ? 2 : 1, h); }
-      if (hover >= 0) { ctx.fillStyle = overlay ? 'rgb(130 165 255 / .9)' : 'rgb(255 255 255 / .7)'; ctx.fillRect(Math.round(hover * w), 0, 1, h); }
+      if (overlay && played > 0) { ctx.fillStyle = backdrop ? 'rgb(240 227 205 / .9)' : '#fff'; ctx.fillRect(Math.round(played * w), 0, backdrop ? 2 : 1, h); }
+      if (hover >= 0) { ctx.fillStyle = overlay ? 'rgb(244 234 218 / .9)' : 'rgb(255 255 255 / .7)'; ctx.fillRect(Math.round(hover * w), 0, 1, h); }
     }
 
     function tick() {

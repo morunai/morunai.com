@@ -3,7 +3,7 @@
   /* Near black, so the few gradient lights (.beam in home.css) carry the colour. */
   --bg: #07080d; --bg-rgb: 7 8 13;
   --card: #10121a; --card2: #171a24; --card-rgb: 16 18 26; --edge: #20232e; --edge2: #2c303d;
-  --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --accent: #5b8cff; --accent-dim: rgb(91 140 255 / .14); --accent-rgb: 91 140 255;
+  --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --accent: #f0e4ce; --accent-deep: #dcc497; /* ivory, and a deeper one for large text next to white */ --accent-dim: rgb(240 228 206 / .14); --accent-rgb: 240 228 206;
   --sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

@@ -17,7 +17,7 @@
 @property --lit { syntax: "<number>"; inherits: false; initial-value: 0; }
 .lit {
   --lit: .34; --gx: 62%;
-  --c1: 160 212 255; --c2: 38 98 232; --c3: 28 110 190; /* hot spot, main light, far side; a card can bring its own */
+  --c1: 230 234 240; --c2: 116 124 136; --c3: 70 76 88; /* hot spot, main light, far side; a card can bring its own */
   border: 1px solid transparent;
   --lit-bg:
     radial-gradient(34% 22% at var(--gx) 101%, rgb(var(--c1) / calc(var(--lit) * .55)), transparent) padding-box,

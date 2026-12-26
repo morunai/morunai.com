@@ -58,7 +58,7 @@ nav:not(.scrolled) { background: transparent; backdrop-filter: none; }
 .wp-play svg { width: 20px; height: 20px; }
 .wp-play .i-pause, .wave-player.playing .wp-play .i-play { display: none; }
 .wave-player.playing .wp-play .i-pause { display: block; }
-.wave-player.playing .wp-play { background: #3b6ceb; border-color: #3b6ceb; box-shadow: 0 0 0 6px rgb(59 108 235 / .22); }
+.wave-player.playing .wp-play { background: var(--accent); border-color: var(--accent); color: #14120d; box-shadow: 0 0 0 6px rgb(218 198 161 / .22); }
 .wp-meta { display: grid; gap: 3px; min-width: 0; }
 .wp-title { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 16px rgb(0 0 0 / .5); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-wrap: balance; }
 /* Title and artist line may each take two lines (long titles, featured artists), then they are clipped. */
@@ -102,7 +102,7 @@ nav:not(.scrolled) { background: transparent; backdrop-filter: none; }
 /* Small text and accents turn light on the colour. */
 .bento-cell :is(.gear-kind, .gear-external, .chips li, .gear-art .ac) { transition: color .35s, stroke .35s, background-color .35s, border-color .35s; }
 .bento-cell:is(:first-child, :hover, :focus-within) :is(.gear-kind, .gear-external) { color: rgb(255 255 255 / .82); }
-.bento-cell:is(:first-child, :hover, :focus-within) .chips li { color: #eef2ff; background: rgb(6 8 30 / .34); border-color: rgb(255 255 255 / .16); }
+.bento-cell:is(:first-child, :hover, :focus-within) .chips li { color: #fbf9f3; background: rgb(6 8 30 / .34); border-color: rgb(255 255 255 / .16); }
 .bento-cell:is(:first-child, :hover, :focus-within) .gear-art { color: #fff; }
 .bento-cell:is(:first-child, :hover, :focus-within) .gear-art .ac { stroke: rgb(var(--c1)); color: rgb(var(--c1)); }
 .b-wide { grid-column: span 2; }

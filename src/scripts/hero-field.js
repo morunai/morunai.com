@@ -65,7 +65,7 @@ if (cv) {
     }
     for (const [key, path] of paths) {
       const red = (key >> 6) / 10, a = (key & 63) / 50;
-      ctx.fillStyle = `rgba(${Math.round(230 - 139 * red)}, ${Math.round(237 - 97 * red)}, ${Math.round(243 + 12 * red)}, ${a})`;
+      ctx.fillStyle = `rgba(${Math.round(230 + 10 * red)}, ${Math.round(237 - 9 * red)}, ${Math.round(243 - 37 * red)}, ${a})`;
       ctx.fill(path);
     }
   }
