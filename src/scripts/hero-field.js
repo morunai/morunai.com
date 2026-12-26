@@ -33,6 +33,7 @@ if (cv) {
     ctx.clearRect(0, 0, w, h);
     const R = Math.min(380, Math.max(w, h) * 0.4);
     const globe = document.querySelector('.hero-globe')?.globeCircle;
+    const paths = new Map();
     for (let y = GAP / 2; y < h; y += GAP) {
       for (let x = GAP / 2; x < w; x += GAP) {
         const dx = x - pos.x, dy = y - pos.y;
@@ -53,15 +54,26 @@ if (cv) {
           if (band > 0) { a += band * fade * (0.8 + 0.25 * over); r += band * fade * 1.4; red = Math.max(red, band * fade); }
         }
         a = Math.min(1, a);
-        ctx.fillStyle = red > 0.05 ? `rgba(${Math.round(230 - 139 * red)}, ${Math.round(237 - 97 * red)}, ${Math.round(243 + 12 * red)}, ${a.toFixed(3)})` : `rgba(230, 237, 243, ${a.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.fill();
+        // Dots of (nearly) the same colour share one path: a few dozen fills a frame instead of thousands.
+        const ai = Math.round(a * 50), ri = red > 0.05 ? Math.round(red * 10) : 0;
+        if (!ai) continue;
+        const key = ri * 64 + ai;
+        let path = paths.get(key);
+        if (!path) paths.set(key, path = new Path2D());
+        path.moveTo(px + r, py); path.arc(px, py, r, 0, 6.2832);
       }
+    }
+    for (const [key, path] of paths) {
+      const red = (key >> 6) / 10, a = (key & 63) / 50;
+      ctx.fillStyle = `rgba(${Math.round(230 - 139 * red)}, ${Math.round(237 - 97 * red)}, ${Math.round(243 + 12 * red)}, ${a})`;
+      ctx.fill(path);
     }
   }
   function frame(now) { raf = 0; if (!visible) return; draw(now); raf = requestAnimationFrame(frame); }
   hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); target = { x: e.clientX - r.left, y: e.clientY - r.top }; lastMove = performance.now(); }, { passive: true });
   hero.addEventListener('pointerleave', () => { lastMove = -1e9; });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && !reduce) raf = requestAnimationFrame(frame); }).observe(hero);
+  // Stops once only a sliver of the hero is left on screen: nobody sees it, and it costs the section below its frames.
+  new IntersectionObserver((es) => { visible = es.at(-1).intersectionRatio >= .12; if (visible && !raf && !reduce) raf = requestAnimationFrame(frame); }, { threshold: [0, .12] }).observe(hero);
   new ResizeObserver(size).observe(hero);
   size();
   if (!reduce) raf = requestAnimationFrame(frame);
