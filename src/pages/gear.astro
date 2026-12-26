@@ -16,6 +16,7 @@ const count = (s: (typeof sections)[number]) => s.items.reduce((n, item) => n + 
 >
   <Fragment slot="backdrop">
     <canvas class="page-field" aria-hidden="true"></canvas>
+    <div class="gear-wash" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
   </Fragment>
@@ -36,6 +37,7 @@ const count = (s: (typeof sections)[number]) => s.items.reduce((n, item) => n + 
       </dl>
       <canvas class="wp-backdrop" id="deskWave" data-quiet-field data-style="literal" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
       <figure class="workspace-photo">
+        <span class="rays" aria-hidden="true"></span>
         <div class="photo-stage" data-quiet-field>
           <img src="/assets/workspace-stock.jpg" width="1920" height="1315" alt="Stock photo of a dark desk with a monitor, laptop, keyboard, desk lamp, and plants" fetchpriority="high" />
           <span class="wp-scrim" aria-hidden="true"></span>

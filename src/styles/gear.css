@@ -1,5 +1,6 @@
 /* Gear page: intro and desk photo with a waveform player, then the kit as bento cards.
    Same 1120px column as the nav and footer, so every edge lines up. */
+html { overflow-x: clip; } /* on html too, so body clips the light shafts itself and the page never gets wider */
 body { position: relative; overflow-x: clip; }
 .grain { mix-blend-mode: normal; opacity: .035; } /* a blended grain over the live field cost too much GPU */
 
@@ -28,6 +29,21 @@ body { position: relative; overflow-x: clip; }
 .workspace-photo { grid-area: photo; position: relative; z-index: 1; margin: 0; }
 .photo-stage { position: relative; overflow: hidden; isolation: isolate; border-radius: 18px; }
 .photo-stage img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% 70%; border-radius: 18px; }
+
+/* Light: shafts fall from the top right and land on the top edge of the photo, which glows where they hit.
+   They hang off the photo, so they meet it at every width. Playing the song turns them up. */
+.gear-wash { position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 900px; pointer-events: none;
+  background: radial-gradient(58% 78% at 92% 4%, rgb(66 62 224 / .62), rgb(48 44 180 / .3) 45%, transparent); }
+nav:not(.scrolled) { background: transparent; backdrop-filter: none; }
+.rays { position: absolute; z-index: -1; left: 6%; right: 2%; bottom: calc(100% - 4px); height: 460px; pointer-events: none; opacity: .82; transition: opacity 1.2s ease;
+  transform: skewX(-40deg); transform-origin: 50% 100%; filter: blur(9px);
+  background: linear-gradient(90deg, transparent, rgb(96 88 255 / .55) 14%, rgb(150 140 255 / .8) 24%, rgb(92 84 255 / .62) 36%, rgb(84 78 250 / .5) 46%, rgb(186 170 255 / .92) 58%, rgb(104 96 255 / .7) 66%, rgb(78 74 245 / .5) 80%, transparent);
+  -webkit-mask-image: linear-gradient(0deg, #000, rgb(0 0 0 / .62) 45%, rgb(0 0 0 / .22) 85%, transparent); mask-image: linear-gradient(0deg, #000, rgb(0 0 0 / .62) 45%, rgb(0 0 0 / .22) 85%, transparent); }
+.workspace-photo::before { content: ""; position: absolute; z-index: -1; left: -8%; right: -6%; top: -46px; height: 110px; pointer-events: none; opacity: .9; transition: opacity 1.2s ease; filter: blur(8px);
+  background: radial-gradient(34% 46% at 58% 46%, #fff, rgb(255 240 250 / .85) 40%, transparent), radial-gradient(50% 50% at 52% 48%, rgb(176 160 255 / .95), transparent); }
+.workspace-photo::after { content: ""; position: absolute; z-index: -1; inset: -7px; border-radius: 25px; pointer-events: none;
+  background: linear-gradient(180deg, rgb(232 226 255 / .8), rgb(140 130 255 / .3) 34%, rgb(120 112 255 / .12)); }
+.workspace-photo:has(.wave-player.playing) :is(.rays), .workspace-photo:has(.wave-player.playing)::before { opacity: 1; }
 
 /* Waveform player over the photo (scripts/wave-player.js) */
 .wp-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
@@ -114,6 +130,8 @@ body { position: relative; overflow-x: clip; }
 
 @media (max-width: 980px) {
   .workspace-layout { grid-template-columns: 1fr; grid-template-areas: "stats" "photo"; row-gap: 28px; }
+  .rays { height: 130px; }
+  .ws-stats { z-index: 2; background: rgb(var(--bg-rgb) / .86); }
   .wp-backdrop { top: auto; bottom: 0; transform: none; height: 240px; }
   /* dense: a single cell left before a wide one is filled by the next single cell instead of leaving a hole. */
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
