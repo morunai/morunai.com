@@ -89,14 +89,16 @@ nav:not(.scrolled) { background: transparent; backdrop-filter: none; }
 @property --flood { syntax: "<number>"; inherits: false; initial-value: 0; }
 .bento-cell.lit {
   background:
-    radial-gradient(26px 70% at 0% 62%, rgb(150 208 255 / calc(var(--flood) * .95)), transparent) padding-box,
-    radial-gradient(34% 85% at 0% 72%, rgb(72 122 255 / calc(var(--flood) * .8)), transparent) padding-box,
-    radial-gradient(78% 125% at 0% 72%, rgb(44 58 232 / calc(var(--flood) * .95)), rgb(38 40 205 / calc(var(--flood) * .72)) 48%, transparent) padding-box,
-    radial-gradient(60% 90% at 0% 70%, rgb(160 205 255 / calc(var(--flood) * .8)), transparent) border-box,
+    radial-gradient(30% 90% at 0% 78%, rgb(84 124 255 / calc(var(--flood) * .42)), transparent) padding-box,
+    radial-gradient(64% 125% at 0% 78%, rgb(44 52 200 / calc(var(--flood) * .82)), rgb(36 36 160 / calc(var(--flood) * .55)) 46%, transparent) padding-box,
+    radial-gradient(60% 90% at 0% 78%, rgb(140 170 255 / calc(var(--flood) * .6)), transparent) border-box,
     var(--lit-bg);
   transition: --lit .45s ease, --flood .55s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1);
 }
 .bento-cell.lit:is(:first-child, :hover, :focus-within) { --flood: 1; --lit: .2; }
+/* The flood's far edge breaks into dust (scripts/card-dust.js). */
+.card-dust { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .45s; }
+.card-dust.on { opacity: 1; }
 /* Small text and accents turn light on the blue. */
 .bento-cell :is(.gear-kind, .gear-external, .chips li, .gear-art .ac) { transition: color .35s, stroke .35s, background-color .35s, border-color .35s; }
 .bento-cell:is(:first-child, :hover, :focus-within) :is(.gear-kind, .gear-external) { color: rgb(255 255 255 / .82); }
