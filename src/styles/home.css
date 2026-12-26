@@ -20,12 +20,20 @@ h1 em { font-style: normal; background: linear-gradient(92deg, #fff 0%, #c3d3ff 
 .scroll-hint { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; z-index: 1; font: 12px var(--mono); color: var(--faint); letter-spacing: .1em; }
 
 section { padding: 104px 0; }
-/* The page changes tone as you scroll: darkest around the award photo, a step lighter from the blog to the
-   certifications. Every change is a long fade, so no section edge shows. */
-#experience { background: linear-gradient(180deg, transparent, var(--bg-deep) 260px, var(--bg-deep) calc(100% - 320px), transparent); }
-#blog { background: linear-gradient(180deg, transparent, var(--bg-lift) 280px); }
-#do { background: var(--bg-lift); }
-#certs { background: linear-gradient(180deg, var(--bg-lift) calc(100% - 280px), transparent); }
+/* Beams: long tilted ellipses of light, hot at one end, mostly off the page edge. Three on the whole page, none
+   behind the award photo. They sit under the content and never animate. */
+.beam { position: relative; overflow-x: clip; }
+.beam::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: max(1100px, 96vw); height: 620px; rotate: -24deg;
+  background:
+    radial-gradient(22% 26% at 24% 50%, rgb(236 160 255 / .5), transparent),
+    radial-gradient(38% 36% at 32% 50%, rgb(139 92 246 / .42), transparent),
+    radial-gradient(50% 50% at 50% 50%, rgb(64 72 230 / .42), transparent); }
+#work.beam::before { right: -36vw; top: -250px; scale: -1 1; rotate: 24deg; opacity: .85; }
+#do.beam::before { left: -37vw; top: -270px; }
+footer.beam::before { left: 50%; bottom: -470px; height: 640px; translate: -50% 0; rotate: none;
+  background: radial-gradient(26% 40% at 50% 50%, rgb(200 150 255 / .4), transparent), radial-gradient(50% 50% at 50% 50%, rgb(64 72 230 / .5), transparent); }
+footer.beam { overflow: clip; }
+@media (max-width: 700px) { .beam::before { width: 900px; height: 460px; } #work.beam::before { right: -500px; } #do.beam::before { left: -420px; } }
 #blog, #do, #certs, .est { padding-bottom: 64px; }
 .head p { color: var(--muted); font-size: 18px; max-width: 60ch; margin: 0 0 44px; }
 .head p q { color: var(--text); }
@@ -34,7 +42,7 @@ section { padding: 104px 0; }
 .est .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
 .est h2 em { font-style: normal; color: var(--accent); }
 .est p { color: var(--muted); font-size: 17px; margin: 0; }
-.term { border: 1px solid var(--edge); border-radius: 16px; background: #0a0d13; overflow: hidden; box-shadow: 0 30px 60px -34px rgb(0 0 0 / .9); }
+.term { border: 1px solid var(--edge); border-radius: 16px; background: #090a10; overflow: hidden; box-shadow: 0 30px 60px -34px rgb(0 0 0 / .9); }
 .term .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--edge); font: 12px var(--mono); color: var(--faint); }
 .term .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2a31; }
 .term .bar span { margin-left: 8px; }
@@ -180,7 +188,7 @@ footer .label { display: block; margin-bottom: 10px; }
   -webkit-mask: url(/assets/award-mask.webp) 0 0 / 100% 100% no-repeat, var(--fade); -webkit-mask-composite: source-in;
   mask: url(/assets/award-mask.webp) 0 0 / 100% 100% no-repeat, var(--fade); mask-composite: intersect; }
 .xp-cover::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgb(var(--bg-deep-rgb) / .05) 0%, rgb(var(--bg-deep-rgb) / .15) 40%, rgb(var(--bg-deep-rgb) / .7) 72%, rgb(var(--bg-deep-rgb) / .92) 100%); }
+  background: linear-gradient(180deg, rgb(var(--bg-rgb) / .05) 0%, rgb(var(--bg-rgb) / .15) 40%, rgb(var(--bg-rgb) / .7) 72%, rgb(var(--bg-rgb) / .92) 100%); }
 /* Dust drifting off the photo (scripts/dust.js). */
 .xp-cover canvas.dust { position: absolute; z-index: 1; left: 0; top: 0; max-width: none; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
 .xp-cover canvas.dust.on { opacity: 1; }
@@ -191,7 +199,7 @@ footer .label { display: block; margin-bottom: 10px; }
 @media (max-width: 560px) {
   .xp-cover { aspect-ratio: auto; margin-bottom: 32px; }
   .xp-cover img { position: relative; display: block; height: auto; aspect-ratio: 4 / 3; object-position: 50% 45%; }
-  .xp-cover::after { bottom: auto; aspect-ratio: 4 / 3; background: linear-gradient(180deg, transparent 55%, var(--bg-deep) 100%); }
+  .xp-cover::after { bottom: auto; aspect-ratio: 4 / 3; background: linear-gradient(180deg, transparent 55%, var(--bg) 100%); }
   .xp-cover figcaption { position: relative; padding: 4px 0 0; }
   .xp-cover h3 { font-size: 22px; }
   .xp-cover p { font-size: 14px; }

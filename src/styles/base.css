@@ -1,8 +1,8 @@
 /* Shared by every page: colour tokens, type, the nav and buttons. */
 :root {
-  /* Night blue, not black. --bg-deep sits under the award photo, --bg-lift under the quieter lower sections. */
-  --bg: #0b0e14; --bg-rgb: 11 14 20; --bg-deep: #080a0f; --bg-deep-rgb: 8 10 15; --bg-lift: #10141d;
-  --card: #131720; --card2: #191e29; --card-rgb: 19 23 32; --edge: #232936; --edge2: #2f3645;
+  /* Near black, so the few gradient lights (.beam in home.css) carry the colour. */
+  --bg: #07080d; --bg-rgb: 7 8 13;
+  --card: #10121a; --card2: #171a24; --card-rgb: 16 18 26; --edge: #20232e; --edge2: #2c303d;
   --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --accent: #5b8cff; --accent-dim: rgb(91 140 255 / .14); --accent-rgb: 91 140 255;
   --sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -11,6 +11,8 @@
 html { scroll-behavior: smooth; background: var(--bg); }
 body { margin: 0; background: transparent; color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
+/* Fine grain over the page background: keeps the dark gradients from banding. */
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(/assets/grain.webp); }
 img, video { display: block; max-width: 100%; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 .label { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
