@@ -1,7 +1,7 @@
 // Gear cards: where the blue flood runs out it breaks into dust that drifts right and fades.
 // Runs for the lead cards while they are on screen, and for any other card while it is hovered or focused.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const COLORS = ['140 168 255', '104 118 255', '178 208 255', '146 126 255'];
+const COLORS = ['140 168 255', '84 140 255', '178 208 255', '120 192 255'];
 
 document.querySelectorAll('.bento-cell').forEach((cell) => {
   const lead = cell.matches(':first-child');

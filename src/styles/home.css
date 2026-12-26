@@ -25,13 +25,13 @@ section { padding: 104px 0; }
 .beam { position: relative; overflow-x: clip; }
 .beam::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: max(1100px, 96vw); height: 620px; rotate: -24deg;
   background:
-    radial-gradient(22% 26% at 24% 50%, rgb(236 160 255 / .5), transparent),
-    radial-gradient(38% 36% at 32% 50%, rgb(139 92 246 / .42), transparent),
-    radial-gradient(50% 50% at 50% 50%, rgb(64 72 230 / .42), transparent); }
+    radial-gradient(22% 26% at 24% 50%, rgb(190 225 255 / .4), transparent),
+    radial-gradient(38% 36% at 32% 50%, rgb(72 142 255 / .4), transparent),
+    radial-gradient(50% 50% at 50% 50%, rgb(26 76 206 / .42), transparent); }
 #work.beam::before { right: -36vw; top: -250px; scale: -1 1; rotate: 24deg; opacity: .85; }
 #do.beam::before { left: -37vw; top: -270px; }
 footer.beam::before { left: 50%; bottom: -470px; height: 640px; translate: -50% 0; rotate: none;
-  background: radial-gradient(26% 40% at 50% 50%, rgb(200 150 255 / .4), transparent), radial-gradient(50% 50% at 50% 50%, rgb(64 72 230 / .5), transparent); }
+  background: radial-gradient(26% 40% at 50% 50%, rgb(150 200 255 / .34), transparent), radial-gradient(50% 50% at 50% 50%, rgb(26 76 206 / .5), transparent); }
 footer.beam { overflow: clip; }
 @media (max-width: 700px) { .beam::before { width: 900px; height: 460px; } #work.beam::before { right: -500px; } #do.beam::before { left: -420px; } }
 #blog, #do, #certs, .est { padding-bottom: 64px; }

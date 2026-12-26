@@ -1,6 +1,7 @@
 [
   {
     "name": "Overtake",
+    "glow": ["255 150 130", "206 44 40", "140 30 36"],
     "kind": "Open source · Browser tooling",
     "summary": "Workspaces for AI agents in your existing Chrome browser, with a Chrome MV3 extension, local broker, and MCP server.",
     "points": [
@@ -17,6 +18,7 @@
   },
   {
     "name": "Undercut",
+    "glow": ["255 206 170", "214 116 78", "96 134 74"],
     "kind": "Native Mac app · Claude Code",
     "summary": "A native Mac home for the real Claude Code CLI. Sessions live in a private tmux server, so closing or crashing a window never kills them. A personal tool, unofficial and not affiliated with Anthropic.",
     "points": [
@@ -33,6 +35,7 @@
   },
   {
     "name": "Dotspeed",
+    "glow": ["255 214 120", "212 132 20", "150 78 10"],
     "kind": "iPhone speedometer · SwiftUI",
     "summary": "An iPhone speedometer that fuses GPS and the accelerometer with a Kalman filter, shown inside a dot-matrix funnel that pulses faster as you accelerate.",
     "points": [
@@ -46,6 +49,7 @@
   },
   {
     "name": "Reasoning Tribunal",
+    "glow": ["170 236 224", "42 142 134", "214 98 78"],
     "kind": "Python · Decision review",
     "summary": "Evidence integrity over model agreement. When several LLMs give different, equally convincing answers, it does not pick a winner: it shows what each answer rests on, with deterministic arithmetic and replay verification.",
     "points": [

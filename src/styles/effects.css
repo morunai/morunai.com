@@ -17,17 +17,18 @@
 @property --lit { syntax: "<number>"; inherits: false; initial-value: 0; }
 .lit {
   --lit: .34; --gx: 62%;
+  --c1: 160 212 255; --c2: 38 98 232; --c3: 28 110 190; /* hot spot, main light, far side; a card can bring its own */
   border: 1px solid transparent;
   --lit-bg:
-    radial-gradient(34% 22% at var(--gx) 101%, rgb(126 208 255 / calc(var(--lit) * .62)), transparent) padding-box,
-    radial-gradient(62% 44% at calc(var(--gx) + 24%) 106%, rgb(72 70 240 / calc(var(--lit) * .8)), transparent) padding-box,
-    radial-gradient(50% 40% at calc(var(--gx) - 44%) 108%, rgb(168 85 247 / calc(var(--lit) * .42)), transparent) padding-box,
+    radial-gradient(34% 22% at var(--gx) 101%, rgb(var(--c1) / calc(var(--lit) * .55)), transparent) padding-box,
+    radial-gradient(62% 44% at calc(var(--gx) + 24%) 106%, rgb(var(--c2) / calc(var(--lit) * .72)), transparent) padding-box,
+    radial-gradient(50% 40% at calc(var(--gx) - 44%) 108%, rgb(var(--c3) / calc(var(--lit) * .36)), transparent) padding-box,
     radial-gradient(90% 60% at 0% 0%, rgb(255 255 255 / .06), transparent) padding-box,
     linear-gradient(var(--card), var(--card)) padding-box,
-    radial-gradient(46% 60% at var(--gx) 100%, rgb(176 226 255 / calc(.12 + var(--lit) * .88)), transparent) border-box,
-    linear-gradient(180deg, rgb(255 255 255 / .1), rgb(255 255 255 / .07) 45%, rgb(124 104 255 / calc(.12 + var(--lit) * .8))) border-box;
+    radial-gradient(46% 60% at var(--gx) 100%, rgb(var(--c1) / calc(.12 + var(--lit) * .88)), transparent) border-box,
+    linear-gradient(180deg, rgb(255 255 255 / .1), rgb(255 255 255 / .07) 45%, rgb(var(--c2) / calc(.12 + var(--lit) * .8))) border-box;
   background: var(--lit-bg);
-  box-shadow: 0 26px 50px -30px rgb(72 70 240 / calc(var(--lit) * .9));
+  box-shadow: 0 26px 50px -30px rgb(var(--c2) / calc(var(--lit) * .7));
   transition: --lit .45s ease, transform .35s cubic-bezier(.22,1,.36,1);
 }
 .lit.reveal { transition: --lit .45s ease, opacity .7s ease, transform .5s cubic-bezier(.22,1,.36,1); }

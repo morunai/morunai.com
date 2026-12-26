@@ -33,16 +33,16 @@ body { position: relative; overflow-x: clip; }
 /* Light: shafts fall from the top right and land on the top edge of the photo, which glows where they hit.
    They hang off the photo, so they meet it at every width. Playing the song turns them up. */
 .gear-wash { position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 900px; pointer-events: none;
-  background: radial-gradient(58% 78% at 92% 4%, rgb(66 62 224 / .62), rgb(48 44 180 / .3) 45%, transparent); }
+  background: radial-gradient(58% 78% at 92% 4%, rgb(30 84 214 / .62), rgb(20 58 164 / .3) 45%, transparent); }
 nav:not(.scrolled) { background: transparent; backdrop-filter: none; }
 .rays { position: absolute; z-index: -1; left: 6%; right: 2%; bottom: calc(100% - 4px); height: 460px; pointer-events: none; opacity: .82; transition: opacity 1.2s ease;
   transform: skewX(-40deg); transform-origin: 50% 100%; filter: blur(9px);
-  background: linear-gradient(90deg, transparent, rgb(96 88 255 / .55) 14%, rgb(150 140 255 / .8) 24%, rgb(92 84 255 / .62) 36%, rgb(84 78 250 / .5) 46%, rgb(186 170 255 / .92) 58%, rgb(104 96 255 / .7) 66%, rgb(78 74 245 / .5) 80%, transparent);
+  background: linear-gradient(90deg, transparent, rgb(60 122 255 / .55) 14%, rgb(132 182 255 / .8) 24%, rgb(56 114 255 / .62) 36%, rgb(48 106 245 / .5) 46%, rgb(182 214 255 / .92) 58%, rgb(72 134 255 / .7) 66%, rgb(44 100 240 / .5) 80%, transparent);
   -webkit-mask-image: linear-gradient(0deg, #000, rgb(0 0 0 / .62) 45%, rgb(0 0 0 / .22) 85%, transparent); mask-image: linear-gradient(0deg, #000, rgb(0 0 0 / .62) 45%, rgb(0 0 0 / .22) 85%, transparent); }
 .workspace-photo::before { content: ""; position: absolute; z-index: -1; left: -8%; right: -6%; top: -46px; height: 110px; pointer-events: none; opacity: .9; transition: opacity 1.2s ease; filter: blur(8px);
-  background: radial-gradient(34% 46% at 58% 46%, #fff, rgb(255 240 250 / .85) 40%, transparent), radial-gradient(50% 50% at 52% 48%, rgb(176 160 255 / .95), transparent); }
+  background: radial-gradient(34% 46% at 58% 46%, #fff, rgb(238 247 255 / .85) 40%, transparent), radial-gradient(50% 50% at 52% 48%, rgb(140 188 255 / .95), transparent); }
 .workspace-photo::after { content: ""; position: absolute; z-index: -1; inset: -7px; border-radius: 25px; pointer-events: none;
-  background: linear-gradient(180deg, rgb(232 226 255 / .8), rgb(140 130 255 / .3) 34%, rgb(120 112 255 / .12)); }
+  background: linear-gradient(180deg, rgb(226 238 255 / .8), rgb(110 162 255 / .3) 34%, rgb(90 142 255 / .12)); }
 .workspace-photo:has(.wave-player.playing) :is(.rays), .workspace-photo:has(.wave-player.playing)::before { opacity: 1; }
 
 /* Waveform player over the photo (scripts/wave-player.js) */
@@ -89,8 +89,8 @@ nav:not(.scrolled) { background: transparent; backdrop-filter: none; }
 @property --flood { syntax: "<number>"; inherits: false; initial-value: 0; }
 .bento-cell.lit {
   background:
-    radial-gradient(30% 90% at 0% 78%, rgb(84 124 255 / calc(var(--flood) * .42)), transparent) padding-box,
-    radial-gradient(64% 125% at 0% 78%, rgb(44 52 200 / calc(var(--flood) * .82)), rgb(36 36 160 / calc(var(--flood) * .55)) 46%, transparent) padding-box,
+    radial-gradient(30% 90% at 0% 78%, rgb(92 152 255 / calc(var(--flood) * .42)), transparent) padding-box,
+    radial-gradient(64% 125% at 0% 78%, rgb(26 80 204 / calc(var(--flood) * .82)), rgb(20 56 150 / calc(var(--flood) * .55)) 46%, transparent) padding-box,
     radial-gradient(60% 90% at 0% 78%, rgb(140 170 255 / calc(var(--flood) * .6)), transparent) border-box,
     var(--lit-bg);
   transition: --lit .45s ease, --flood .55s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1);
