@@ -4,9 +4,8 @@
   --bg: #07080d; --bg-rgb: 7 8 13;
   --card: #10121a; --card2: #171a24; --card-rgb: 16 18 26; --edge: #20232e; --edge2: #2c303d;
   --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --accent: #5b8cff; --accent-dim: rgb(91 140 255 / .14); --accent-rgb: 91 140 255;
-  --sans: "Inter Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --display: "Archivo Variable", var(--sans);
-  --mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--bg); }
@@ -18,8 +17,7 @@ img, video { display: block; max-width: 100%; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 .label { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
 .label b { color: var(--accent); font-weight: 500; }
-:is(h1, h2, h3) { font-family: var(--display); font-stretch: 110%; }
-h2 { font-size: clamp(29px, 3.4vw, 43px); line-height: 1.07; letter-spacing: -.03em; margin: 14px 0 14px; }
+h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.035em; margin: 14px 0 14px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Nav: the bottom border only shows once the page is scrolled. The current page gets a floating
