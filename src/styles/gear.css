@@ -19,7 +19,7 @@ body { position: relative; overflow-x: clip; }
 .workspace-header h1 .dot { color: var(--accent); }
 .workspace-lede { margin: 0 0 6px; max-width: 30ch; color: #b2b9c3; font-size: 18px; }
 
-.ws-stats { grid-area: stats; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; width: fit-content; margin: 0; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; overflow: hidden; background: rgb(12 12 15 / .82); }
+.ws-stats { grid-area: stats; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; width: fit-content; margin: 0; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; overflow: hidden; background: rgb(var(--bg-rgb) / .82); }
 .ws-stats div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px 18px; border-right: 1px solid rgb(255 255 255 / .08); }
 .ws-stats div:last-child { border-right: 0; }
 .ws-stats dd { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -66,7 +66,7 @@ body { position: relative; overflow-x: clip; }
 .bento-cell {
   position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; padding: 22px;
   border: 1px solid rgb(255 255 255 / .1); border-radius: 22px; overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / .05), transparent 60%), rgb(18 18 22 / .5);
+  background: radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / .05), transparent 60%), rgb(var(--card-rgb) / .5);
   backdrop-filter: blur(12px) saturate(1.4);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 20px 60px rgb(0 0 0 / .25);
   animation: cell-in .6s calc(.15s + var(--i, 0) * 50ms) cubic-bezier(.2,.7,.2,1) both;

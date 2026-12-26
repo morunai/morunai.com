@@ -1,6 +1,8 @@
 /* Shared by every page: colour tokens, type, the nav and buttons. */
 :root {
-  --bg: #09090b; --card: #111114; --card2: #16161a; --edge: #222228; --edge2: #2d2d35;
+  /* Night blue, not black. --bg-deep sits under the award photo, --bg-lift under the quieter lower sections. */
+  --bg: #0b0e14; --bg-rgb: 11 14 20; --bg-deep: #080a0f; --bg-deep-rgb: 8 10 15; --bg-lift: #10141d;
+  --card: #131720; --card2: #191e29; --card-rgb: 19 23 32; --edge: #232936; --edge2: #2f3645;
   --text: #e6edf3; --muted: #9ba3ae; --faint: #6b7280; --accent: #5b8cff; --accent-dim: rgb(91 140 255 / .14); --accent-rgb: 91 140 255;
   --sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -18,7 +20,7 @@ h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.0
 
 /* Nav: the bottom border only shows once the page is scrolled. The current page gets a floating
    accent underline, so marking a link never changes the nav's height. */
-nav { position: sticky; top: 0; z-index: 20; background: rgb(9 9 11 / .7); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+nav { position: sticky; top: 0; z-index: 20; background: rgb(var(--bg-rgb) / .7); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 nav.scrolled { border-bottom-color: var(--edge); }
 nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
 .logo svg { height: 24px; width: auto; display: block; }

@@ -216,7 +216,7 @@ function init(stage) {
     rim.addColorStop(0, 'rgb(91 140 255 / .16)'); rim.addColorStop(1, 'rgb(91 140 255 / 0)');
     ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2); ctx.fill();
     const body = ctx.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R);
-    body.addColorStop(0, 'rgb(28 28 34 / .9)'); body.addColorStop(1, 'rgb(12 12 15 / .95)');
+    body.addColorStop(0, 'rgb(28 28 34 / .9)'); body.addColorStop(1, 'rgb(11 14 20 / .95)');
     ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
 
     // Dot size follows the on-screen spacing; the fine layer takes over once the coarse grid spreads out.
