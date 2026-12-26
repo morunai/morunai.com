@@ -69,3 +69,21 @@ export const gearArt: Record<string, { viewBox: string; body: string }> = {
     body: "<rect x=\"14\" y=\"8\" width=\"72\" height=\"8\" rx=\"4\"/><path d=\"M44 16v6h12v-6\"/><rect x=\"18\" y=\"22\" width=\"64\" height=\"40\" rx=\"3\" opacity=\".35\"/><path d=\"M22 18l-8 18M78 18l8 18M50 18v12\" class=\"ac\" opacity=\".7\"/>",
   },
 };
+
+// Each card's light: hot spot, main light, far side. The colour comes from the thing itself, not from the site.
+export const gearGlow: Record<string, [string, string, string]> = {
+  "camera": ["255 190 150", "226 92 34", "130 52 24"], // Sony Alpha orange
+  "lens": ["226 230 236", "108 114 124", "64 68 78"], // black and silver barrel
+  "displays": ["255 158 160", "196 30 52", "110 20 40"], // LG UltraGear red
+  "laptop": ["232 236 242", "128 136 148", "74 80 92"], // aluminium
+  "keyboard": ["230 234 240", "116 124 136", "70 76 88"], // aluminium case
+  "speakers": ["244 208 164", "150 96 52", "88 58 36"], // wood, like a bookshelf speaker
+  "mouse": ["230 234 240", "116 124 136", "70 76 88"], // neutral
+  "mousepad": ["190 236 236", "58 132 140", "40 84 96"], // tempered glass
+  "headphones": ["246 222 186", "156 122 78", "84 68 50"], // Sony 1000X copper
+  "earbuds": ["236 240 246", "126 134 146", "56 104 176"], // white, with the blue ear tips
+  "phone": ["240 226 206", "142 128 110", "78 72 66"], // titanium
+  "powerbank": ["186 244 196", "44 150 84", "26 92 58"], // charging green
+  "desk": ["244 208 164", "150 96 52", "88 58 36"], // wood
+  "lamp": ["255 232 178", "226 150 44", "150 86 22"], // warm end of the light bar
+};

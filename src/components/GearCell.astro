@@ -1,12 +1,13 @@
 ---
-import { gearArt } from '../data/gear-art';
+import { gearArt, gearGlow } from '../data/gear-art';
 
 interface Entry { kind: string; name: string; url: string; specs: string[] }
 interface Props { item: { size?: string; art: string; entries: Entry[] } }
 const { item } = Astro.props;
 const art = gearArt[item.art];
+const [c1, c2, c3] = gearGlow[item.art];
 ---
-<article class:list={['bento-cell lit spot', item.size && `b-${item.size}`]}>
+<article class:list={['bento-cell lit spot', item.size && `b-${item.size}`]} style={`--c1: ${c1}; --c2: ${c2}; --c3: ${c3}`}>
   <svg class="gear-art" viewBox={art.viewBox} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={art.body} />
   {item.entries.map((e, i) => (
     <div class:list={['gear-entry', { sub: i > 0 }]}>

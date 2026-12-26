@@ -134,10 +134,10 @@
       ctx.save();
       ctx.globalAlpha = .38 + .5 * lift;
       ctx.translate(0, mid); ctx.scale(1, tall); ctx.translate(0, -mid);
-      // The whole song is deep blue; the played part is lighter, the seek preview sits in between.
-      band(0, px, 'rgb(90 140 255 / .9)', 'rgb(175 200 255 / 1)');                         // played
-      if (hx > px) band(px, hx, 'rgb(60 110 245 / .8)', 'rgb(130 170 255 / .95)');         // seek preview
-      band(Math.max(px, hx), w, 'rgb(47 95 240 / .6)', 'rgb(92 140 255 / .8)');            // still to come
+      // The song is silver; only the played part is in the accent blue, the seek preview sits in between.
+      band(0, px, 'rgb(74 122 236 / .9)', 'rgb(140 176 255 / 1)');                         // played
+      if (hx > px) band(px, hx, 'rgb(126 146 190 / .75)', 'rgb(186 202 236 / .9)');         // seek preview
+      band(Math.max(px, hx), w, 'rgb(112 120 134 / .6)', 'rgb(170 178 192 / .7)');            // still to come
       ctx.fillStyle = 'rgb(255 255 255 / .18)'; ctx.fillRect(0, mid, w, 1);                 // zero line
       if (px > 0) { ctx.fillStyle = 'rgb(220 232 255 / 1)'; ctx.fillRect(Math.round(px), 0, 2, h); }
       if (hx >= 0) { ctx.fillStyle = 'rgb(255 255 255 / .8)'; ctx.fillRect(Math.round(hx), 0, 1, h); }
