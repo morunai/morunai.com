@@ -27,9 +27,9 @@
     let peaks = null, hover = -1, w = 0, h = 0, raf = 0;
     const literal = cv.dataset.style === 'literal';
     // The literal waveform is scenery until it is used: low and dim at rest, a bit clearer under the pointer,
-    // and up to full height and colour while playing, when it also swells with the loudness of the song.
+    // and up to full height and colour while playing. Then the stretch around the playhead swells with the song.
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    let lift = 0, level = 0;
+    let lift = 0, level = 0, usual = 0;
     const aim = () => !audio.paused ? 1 : hover >= 0 ? .4 : 0;
     let env = null, shapes = null, fade = null; // literal mode: cached outer (peak) and inner (RMS) paths
 
@@ -100,24 +100,36 @@
       inner.closePath();
       shapes = { outer, inner, mid };
     }
-    function band(x0, x1, cOuter, cInner) {
+    // The same waveform for x in [a, b] only, taller near px: a soft bump of the given width and gain.
+    function bump(a, b, px, reach, gain) {
+      const mid = h / 2, amp = h / 2 * .94, N = env.n, outer = new Path2D(), inner = new Path2D();
+      const i0 = Math.max(0, Math.floor(a / w * (N - 1)) - 1), i1 = Math.min(N - 1, Math.ceil(b / w * (N - 1)) + 1);
+      const X = (i) => (i / (N - 1)) * w, G = (i) => amp * (1 + gain * Math.exp(-(((X(i) - px) / reach) ** 2)));
+      for (let i = i0; i <= i1; i++) { outer.lineTo(X(i), mid - env.hi[i] * G(i)); inner.lineTo(X(i), mid - env.rms[i] * G(i)); }
+      for (let i = i1; i >= i0; i--) { outer.lineTo(X(i), mid - env.lo[i] * G(i)); inner.lineTo(X(i), mid + env.rms[i] * G(i)); }
+      outer.closePath(); inner.closePath();
+      return { outer, inner, mid };
+    }
+    function band(shapes, x0, x1, cOuter, cInner) {
       if (x1 <= x0) return;
-      ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, h); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, -h, x1 - x0, h * 3); ctx.clip();
       ctx.fillStyle = cOuter; ctx.fill(shapes.outer);
       ctx.fillStyle = cInner; ctx.fill(shapes.inner);
       ctx.restore();
     }
     function edgeFade() {
       if (!backdrop) return;
-      if (!fade) {
+      if (!fade || fade.lift !== lift) {
         // Both ends dissolve slowly: an eased ramp over a quarter of the width, so no edge shows.
+        // While playing they open up, so the playhead is not lost in the dark at the start and end of the song.
         fade = ctx.createLinearGradient(0, 0, w, 0);
-        const span = innerWidth <= 980 ? .18 : .27;
+        const rest = innerWidth <= 980 ? .18 : .27, span = rest + (.09 - rest) * lift;
         for (let i = 0; i <= 8; i++) {
           const t = i / 8, a = t * t * (3 - 2 * t);
           fade.addColorStop(t * span, `rgba(0, 0, 0, ${a})`); fade.addColorStop(1 - t * span, `rgba(0, 0, 0, ${a})`);
         }
       }
+      fade.lift = lift;
       ctx.globalCompositeOperation = 'destination-in';
       ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
@@ -128,14 +140,22 @@
       if (!shapes) buildShapes();
       const px = (D() ? audio.currentTime / D() : 0) * w;
       const hx = hover >= 0 ? hover * w : -1;
-      const tall = .62 + .2 * lift + .16 * level * lift, mid = shapes.mid;
+      const tall = .62 + .1 * lift, mid = shapes.mid;
       ctx.save();
       ctx.globalAlpha = .38 + .5 * lift;
       ctx.translate(0, mid); ctx.scale(1, tall); ctx.translate(0, -mid);
       // The whole song is deep blue; the played part is lighter, the seek preview sits in between.
-      band(0, px, 'rgb(90 140 255 / .9)', 'rgb(175 200 255 / 1)');                         // played
-      if (hx > px) band(px, hx, 'rgb(60 110 245 / .8)', 'rgb(130 170 255 / .95)');         // seek preview
-      band(Math.max(px, hx), w, 'rgb(47 95 240 / .6)', 'rgb(92 140 255 / .8)');            // still to come
+      const paint = (shape, a, b) => {
+        const cut = (x) => Math.max(a, Math.min(b, x));
+        band(shape, a, cut(px), 'rgb(90 140 255 / .9)', 'rgb(175 200 255 / 1)');                            // played
+        if (hx > px) band(shape, cut(px), cut(hx), 'rgb(60 110 245 / .8)', 'rgb(130 170 255 / .95)');       // seek preview
+        band(shape, cut(Math.max(px, hx)), b, 'rgb(47 95 240 / .6)', 'rgb(92 140 255 / .8)');               // still to come
+      };
+      const gain = .4 * level * lift, reach = Math.max(26, Math.min(64, w * .045));
+      if (gain > .005) {
+        const a = Math.max(0, Math.round(px - reach * 2.6)), b = Math.min(w, Math.round(px + reach * 2.6));
+        paint(shapes, 0, a); paint(bump(a, b, px, reach, gain), a, b); paint(shapes, b, w);
+      } else paint(shapes, 0, w);
       ctx.fillStyle = 'rgb(255 255 255 / .18)'; ctx.fillRect(0, mid, w, 1);                 // zero line
       if (px > 0) { ctx.fillStyle = 'rgb(220 232 255 / 1)'; ctx.fillRect(Math.round(px), 0, 2, h); }
       if (hx >= 0) { ctx.fillStyle = 'rgb(255 255 255 / .8)'; ctx.fillRect(Math.round(hx), 0, 1, h); }
@@ -170,7 +190,10 @@
       if (literal) {
         const to = aim(), loud = !audio.paused && env && D() && !calm.matches ? env.rms[Math.min(env.n - 1, Math.floor(audio.currentTime / D() * env.n))] : 0;
         lift = calm.matches ? to : lift + (to - lift) * .07;
-        level += (Math.min(1, loud * 1.6) - level) * .16;
+        // Louder than the last moments counts most, so hits show; a steady loud part keeps a small swell.
+        usual += (loud - usual) * .03;
+        const hit = loud ? Math.min(1, .25 + Math.max(0, loud / (usual || loud) - .95) * 2.2) : 0;
+        level += (hit - level) * (hit > level ? .4 : .11);
         settling = Math.abs(to - lift) > .004 || level > .01;
         if (!settling) lift = to;
       }
