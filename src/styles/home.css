@@ -48,6 +48,8 @@ section { padding: 104px 0; }
 .proj .media video { position: absolute; inset: 0; }
 .proj .media.fit { background: #0a0a0b; }
 .proj .media.fit video { object-fit: contain; padding: 18px; }
+/* A wide app screenshot in a tall panel: keep its left side (sidebar and the start of the tab). */
+.proj .media.left img { position: absolute; inset: 0; object-position: 4% 50%; }
 .proj .body { padding: 34px 34px 32px; display: flex; flex-direction: column; }
 .proj .kind { font: 500 12px var(--mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
 .proj h3 { font-size: 30px; letter-spacing: -.03em; margin: 10px 0 10px; line-height: 1.05; }

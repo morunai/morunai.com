@@ -17,6 +17,23 @@
     ]
   },
   {
+    "name": "Undercut",
+    "kind": "Native Mac app · Claude Code",
+    "summary": "A native Mac home for the real Claude Code CLI. Sessions live in a private tmux server, so closing or crashing a window never kills them. A personal tool, unofficial and not affiliated with Anthropic.",
+    "points": [
+      "Quit, crash or update the app and every thread is still there: a launchd daemon keeps the tmux sessions alive.",
+      "Shows the untouched Claude Code TUI, so every flag, slash command, hook and plugin works as it does in a terminal.",
+      "Threads name themselves and can hand work to each other through a small MCP server."
+    ],
+    "stats": [["Native", "SwiftUI and AppKit"], ["Mac + iPhone", "the iPhone app is experimental"], ["MIT", "license"]],
+    "tags": ["Swift", "SwiftUI", "tmux", "MCP"],
+    "media": { "type": "image", "fit": "left", "src": "/assets/undercut.webp", "alt": "Undercut's main window: a sidebar of projects and threads, and a tab where Claude Code edits a file and runs tests" },
+    "links": [
+      { "label": "Visit Undercut", "href": "https://undercut.morunai.com" },
+      { "label": "View on GitHub", "href": "https://github.com/morunai/undercut" }
+    ]
+  },
+  {
     "name": "Dotspeed",
     "kind": "iPhone speedometer · SwiftUI",
     "summary": "An iPhone speedometer that fuses GPS and the accelerometer with a Kalman filter, shown inside a dot-matrix funnel that pulses faster as you accelerate.",
