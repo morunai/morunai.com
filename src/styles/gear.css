@@ -44,8 +44,9 @@ body { position: relative; overflow-x: clip; }
 .wave-player.playing .wp-play .i-pause { display: block; }
 .wave-player.playing .wp-play { background: #3b6ceb; border-color: #3b6ceb; box-shadow: 0 0 0 6px rgb(59 108 235 / .22); }
 .wp-meta { display: grid; gap: 3px; min-width: 0; }
-.wp-title { font-size: 24px; font-weight: 700; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 16px rgb(0 0 0 / .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wp-sub { font-size: 13px; color: rgb(255 255 255 / .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wp-title { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 16px rgb(0 0 0 / .5); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-wrap: balance; }
+/* Title and artist line may each take two lines (long titles, featured artists), then they are clipped. */
+.wp-sub { font-size: 13px; line-height: 1.4; color: rgb(255 255 255 / .7); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-wrap: pretty; }
 .wp-time { position: absolute; right: 22px; bottom: 20px; display: flex; gap: 8px; align-items: baseline; font: 600 13px var(--sans); color: #fff; text-shadow: 0 1px 10px rgb(0 0 0 / .6); }
 .wp-cur, .wp-dur { font: 600 12px var(--sans); pointer-events: none; }
 .wp-dur { color: rgb(255 255 255 / .6); font-weight: 500; }
