@@ -51,9 +51,10 @@ export const gearArt: Record<string, { viewBox: string; body: string }> = {
     viewBox: "0 0 72 70",
     body: "<circle cx=\"22\" cy=\"24\" r=\"10\"/><path d=\"M27 32l5 24a3 3 0 0 1-5.6 1.6L19 34\"/><circle cx=\"50\" cy=\"24\" r=\"10\"/><path d=\"M45 32l-5 24a3 3 0 0 0 5.6 1.6L53 34\"/><circle cx=\"22\" cy=\"24\" r=\"3.5\" class=\"ac\"/>",
   },
+  // The phone, with the handheld fan that shares its card.
   phone: {
-    viewBox: "0 0 64 76",
-    body: "<rect x=\"16\" y=\"4\" width=\"32\" height=\"66\" rx=\"8\"/><rect x=\"20\" y=\"9\" width=\"13\" height=\"13\" rx=\"4\"/><circle cx=\"24.5\" cy=\"13.5\" r=\"2\"/><circle cx=\"28.5\" cy=\"18\" r=\"2\"/><rect x=\"36\" y=\"9\" width=\"8\" height=\"3\" rx=\"1.5\" opacity=\".5\"/><path d=\"M28 64h8\" class=\"ac\"/>",
+    viewBox: "0 0 112 76",
+    body: "<rect x=\"16\" y=\"4\" width=\"32\" height=\"66\" rx=\"8\"/><rect x=\"20\" y=\"9\" width=\"13\" height=\"13\" rx=\"4\"/><circle cx=\"24.5\" cy=\"13.5\" r=\"2\"/><circle cx=\"28.5\" cy=\"18\" r=\"2\"/><rect x=\"36\" y=\"9\" width=\"8\" height=\"3\" rx=\"1.5\" opacity=\".5\"/><path d=\"M28 64h8\" class=\"ac\"/><circle cx=\"86\" cy=\"24\" r=\"17\"/><circle cx=\"86\" cy=\"24\" r=\"10\" opacity=\".45\"/><circle cx=\"86\" cy=\"24\" r=\"3\"/><path d=\"M86 21c1-5 5-8 9-7M89 25c5 1 7 5 6 9M84 26c-4 3-9 3-11 0M83 23c-3-4-2-9 1-11\" opacity=\".7\"/><rect x=\"80\" y=\"41\" width=\"12\" height=\"31\" rx=\"5\"/><rect x=\"83\" y=\"47\" width=\"6\" height=\"5\" rx=\"1\" class=\"ac\"/>",
   },
   powerbank: {
     viewBox: "0 0 64 76",
