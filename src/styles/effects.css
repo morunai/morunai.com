@@ -11,3 +11,26 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .spot:hover::before, .spot:hover::after { opacity: 1; }
 @media (hover: none) { .spot::before, .spot::after { display: none; } }
+
+/* Lit cards: light pools along the bottom edge and catches the border there; the top left keeps a faint sheen.
+   Dim at rest, it swells on hover or keyboard focus. --gx is where along the edge the light sits. */
+@property --lit { syntax: "<number>"; inherits: false; initial-value: 0; }
+.lit {
+  --lit: .34; --gx: 62%;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(34% 22% at var(--gx) 101%, rgb(126 208 255 / calc(var(--lit) * .62)), transparent) padding-box,
+    radial-gradient(62% 44% at calc(var(--gx) + 24%) 106%, rgb(72 70 240 / calc(var(--lit) * .8)), transparent) padding-box,
+    radial-gradient(50% 40% at calc(var(--gx) - 44%) 108%, rgb(168 85 247 / calc(var(--lit) * .42)), transparent) padding-box,
+    radial-gradient(90% 60% at 0% 0%, rgb(255 255 255 / .06), transparent) padding-box,
+    linear-gradient(var(--card), var(--card)) padding-box,
+    radial-gradient(46% 60% at var(--gx) 100%, rgb(176 226 255 / calc(.12 + var(--lit) * .88)), transparent) border-box,
+    linear-gradient(180deg, rgb(255 255 255 / .1), rgb(255 255 255 / .07) 45%, rgb(124 104 255 / calc(.12 + var(--lit) * .8))) border-box;
+  box-shadow: 0 26px 50px -30px rgb(72 70 240 / calc(var(--lit) * .9));
+  transition: --lit .45s ease, transform .35s cubic-bezier(.22,1,.36,1);
+}
+.lit.reveal { transition: --lit .45s ease, opacity .7s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+.lit:nth-child(3n) { --gx: 36%; }
+.lit:nth-child(3n + 1) { --gx: 74%; }
+.lit:is(:hover, :focus-visible, :focus-within) { --lit: 1; }
+@media (prefers-reduced-motion: reduce) { .lit, .lit.reveal { transition: none; } }

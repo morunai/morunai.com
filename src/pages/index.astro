@@ -87,7 +87,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p>AWS and Claude certifications. Each badge links to its Credly verification.</p>
       </div>
       <div class="certs">
-        {certs.map((c) => <a class="cert spot reveal" href={c.url}><img src={c.badge} alt={`${c.name} badge`} loading="lazy" /><b>{c.name}</b><small>{c.issuer} · {c.date}</small></a>)}
+        {certs.map((c) => <a class="cert lit spot reveal" href={c.url}><img src={c.badge} alt={`${c.name} badge`} loading="lazy" /><b>{c.name}</b><small>{c.issuer} · {c.date}</small></a>)}
       </div>
     </div>
   </section>

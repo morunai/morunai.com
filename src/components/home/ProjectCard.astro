@@ -9,7 +9,7 @@ interface Props {
 }
 const { project: p, flip = false } = Astro.props;
 ---
-<article class:list={['proj', { flip }, 'spot reveal']}>
+<article class:list={['proj', { flip }, 'lit spot reveal']}>
   <div class:list={['media', p.media.fit]}>
     {p.media.type === 'video'
       ? <video src={p.media.src} poster={p.media.poster} autoplay muted loop playsinline preload="metadata" aria-label={p.media.label}></video>

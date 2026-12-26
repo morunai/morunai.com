@@ -61,19 +61,14 @@ body { position: relative; overflow-x: clip; }
 .bento-head h2 { margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; }
 .bento-head span { color: var(--faint); font: 12px var(--mono); }
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(200px, auto); gap: 16px; }
-/* Frosted glass like the homepage cards. If it ever stalls on a machine, drop the backdrop-filter:
-   the fill alone still reads as a card. */
+/* Fill, border and light come from .lit (effects.css). */
 .bento-cell {
   position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; padding: 22px;
-  border: 1px solid rgb(255 255 255 / .1); border-radius: 22px; overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / .05), transparent 60%), rgb(var(--card-rgb) / .5);
-  backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 20px 60px rgb(0 0 0 / .25);
+  border-radius: 22px; overflow: hidden;
   animation: cell-in .6s calc(.15s + var(--i, 0) * 50ms) cubic-bezier(.2,.7,.2,1) both;
-  transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s;
 }
 @keyframes cell-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.bento-cell:hover { transform: translateY(-3px); border-color: rgb(255 255 255 / .16); }
+.bento-cell:hover { transform: translateY(-3px); }
 .b-wide { grid-column: span 2; }
 .b-big { grid-column: span 2; grid-row: span 2; }
 .gear-art { flex: none; align-self: flex-start; width: auto; max-width: 100%; height: 64px; color: rgb(214 222 232 / .72); margin: 4px 0 6px; transition: transform .5s cubic-bezier(.22,1,.36,1), color .3s; }
