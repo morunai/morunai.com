@@ -54,19 +54,19 @@ export const gearArt: Record<string, { viewBox: string; body: string }> = {
   // The phone, with the handheld fan that shares its card.
   phone: {
     viewBox: "0 0 112 76",
-    body: "<rect x=\"16\" y=\"4\" width=\"32\" height=\"66\" rx=\"8\"/><rect x=\"20\" y=\"9\" width=\"13\" height=\"13\" rx=\"4\"/><circle cx=\"24.5\" cy=\"13.5\" r=\"2\"/><circle cx=\"28.5\" cy=\"18\" r=\"2\"/><rect x=\"36\" y=\"9\" width=\"8\" height=\"3\" rx=\"1.5\" opacity=\".5\"/><path d=\"M28 64h8\" class=\"ac\"/><circle cx=\"86\" cy=\"24\" r=\"17\"/><circle cx=\"86\" cy=\"24\" r=\"10\" opacity=\".45\"/><circle cx=\"86\" cy=\"24\" r=\"3\"/><path d=\"M86 21c1-5 5-8 9-7M89 25c5 1 7 5 6 9M84 26c-4 3-9 3-11 0M83 23c-3-4-2-9 1-11\" opacity=\".7\"/><rect x=\"80\" y=\"41\" width=\"12\" height=\"31\" rx=\"5\"/><rect x=\"83\" y=\"47\" width=\"6\" height=\"5\" rx=\"1\" class=\"ac\"/>",
+    body: "<rect x=\"16\" y=\"4\" width=\"32\" height=\"66\" rx=\"8\"/><rect x=\"20\" y=\"9\" width=\"13\" height=\"13\" rx=\"4\"/><circle cx=\"24.5\" cy=\"13.5\" r=\"2\"/><circle cx=\"28.5\" cy=\"18\" r=\"2\"/><rect x=\"36\" y=\"9\" width=\"8\" height=\"3\" rx=\"1.5\" opacity=\".5\"/><path d=\"M28 64h8\" class=\"ac\"/><g transform=\"translate(44 0)\"><rect x=\"16\" y=\"8\" width=\"32\" height=\"62\" rx=\"7\"/><path d=\"M25 4h5M34 4h5\" opacity=\".6\"/><rect x=\"23\" y=\"40\" width=\"18\" height=\"5\" rx=\"1.5\" opacity=\".35\"/><rect x=\"23\" y=\"48\" width=\"18\" height=\"5\" rx=\"1.5\" opacity=\".35\"/><rect x=\"23\" y=\"56\" width=\"18\" height=\"5\" rx=\"1.5\" class=\"ac\"/><path d=\"M33 16l-5 9h6l-5 9\"/></g>",
   },
-  powerbank: {
-    viewBox: "0 0 64 76",
-    body: "<rect x=\"16\" y=\"8\" width=\"32\" height=\"62\" rx=\"7\"/><path d=\"M25 4h5M34 4h5\" opacity=\".6\"/><rect x=\"23\" y=\"40\" width=\"18\" height=\"5\" rx=\"1.5\" opacity=\".35\"/><rect x=\"23\" y=\"48\" width=\"18\" height=\"5\" rx=\"1.5\" opacity=\".35\"/><rect x=\"23\" y=\"56\" width=\"18\" height=\"5\" rx=\"1.5\" class=\"ac\"/><path d=\"M33 16l-5 9h6l-5 9\"/>",
+  chargers: {
+    viewBox: "0 0 124 76",
+    body: "<rect x=\"8\" y=\"14\" width=\"40\" height=\"54\" rx=\"8\"/><path d=\"M20 14V5M36 14V5\"/><rect x=\"15\" y=\"21\" width=\"26\" height=\"15\" rx=\"3\" class=\"ac\"/><path d=\"M20 32l4-6 4 6 4-6 4 6\" opacity=\".6\"/><rect x=\"21\" y=\"43\" width=\"14\" height=\"4\" rx=\"2\" opacity=\".6\"/><rect x=\"21\" y=\"50\" width=\"14\" height=\"4\" rx=\"2\" opacity=\".6\"/><rect x=\"21\" y=\"57\" width=\"14\" height=\"4\" rx=\"2\" opacity=\".6\"/><rect x=\"68\" y=\"14\" width=\"46\" height=\"36\" rx=\"10\"/><rect x=\"74\" y=\"21\" width=\"34\" height=\"21\" rx=\"6\" opacity=\".5\"/><path d=\"M82 33c0-5 5-5 5 0M95 33c0-5 5-5 5 0M88 37c2 2 4 2 6 0\" class=\"ac\"/><path d=\"M64 27v10M118 27v10M84 14V8M98 14V8\"/><path d=\"M74 50v7a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4v-7\"/><path d=\"M78 61v5a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-5M95 61v5a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-5\"/>",
   },
   desk: {
     viewBox: "0 0 156 70",
     body: "<rect x=\"6\" y=\"14\" width=\"96\" height=\"8\" rx=\"2\"/><rect x=\"20\" y=\"22\" width=\"7\" height=\"34\"/><rect x=\"81\" y=\"22\" width=\"7\" height=\"34\"/><path d=\"M12 58h22M74 58h22\"/><path d=\"M54 30v18M49 35l5-5 5 5M49 43l5 5 5-5\" class=\"ac\"/><rect x=\"126\" y=\"4\" width=\"16\" height=\"6\" rx=\"3\"/><rect x=\"122\" y=\"13\" width=\"24\" height=\"26\" rx=\"6\"/><path d=\"M114 43h34M134 39v4M134 43v12M120 59l14-4 14 4M114 30v9h6\"/><circle cx=\"120\" cy=\"62\" r=\"2\"/><circle cx=\"148\" cy=\"62\" r=\"2\"/>",
   },
   lamp: {
-    viewBox: "0 0 100 70",
-    body: "<rect x=\"14\" y=\"8\" width=\"72\" height=\"8\" rx=\"4\"/><path d=\"M44 16v6h12v-6\"/><rect x=\"18\" y=\"22\" width=\"64\" height=\"40\" rx=\"3\" opacity=\".35\"/><path d=\"M22 18l-8 18M78 18l8 18M50 18v12\" class=\"ac\" opacity=\".7\"/>",
+    viewBox: "0 0 132 76",
+    body: "<g transform=\"translate(0 3)\"><rect x=\"14\" y=\"8\" width=\"72\" height=\"8\" rx=\"4\"/><path d=\"M44 16v6h12v-6\"/><rect x=\"18\" y=\"22\" width=\"64\" height=\"40\" rx=\"3\" opacity=\".35\"/><path d=\"M22 18l-8 18M78 18l8 18M50 18v12\" class=\"ac\" opacity=\".7\"/></g><g transform=\"translate(26 1)\"><circle cx=\"86\" cy=\"24\" r=\"17\"/><circle cx=\"86\" cy=\"24\" r=\"10\" opacity=\".45\"/><circle cx=\"86\" cy=\"24\" r=\"3\"/><path d=\"M86 21c1-5 5-8 9-7M89 25c5 1 7 5 6 9M84 26c-4 3-9 3-11 0M83 23c-3-4-2-9 1-11\" opacity=\".7\"/><rect x=\"80\" y=\"41\" width=\"12\" height=\"31\" rx=\"5\"/><rect x=\"83\" y=\"47\" width=\"6\" height=\"5\" rx=\"1\" class=\"ac\"/></g>",
   },
 };
 
@@ -83,7 +83,7 @@ export const gearGlow: Record<string, [string, string, string]> = {
   "headphones": ["246 222 186", "156 122 78", "84 68 50"], // Sony 1000X copper
   "earbuds": ["236 240 246", "126 134 146", "56 104 176"], // white, with the blue ear tips
   "phone": ["240 226 206", "142 128 110", "78 72 66"], // titanium
-  "powerbank": ["186 244 196", "44 150 84", "26 92 58"], // charging green
+  "chargers": ["186 244 196", "44 150 84", "26 92 58"], // charging green
   "desk": ["244 208 164", "150 96 52", "88 58 36"], // wood
   "lamp": ["255 232 178", "226 150 44", "150 86 22"], // warm end of the light bar
 };

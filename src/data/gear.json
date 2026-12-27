@@ -188,22 +188,6 @@
             ]
           },
           {
-            "kind": "Handheld fan",
-            "name": "JisuLife Ultra2",
-            "url": "https://jisulife.com/products/jisulife-handheld-fan-ultra2?variant=46702612087006",
-            "specs": [
-              "9,000 mAh, up to 25 h",
-              "100 speeds, up to 17 m/s",
-              "18 W power bank",
-              "Dark Grey"
-            ]
-          }
-        ]
-      },
-      {
-        "art": "powerbank",
-        "entries": [
-          {
             "kind": "Power bank",
             "name": "CUKTECH No.15",
             "url": "https://cellphones.com.vn/pin-sac-du-phong-cuktech-15-2c1a-20000mah-100w-pb200.html",
@@ -212,7 +196,12 @@
               "100 W max",
               "2 × USB-C + 1 × USB-A"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "art": "chargers",
+        "entries": [
           {
             "kind": "Wall charger",
             "name": "Anker Zolo 140W",
@@ -221,6 +210,16 @@
               "140 W GaN",
               "3 × USB-C",
               "LED display"
+            ]
+          },
+          {
+            "kind": "Robot charger",
+            "name": "UGREEN Nexode RG",
+            "url": "https://eu.ugreen.com/products/nexode-rg-65w-charger-black",
+            "specs": [
+              "65 W GaN",
+              "2 × USB-C + 1 × USB-A",
+              "LED face"
             ]
           }
         ]
@@ -262,6 +261,17 @@
               "2700–6500 K",
               "CRI ≥95",
               "Wireless dial control"
+            ]
+          },
+          {
+            "kind": "Handheld fan",
+            "name": "JisuLife Ultra2",
+            "url": "https://jisulife.com/products/jisulife-handheld-fan-ultra2?variant=46702612087006",
+            "specs": [
+              "9,000 mAh, up to 25 h",
+              "100 speeds, up to 17 m/s",
+              "18 W power bank",
+              "Dark Grey"
             ]
           }
         ]
