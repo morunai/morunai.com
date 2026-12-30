@@ -94,9 +94,11 @@ footer.beam { overflow: clip; }
   .proj .media { --f: .5; aspect-ratio: auto; height: calc(100% - var(--panel)); }
   .proj .media.fit { --f: .015; }
   .proj .media.left { --f: .06; }
+  .proj .media.scene { --f: .01; }
   .proj .media :is(img, video) { inset: 0 auto auto calc((100% - var(--open)) * var(--f)); width: var(--open); max-width: none; transition: filter .58s ease; }
   .proj .media img { object-position: 50% 24%; }
   .proj .media.left img { object-position: 0 9%; }
+  .proj .media.scene img { object-position: 50% 42%; }
   .proj .media.fit video { object-position: 50% 0; }
   .proj:not(.open) .media :is(img, video) { filter: brightness(.6) saturate(.8); }
   .proj:not(.open):hover .media :is(img, video) { filter: brightness(.9); }

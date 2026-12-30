@@ -34,6 +34,20 @@
     ]
   },
   {
+    "name": "Reasoning Tribunal",
+    "glow": ["214 224 240", "98 112 140", "52 60 82"],
+    "kind": "Python · Decision review",
+    "summary": "Evidence integrity over model agreement. When several LLMs give different, equally convincing answers, it does not pick a winner: it shows what each answer rests on, with deterministic arithmetic and replay verification.",
+    "points": [
+      "Uses deterministic arithmetic in decision review.",
+      "Never decides by majority vote; an inconclusive result is a valid result.",
+      "Runs a local-first offline demo with no API key."
+    ],
+    "tags": ["Python", "Offline demo", "Multi-LLM", "Replay verification"],
+    "media": { "type": "image", "fit": "scene", "src": "/assets/tribunal-scene.webp", "alt": "A man seen from behind faces a broken glass wall; dashed outlines mark where the shooter and the victim stood in the corridor" },
+    "links": [{ "label": "Visit Reasoning Tribunal", "href": "https://tribunal.morunai.com" }, { "label": "View on GitHub", "href": "https://github.com/morunai/reasoning-tribunal" }]
+  },
+  {
     "name": "Dotspeed",
     "glow": ["255 214 120", "212 132 20", "150 78 10"],
     "kind": "iPhone speedometer · SwiftUI",
@@ -46,19 +60,5 @@
     "tags": ["Swift", "SwiftUI", "Core Motion", "Kalman filter"],
     "media": { "type": "video", "fit": "ds", "src": "/assets/dotspeed.mp4", "poster": "/assets/dotspeed-poster.jpg", "label": "Dotspeed accelerating from 0 to 200 km/h in landscape" },
     "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/dotspeed" }]
-  },
-  {
-    "name": "Reasoning Tribunal",
-    "glow": ["170 236 224", "42 142 134", "214 98 78"],
-    "kind": "Python · Decision review",
-    "summary": "Evidence integrity over model agreement. When several LLMs give different, equally convincing answers, it does not pick a winner: it shows what each answer rests on, with deterministic arithmetic and replay verification.",
-    "points": [
-      "Uses deterministic arithmetic in decision review.",
-      "Never decides by majority vote; an inconclusive result is a valid result.",
-      "Runs a local-first offline demo with no API key."
-    ],
-    "tags": ["Python", "Offline demo", "Multi-LLM", "Replay verification"],
-    "media": { "type": "image", "src": "/assets/tribunal.jpg", "alt": "Three robot judges hold up different answers while an engineer scratches their head" },
-    "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/reasoning-tribunal" }]
   }
 ]
