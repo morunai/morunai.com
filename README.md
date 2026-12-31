@@ -86,7 +86,7 @@ Every push to `main` builds the site and publishes it to GitHub Pages
 - The code is MIT licensed (see `LICENSE`).
 - The content is not. The text, photos, project media and the award photo are © Phan Văn Quốc Tuấn, all rights reserved.
 - Certification badges belong to their issuers.
-- The song on the Gear page belongs to its artist, Lunoca. It is not covered by the license.
+- The song on the Gear page belongs to its artist, ed1t_mahou. It is not covered by the license.
 - The desk photo on the Gear page is from [Unsplash](https://unsplash.com), under the Unsplash License.
 - Globe land data is from Natural Earth 1:50m (public domain), via world-atlas. It is stored in
   `src/scripts/globe-dots.js` as base64 Int16 pairs.
