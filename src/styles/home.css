@@ -157,6 +157,11 @@ footer .label { display: block; margin-bottom: 10px; }
 .hero-globe { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hero .hero-globe canvas { -webkit-mask-image: linear-gradient(90deg, transparent 30%, rgb(0 0 0 / .5) 50%, #000 66%), linear-gradient(to bottom, #000 74%, transparent); mask-image: linear-gradient(90deg, transparent 30%, rgb(0 0 0 / .5) 50%, #000 66%), linear-gradient(to bottom, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 @media (max-width: 700px) { .hero .hero-globe { opacity: .55; } }
+/* The aside is the line closest to the globe on a phone: a soft shade tied to the text keeps the dots off it. */
+@media (max-width: 700px) {
+  .hero-grid .aside { position: relative; color: var(--muted); }
+  .hero-grid .aside::before { content: ""; position: absolute; z-index: -1; inset: -120px -100vw -26px -28px; background: linear-gradient(transparent, rgb(var(--bg-rgb) / .8) 55%, rgb(var(--bg-rgb) / .8) 84%, transparent); }
+}
 /* Latitude ruler on the right edge of the hero */
 .lat-ruler { position: absolute; z-index: 2; right: 12px; top: 100px; bottom: 76px; width: 136px; pointer-events: none; }
 .lat-ruler::before { content: ''; position: absolute; inset: -24px -12px -24px -40px; z-index: -1; background: linear-gradient(90deg, transparent, rgb(var(--bg-rgb) / .6) 45%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
