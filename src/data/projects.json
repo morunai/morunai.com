@@ -60,5 +60,19 @@
     "tags": ["Swift", "SwiftUI", "Core Motion", "Kalman filter"],
     "media": { "type": "video", "fit": "ds", "src": "/assets/dotspeed.mp4", "poster": "/assets/dotspeed-poster.jpg", "label": "Dotspeed accelerating from 0 to 200 km/h in landscape" },
     "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/dotspeed" }]
+  },
+  {
+    "name": "Questionable",
+    "glow": ["255 171 140", "214 78 48", "104 34 58"],
+    "kind": "Independent research · N = 1",
+    "summary": "Taking stupid questions unnecessarily seriously. No. 01: how much AI can $100 burn? An investigation into subscription economics, based on the real logs of one machine.",
+    "points": [
+      "Paid $200 in subscriptions, used $7,315 worth of tokens at API prices.",
+      "Counts 14.2B tokens across 596 sessions, about 97% of them cached.",
+      "Financial consequences: mostly hypothetical."
+    ],
+    "tags": ["WebGL", "Real logs", "English", "Tiếng Việt"],
+    "media": { "type": "image", "fit": "ask", "src": "/assets/questionable.webp", "alt": "The question How much AI can $100 burn? over a dark blue background that catches fire at the bottom" },
+    "links": [{ "label": "Visit Questionable", "href": "https://questionable.morunai.com" }, { "label": "View on GitHub", "href": "https://github.com/morunai/questionable" }]
   }
 ]

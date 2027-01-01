@@ -41,7 +41,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="head reveal">
         <span class="label"><b>01</b> · Projects</span>
         <h2>Selected projects.</h2>
-        <p>Browser tooling for AI agents, a native Mac app for Claude Code, a tool for reviewing LLM decisions, and an iPhone speedometer. Source code is linked below.</p>
+        <p>Browser tooling for AI agents, a native Mac app for Claude Code, a tool for reviewing LLM decisions, an iPhone speedometer, and one stupid question taken very seriously. Source code is linked below.</p>
       </div>
       <div class="work">
         {projects.map((p, i) => <ProjectCard project={p} open={i === 0} />)}

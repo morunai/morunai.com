@@ -84,7 +84,7 @@ footer.beam { overflow: clip; }
 /* Deck: one open card and slim strips (scripts/deck.js). The text keeps the open card's width at all times, so
    it never rewraps while a card grows. */
 @media (min-width: 981px) and (scripting: enabled) {
-  .work { --grow: 6.6; --open: calc((100cqw - 42px) * 6.6 / 9.6); --panel: 344px; container-type: inline-size; height: 650px; margin: 0; padding: 0; overflow: visible; }
+  .work { --grow: 7.4; --open: calc((100cqw - 56px) * 7.4 / 11.4); --panel: 344px; container-type: inline-size; height: 650px; margin: 0; padding: 0; overflow: visible; }
   .proj { position: relative; flex: 1 1 0; min-width: 0; }
   .proj.lit.reveal { transition: flex-grow .58s cubic-bezier(.45,.05,.2,1), --lit .58s ease, opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
   .proj.open { flex-grow: var(--grow); }
@@ -95,10 +95,12 @@ footer.beam { overflow: clip; }
   .proj .media.fit { --f: .015; }
   .proj .media.left { --f: .06; }
   .proj .media.scene { --f: .01; }
+  .proj .media.ask { --f: .97; }
   .proj .media :is(img, video) { inset: 0 auto auto calc((100% - var(--open)) * var(--f)); width: var(--open); max-width: none; transition: filter .58s ease; }
   .proj .media img { object-position: 50% 24%; }
   .proj .media.left img { object-position: 0 9%; }
   .proj .media.scene img { object-position: 50% 42%; }
+  .proj .media.ask img { object-position: 50% 58%; }
   .proj .media.fit video { object-position: 50% 0; }
   .proj:not(.open) .media :is(img, video) { filter: brightness(.6) saturate(.8); }
   .proj:not(.open):hover .media :is(img, video) { filter: brightness(.9); }
