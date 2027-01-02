@@ -137,7 +137,7 @@ footer.beam { overflow: clip; }
   /* Dotspeed: an iPhone in real 3D (stacked slabs give it its thickness), and its dots spill into the room. It
      leans towards the pointer: deck.js sets --px and --py, from -1 to 1. */
   .proj.lit.dotspeed { background: radial-gradient(46% 52% at 72% 42%, #3a2205, transparent 72%), #050301; }
-  .dotspeed .set::before { content: ""; position: absolute; inset: -12% -14% -12% 24%; background: url(/assets/dotspeed-poster.jpg) 50% 50% / cover; opacity: .42; -webkit-mask-image: radial-gradient(closest-side, transparent 48%, #000 66%, transparent); mask-image: radial-gradient(closest-side, transparent 48%, #000 66%, transparent); }
+  .dotspeed .set::before { content: ""; position: absolute; inset: -12% -14% -12% 24%; background: url(/assets/stage/dots.svg) 50% 50% / cover; opacity: .38; -webkit-mask-image: radial-gradient(closest-side, transparent 48%, #000 66%, transparent); mask-image: radial-gradient(closest-side, transparent 48%, #000 66%, transparent); }
   .dotspeed .media { perspective: 1500px; perspective-origin: 72% 40%; }
   .phone { --px: 0; --py: 0; --r: 11.5% / 24.5%; position: absolute; left: 47vw; top: 19%; width: min(47vw, 900px, 82vh); aspect-ratio: 2.08; transform-style: preserve-3d; transform: rotateX(calc(14deg - var(--py) * 9deg)) rotateY(calc(-27deg + var(--px) * 13deg)) rotateZ(5deg); transition: transform .5s cubic-bezier(.2,.8,.3,1); }
   .phone i { display: block; }
