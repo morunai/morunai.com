@@ -74,5 +74,19 @@
     "tags": ["WebGL", "Real logs", "English", "Tiếng Việt"],
     "media": { "type": "image", "fit": "ask", "src": "/assets/questionable.webp", "alt": "The question How much AI can $100 burn? over a dark blue background that catches fire at the bottom" },
     "links": [{ "label": "Visit Questionable", "href": "https://questionable.morunai.com" }, { "label": "View on GitHub", "href": "https://github.com/morunai/questionable" }]
+  },
+  {
+    "name": "Starlight",
+    "glow": ["190 226 232", "44 124 138", "14 54 66"],
+    "kind": "AI-written · In Vietnamese",
+    "summary": "An observatory for strange software. AI takes unusual public GitHub repositories apart and explains in Vietnamese how they work, from Windows running inside Android to an LTE network on a single chip.",
+    "points": [
+      "Articles are written by AI and can be wrong, so each one links to the repository it describes.",
+      "Every story on the front page gets its own artwork.",
+      "Save articles in your browser, with no account."
+    ],
+    "tags": ["AI-written", "React", "RSS", "Tiếng Việt"],
+    "media": { "type": "image", "fit": "star", "src": "/assets/starlight.webp", "alt": "Three glowing layers float in a starry sky: glass Windows tiles on top, a dark chip in the middle, and a green Android circuit board below" },
+    "links": [{ "label": "Visit Starlight", "href": "https://starlight.morunai.com" }]
   }
 ]
