@@ -84,8 +84,15 @@ footer.beam { overflow: clip; }
 /* Deck: one open card and slim strips (scripts/deck.js). The text keeps the open card's width at all times, so
    it never rewraps while a card grows. */
 @media (min-width: 981px) and (scripting: enabled) {
-  .work { --grow: 9.4; --open: calc((100cqw - 70px) * 9.4 / 14.4); --panel: 344px; container-type: inline-size; height: 650px; margin: 0; padding: 0; overflow: visible; }
-  .proj { position: relative; flex: 1 1 0; min-width: 0; }
+  /* Edge to edge and slanted. The whole row is skewed, so borders, corners and glows follow the slant; pictures and
+     text are skewed back and stay upright. --out pushes both ends past the screen, where the slant would show a gap. */
+  #work { overflow-x: clip; }
+  .work { --slant: 7deg; --h: clamp(650px, min(42vw, 84vh), 860px); --out: calc(var(--h) * .0614 + 2px); --end: 76px; --grow: 6.1; --open: calc((100cqw - 70px - 2 * var(--end)) * 6.1 / 11.1); --panel: 344px; container-type: inline-size; width: calc(100vw + 2 * var(--out)); height: var(--h); margin: 0 0 0 calc(50% - 50vw - var(--out)); padding: 0; overflow: visible; transform: skewX(calc(-1 * var(--slant))); }
+  .proj { --w: var(--open); position: relative; flex: 1 1 0; min-width: 0; }
+  /* The screen edge cuts a wedge off the two end cards: they get that much more width, and square outer corners. */
+  .proj:is(:first-child, :last-child) { --w: calc(var(--open) + var(--end)); flex-basis: var(--end); }
+  .proj:first-child { border-radius: 0 22px 22px 0; }
+  .proj:last-child { border-radius: 22px 0 0 22px; }
   .proj.lit.reveal { transition: flex-grow .58s cubic-bezier(.45,.05,.2,1), --lit .58s ease, opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
   .proj.open { flex-grow: var(--grow); }
   .proj.open.lit:is(:hover, :focus-within) { --lit: .5; } /* the open card is hovered while it is read: keep the light off the text */
@@ -96,12 +103,13 @@ footer.beam { overflow: clip; }
   .proj .media.left { --f: .06; }
   .proj .media.scene { --f: .01; }
   .proj .media.ask { --f: .97; }
-  .proj .media :is(img, video) { inset: 0 auto auto calc((100% - var(--open)) * var(--f)); width: var(--open); max-width: none; transition: filter .58s ease; }
+  .proj .media :is(img, video) { inset: 0 auto auto calc((100% - var(--w)) * var(--f) - 32px); width: calc(var(--w) + 64px); max-width: none; transform: skewX(var(--slant)); transition: filter .58s ease; }
+  .proj:first-child .media :is(img, video) { left: 20px; width: calc(var(--w) + 12px); }
   .proj .media img { object-position: 50% 24%; }
   .proj .media.left img { object-position: 0 9%; }
   .proj .media.scene img { object-position: 50% 42%; }
   .proj .media.ask img { object-position: 50% 58%; }
-  .proj .media.star img { object-position: 50% 36%; }
+  .proj .media.star img { object-position: 50% 50%; }
   .proj .media.fit video { object-position: 50% 0; }
   .proj:not(.open) .media :is(img, video) { filter: brightness(.6) saturate(.8); }
   .proj:not(.open):hover .media :is(img, video) { filter: brightness(.9); }
@@ -109,8 +117,10 @@ footer.beam { overflow: clip; }
   .proj-tab span { position: absolute; left: 50%; bottom: 28px; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; white-space: nowrap; font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: -.035em; color: #fff; }
   .proj-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; }
   .proj.open .proj-tab { opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
-  .proj .body { position: absolute; left: 0; bottom: 0; width: var(--open); height: var(--panel); display: grid; grid-template: 1fr auto / 1.06fr 1fr; gap: 16px 34px; padding: 24px 28px 26px; opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s .22s; }
+  .proj .body { position: absolute; left: 0; bottom: 0; width: var(--open); height: var(--panel); display: grid; grid-template: 1fr auto / 1.06fr 1fr; gap: 16px 34px; padding: 24px 46px 26px; transform: skewX(var(--slant)); opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s .22s; }
   .proj.open .body { opacity: 1; visibility: visible; transition: opacity .38s ease .2s, visibility 0s; }
+  .proj:first-child .body { left: var(--end); }
+  .proj:first-child .proj-tab span { left: calc(50% + var(--end) / 2); }
   .proj p { margin: 0; line-height: 1.55; }
   .proj ul { margin: 4px 0 0; font-size: 14px; }
   .proj .foot { grid-column: 1 / -1; flex-wrap: nowrap; }
@@ -118,7 +128,10 @@ footer.beam { overflow: clip; }
   .proj .tags { justify-content: flex-end; }
   .proj .tags span { font-size: 11.5px; padding: 2px 9px; background: rgb(var(--bg-rgb) / .35); }
 }
-@media (min-width: 981px) and (max-width: 1119px) and (scripting: enabled) { .work { --panel: 404px; height: 700px; } }
+@media (min-width: 981px) and (max-width: 1439px) and (scripting: enabled) { .work { --panel: 380px; --h: 690px; } .proj .tags { display: none; } }
+@media (min-width: 981px) and (max-width: 1239px) and (scripting: enabled) {
+  .work { --grow: 7.6; --open: calc((100cqw - 70px - 2 * var(--end)) * 7.6 / 12.6); --panel: 470px; --h: 770px; }
+}
 @media (prefers-reduced-motion: reduce) { .proj.lit.reveal, .proj .media, .proj .media *, .proj .body, .proj-tab { transition: none !important; } }
 
 /* Experience: role headers */
