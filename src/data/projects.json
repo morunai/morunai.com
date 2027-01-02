@@ -1,6 +1,9 @@
 [
   {
     "name": "Overtake",
+    "key": "overtake",
+    "line": "Runs AI agents inside the Chrome you already use.",
+    "sheet": [["Skill", "Take over an agent's window, then hand control back."], ["Passive", "Each agent gets its own windows, with your existing logins."], ["Weakness", "Chrome only."]],
     "glow": ["255 150 130", "206 44 40", "140 30 36"],
     "kind": "Open source · Browser tooling",
     "summary": "Workspaces for AI agents in your existing Chrome browser, with a Chrome MV3 extension, local broker, and MCP server.",
@@ -18,6 +21,9 @@
   },
   {
     "name": "Undercut",
+    "key": "undercut",
+    "line": "A native Mac home for the real Claude Code CLI.",
+    "sheet": [["Skill", "Quit, crash or update the app. Every thread is still there."], ["Passive", "Threads name themselves and hand each other work."], ["Weakness", "Unofficial, and not affiliated with Anthropic."]],
     "glow": ["255 206 170", "214 116 78", "96 134 74"],
     "kind": "Native Mac app · Claude Code",
     "summary": "A native Mac home for the real Claude Code CLI. Sessions live in a private tmux server, so closing or crashing a window never kills them. A personal tool, unofficial and not affiliated with Anthropic.",
@@ -35,6 +41,9 @@
   },
   {
     "name": "Reasoning Tribunal",
+    "key": "tribunal",
+    "line": "Evidence integrity over model agreement.",
+    "sheet": [["Skill", "Shows what each answer rests on, and replays the proof."], ["Passive", "Immune to majority vote."], ["Weakness", "Sometimes the verdict is inconclusive. That counts."]],
     "glow": ["214 224 240", "98 112 140", "52 60 82"],
     "kind": "Python · Decision review",
     "summary": "Evidence integrity over model agreement. When several LLMs give different, equally convincing answers, it does not pick a winner: it shows what each answer rests on, with deterministic arithmetic and replay verification.",
@@ -49,6 +58,9 @@
   },
   {
     "name": "Dotspeed",
+    "key": "dotspeed",
+    "line": "An iPhone speedometer made of about 1,000 dots.",
+    "sheet": [["Skill", "Fuses GPS with a 100 Hz accelerometer."], ["Passive", "Finds the car's forward axis on its own."], ["Weakness", "Standing still."]],
     "glow": ["255 214 120", "212 132 20", "150 78 10"],
     "kind": "iPhone speedometer · SwiftUI",
     "summary": "An iPhone speedometer that fuses GPS and the accelerometer with a Kalman filter, shown inside a dot-matrix funnel that pulses faster as you accelerate.",
@@ -63,6 +75,9 @@
   },
   {
     "name": "Questionable",
+    "key": "questionable",
+    "line": "Takes stupid questions unnecessarily seriously.",
+    "sheet": [["Skill", "Turned $200 of subscriptions into $7,315 of tokens, at API prices."], ["Passive", "Counted 14.2B tokens across 596 sessions."], ["Weakness", "Sample size: 1."]],
     "glow": ["255 171 140", "214 78 48", "104 34 58"],
     "kind": "Independent research · N = 1",
     "summary": "Taking stupid questions unnecessarily seriously. No. 01: how much AI can $100 burn? An investigation into subscription economics, based on the real logs of one machine.",
@@ -77,6 +92,9 @@
   },
   {
     "name": "Starlight",
+    "key": "starlight",
+    "line": "An observatory for strange software.",
+    "sheet": [["Skill", "AI takes odd GitHub repositories apart and explains them in Vietnamese."], ["Passive", "Gives every front-page story its own artwork."], ["Weakness", "Written by AI, so it can be wrong."]],
     "glow": ["190 226 232", "44 124 138", "14 54 66"],
     "kind": "AI-written · In Vietnamese",
     "summary": "An observatory for strange software. AI takes unusual public GitHub repositories apart and explains in Vietnamese how they work, from Windows running inside Android to an LTE network on a single chip.",

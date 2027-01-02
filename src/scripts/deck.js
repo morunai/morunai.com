@@ -1,12 +1,12 @@
-// Projects: on wide screens a row where one card is open and the others are slim strips. Resting on a strip, or
-// pressing it, opens it; the last one stays open. Below that width the cards are a plain swipe row (CSS only).
-// Either way a video only plays while its card is the one being looked at.
+// Projects. Wide screens: a stage where one project fills the whole section and a roster picks who is on it. Below
+// that width the same articles are a plain swipe row (CSS only). A video only plays while its project is looked at.
 const deck = document.querySelector('.work');
 const cards = [...(deck?.querySelectorAll('.proj') ?? [])];
+const picks = [...document.querySelectorAll('.roster button')];
 const wide = matchMedia('(min-width: 981px)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const inView = new Set();
-let near = false, timer = 0;
+let near = false, now = 0, timer = 0;
 
 const sync = () => cards.forEach((c) => {
   const v = c.querySelector('video');
@@ -17,26 +17,31 @@ const sync = () => cards.forEach((c) => {
   v.play().catch(() => {});
 });
 
-const open = (card) => {
-  if (card.classList.contains('open')) return;
-  cards.forEach((c) => c.classList.toggle('open', c === card));
+const pick = (i) => {
+  if (i === now) return;
+  clearTimeout(timer);
+  deck.classList.add('live'); // no entrance before the first choice
+  deck.classList.toggle('back', i < now);
+  cards.forEach((c, n) => { c.classList.toggle('was', n === now); c.classList.toggle('open', n === i); });
+  picks.forEach((b, n) => { b.setAttribute('aria-pressed', String(n === i)); b.style.setProperty('--d', Math.abs(n - i)); });
+  now = i;
+  timer = setTimeout(() => cards.forEach((c) => c.classList.remove('was')), 1000); // the old scene stays under the reveal
   sync();
 };
 
-cards.forEach((card) => {
-  card.addEventListener('pointerenter', (e) => {
-    clearTimeout(timer);
-    if (e.pointerType === 'mouse' && wide.matches) timer = setTimeout(open, 110, card); // passing over is not choosing
-  });
-  card.addEventListener('pointerleave', () => clearTimeout(timer));
-  card.querySelector('.proj-tab').addEventListener('click', (e) => {
-    clearTimeout(timer); open(card);
-    if (e.detail === 0) card.querySelector('.links a').focus({ preventScroll: true }); // from the keyboard: the strip button is gone now
+picks.forEach((b, i) => {
+  b.addEventListener('click', () => pick(i));
+  b.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const to = (i + step + picks.length) % picks.length;
+    picks[to].focus({ preventScroll: true }); pick(to);
   });
 });
 
 if (deck) {
-  new IntersectionObserver((es) => { near = es.at(-1).isIntersecting; sync(); }, { threshold: .2 }).observe(deck);
+  new IntersectionObserver((es) => { near = es.at(-1).isIntersecting; deck.classList.toggle('near', near); sync(); }, { threshold: .15 }).observe(deck);
   const io = new IntersectionObserver((es) => {
     es.forEach((e) => (e.intersectionRatio >= .55 ? inView.add(e.target) : inView.delete(e.target)));
     sync();
