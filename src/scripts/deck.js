@@ -40,6 +40,14 @@ picks.forEach((b, i) => {
   });
 });
 
+// Dotspeed's phone leans towards the pointer.
+const phone = deck?.querySelector('.phone');
+document.querySelector('#work')?.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || !wide.matches || calm.matches || !phone.closest('.open')) return;
+  phone.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+  phone.style.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+}, { passive: true });
+
 if (deck) {
   new IntersectionObserver((es) => { near = es.at(-1).isIntersecting; deck.classList.toggle('near', near); sync(); }, { threshold: .15 }).observe(deck);
   const io = new IntersectionObserver((es) => {

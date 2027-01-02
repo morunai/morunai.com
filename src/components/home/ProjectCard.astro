@@ -1,4 +1,5 @@
 ---
+import Clip from './Clip.astro';
 interface Props {
   project: {
     name: string; key: string; line: string; lead: string; sheet: string[][]; glow: string[]; kind: string; tags: string[];
@@ -20,9 +21,15 @@ const { project: p, n, open = false } = Astro.props;
     {p.key === 'starlight' && <div class="stack">{['bottom', 'middle', 'top'].map((l) => <img class={l} src={`/assets/stage/star-${l}.webp`} alt="" loading="lazy" />)}</div>}
   </div>
   <div class:list={['media', p.media.fit]}>
-    {p.media.type === 'video'
-      ? <video src={p.media.src} poster={p.media.poster} data-start={p.media.start} muted loop playsinline preload="none" aria-label={p.media.label}></video>
-      : <img src={p.media.src} alt={p.media.alt} loading="lazy" />}
+    {p.key === 'dotspeed'
+      ? <div class="phone">
+          {Array.from({ length: 15 }, (_, i) => <i class="slab" style={`--z: ${i}`}></i>)}
+          <i class="key k1"></i><i class="key k2"></i><i class="key k3"></i>
+          <i class="front"></i>
+          <Clip m={p.media} />
+          <i class="sheen"></i>
+        </div>
+      : p.media.type === 'video' ? <Clip m={p.media} /> : <img src={p.media.src} alt={p.media.alt} loading="lazy" />}
   </div>
   <div class="body">
     <div class="about">

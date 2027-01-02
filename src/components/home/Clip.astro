@@ -1,0 +1,4 @@
+---
+const { m } = Astro.props;
+---
+<video src={m.src} poster={m.poster} data-start={m.start} muted loop playsinline preload="none" aria-label={m.label}></video>
