@@ -41,10 +41,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="head reveal">
         <span class="label"><b>01</b> · Projects</span>
         <h2>Selected projects.</h2>
-        <p>Browser tooling for AI agents, a native Mac app for Claude Code, a tool for reviewing LLM decisions, an iPhone speedometer, one stupid question taken very seriously, and an observatory for strange software. Source code is linked where it is public.</p>
+        <p><em>Things I wanted to exist.</em></p>
       </div>
       <div class="work">
-        {projects.map((p, i) => <ProjectCard project={p} open={i === 0} />)}
+        {projects.map((p, i) => <ProjectCard project={p} n={i + 1} open={i === 0} />)}
       </div>
       <div class="roster" role="group" aria-label="Choose a project">
         {projects.map((p, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`p-${p.key}`} aria-label={p.name} style={`--c1: ${p.glow[0]}; --n: ${i}; --d: ${i}`}><span class="face"><img src={`/assets/stage/tile-${p.key}.webp`} alt="" loading="lazy" /></span><b>{p.name}</b></button>)}

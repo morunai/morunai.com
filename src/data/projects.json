@@ -2,107 +2,77 @@
   {
     "name": "Overtake",
     "key": "overtake",
-    "line": "Runs AI agents inside the Chrome you already use.",
-    "sheet": [["Skill", "Take over an agent's window, then hand control back."], ["Passive", "Each agent gets its own windows, with your existing logins."], ["Weakness", "Chrome only."]],
+    "line": "One browser. Two drivers.",
+    "lead": "Give your AI the wheel. Take it back whenever you want.",
+    "sheet": [["Skill", "Take control. Give it back."], ["Passive", "Your browser. Your sessions. Already logged in."], ["Weakness", "Chrome or nothing."]],
     "glow": ["255 150 130", "206 44 40", "140 30 36"],
     "kind": "Open source · Browser tooling",
-    "summary": "Workspaces for AI agents in your existing Chrome browser, with a Chrome MV3 extension, local broker, and MCP server.",
-    "points": [
-      "Agents use separate Chrome windows with your existing logins.",
-      "Take control of an agent's window, then return control when ready.",
-      "Writes repro reports and captioned recordings while an agent reproduces a bug."
-    ],
     "tags": ["TypeScript", "Chrome MV3", "MCP", "Local broker"],
     "media": { "type": "video", "fit": "fit", "src": "/assets/overtake.mp4", "poster": "/assets/overtake-poster.jpg", "start": 3, "label": "Agents work in their own Chrome windows; a person takes over one of them and gives control back" },
     "links": [
       { "label": "Visit Overtake", "href": "https://overtake.morunai.com" },
-      { "label": "View on GitHub", "href": "https://github.com/morunai/overtake" }
+      { "label": "Source code", "href": "https://github.com/morunai/overtake" }
     ]
   },
   {
     "name": "Undercut",
     "key": "undercut",
-    "line": "A native Mac home for the real Claude Code CLI.",
-    "sheet": [["Skill", "Quit, crash or update the app. Every thread is still there."], ["Passive", "Threads name themselves and hand each other work."], ["Weakness", "Unofficial, and not affiliated with Anthropic."]],
+    "line": "Too many agents. Not enough hands.",
+    "lead": "Every Claude Code session under one roof. The roof can crash.",
+    "sheet": [["Skill", "Crash the app. Keep every thread."], ["Passive", "Threads name themselves and pass work along."], ["Weakness", "Not official. Not even a little."]],
     "glow": ["255 206 170", "214 116 78", "96 134 74"],
     "kind": "Native Mac app · Claude Code",
-    "summary": "A native Mac home for the real Claude Code CLI. Sessions live in a private tmux server, so closing or crashing a window never kills them. A personal tool, unofficial and not affiliated with Anthropic.",
-    "points": [
-      "Quit, crash or update the app and every thread is still there: a launchd daemon keeps the tmux sessions alive.",
-      "Shows the untouched Claude Code TUI, so every flag, slash command, hook and plugin works as it does in a terminal.",
-      "Threads name themselves and can hand work to each other through a small MCP server."
-    ],
     "tags": ["Swift", "SwiftUI", "tmux", "MCP"],
     "media": { "type": "image", "fit": "left", "src": "/assets/undercut.webp", "alt": "Undercut's main window: a sidebar of projects and threads, and a tab where Claude Code edits a file and runs tests" },
     "links": [
       { "label": "Visit Undercut", "href": "https://undercut.morunai.com" },
-      { "label": "View on GitHub", "href": "https://github.com/morunai/undercut" }
+      { "label": "Source code", "href": "https://github.com/morunai/undercut" }
     ]
   },
   {
     "name": "Reasoning Tribunal",
     "key": "tribunal",
-    "line": "Evidence integrity over model agreement.",
-    "sheet": [["Skill", "Shows what each answer rests on, and replays the proof."], ["Passive", "Immune to majority vote."], ["Weakness", "Sometimes the verdict is inconclusive. That counts."]],
+    "line": "Put intelligence on trial.",
+    "lead": "Every model sounds right. Ask what the answer rests on.",
+    "sheet": [["Skill", "Check the math. Replay the proof."], ["Passive", "Immune to majority vote."], ["Weakness", "Sometimes the verdict is no verdict."]],
     "glow": ["214 224 240", "98 112 140", "52 60 82"],
     "kind": "Python · Decision review",
-    "summary": "Evidence integrity over model agreement. When several LLMs give different, equally convincing answers, it does not pick a winner: it shows what each answer rests on, with deterministic arithmetic and replay verification.",
-    "points": [
-      "Uses deterministic arithmetic in decision review.",
-      "Never decides by majority vote; an inconclusive result is a valid result.",
-      "Runs a local-first offline demo with no API key."
-    ],
     "tags": ["Python", "Offline demo", "Multi-LLM", "Replay verification"],
     "media": { "type": "image", "fit": "scene", "src": "/assets/tribunal-scene.webp", "alt": "A man seen from behind faces a broken glass wall; dashed outlines mark where the shooter and the victim stood in the corridor" },
-    "links": [{ "label": "Visit Reasoning Tribunal", "href": "https://tribunal.morunai.com" }, { "label": "View on GitHub", "href": "https://github.com/morunai/reasoning-tribunal" }]
+    "links": [{ "label": "Visit Reasoning Tribunal", "href": "https://tribunal.morunai.com" }, { "label": "Source code", "href": "https://github.com/morunai/reasoning-tribunal" }]
   },
   {
     "name": "Dotspeed",
     "key": "dotspeed",
-    "line": "An iPhone speedometer made of about 1,000 dots.",
-    "sheet": [["Skill", "Fuses GPS with a 100 Hz accelerometer."], ["Passive", "Finds the car's forward axis on its own."], ["Weakness", "Standing still."]],
+    "line": "Speed, stripped to its dots.",
+    "lead": "About 1,000 of them. They pulse faster when you do.",
+    "sheet": [["Skill", "Feels the pedal before GPS does."], ["Passive", "Mount the phone any way you like."], ["Weakness", "Standing still."]],
     "glow": ["255 214 120", "212 132 20", "150 78 10"],
     "kind": "iPhone speedometer · SwiftUI",
-    "summary": "An iPhone speedometer that fuses GPS and the accelerometer with a Kalman filter, shown inside a dot-matrix funnel that pulses faster as you accelerate.",
-    "points": [
-      "The 100 Hz accelerometer predicts speed between GPS fixes, so the reading reacts as soon as you accelerate.",
-      "Learns the car's forward axis on its own, however the phone is mounted.",
-      "Draws about 1,000 dots with Canvas in roughly 16 fill calls per frame."
-    ],
     "tags": ["Swift", "SwiftUI", "Core Motion", "Kalman filter"],
     "media": { "type": "video", "fit": "ds", "src": "/assets/dotspeed.mp4", "poster": "/assets/dotspeed-poster.jpg", "label": "Dotspeed accelerating from 0 to 200 km/h in landscape" },
-    "links": [{ "label": "View on GitHub", "href": "https://github.com/morunai/dotspeed" }]
+    "links": [{ "label": "Source code", "href": "https://github.com/morunai/dotspeed" }]
   },
   {
     "name": "Questionable",
     "key": "questionable",
-    "line": "Takes stupid questions unnecessarily seriously.",
-    "sheet": [["Skill", "Turned $200 of subscriptions into $7,315 of tokens, at API prices."], ["Passive", "Counted 14.2B tokens across 596 sessions."], ["Weakness", "Sample size: 1."]],
+    "line": "One stupid question. Taken very seriously.",
+    "lead": "Real logs. One machine. No good reason.",
+    "sheet": [["Skill", "Turned $200 into $7,315 of tokens, at API prices."], ["Passive", "14.2 billion tokens, counted."], ["Weakness", "Sample size: 1."]],
     "glow": ["255 171 140", "214 78 48", "104 34 58"],
     "kind": "Independent research · N = 1",
-    "summary": "Taking stupid questions unnecessarily seriously. No. 01: how much AI can $100 burn? An investigation into subscription economics, based on the real logs of one machine.",
-    "points": [
-      "Paid $200 in subscriptions, used $7,315 worth of tokens at API prices.",
-      "Counts 14.2B tokens across 596 sessions, about 97% of them cached.",
-      "Financial consequences: mostly hypothetical."
-    ],
     "tags": ["WebGL", "Real logs", "English", "Tiếng Việt"],
     "media": { "type": "image", "fit": "ask", "src": "/assets/questionable.webp", "alt": "The question How much AI can $100 burn? over a dark blue background that catches fire at the bottom" },
-    "links": [{ "label": "Visit Questionable", "href": "https://questionable.morunai.com" }, { "label": "View on GitHub", "href": "https://github.com/morunai/questionable" }]
+    "links": [{ "label": "Visit Questionable", "href": "https://questionable.morunai.com" }, { "label": "Source code", "href": "https://github.com/morunai/questionable" }]
   },
   {
     "name": "Starlight",
     "key": "starlight",
     "line": "An observatory for strange software.",
-    "sheet": [["Skill", "AI takes odd GitHub repositories apart and explains them in Vietnamese."], ["Passive", "Gives every front-page story its own artwork."], ["Weakness", "Written by AI, so it can be wrong."]],
+    "lead": "AI takes odd GitHub repos apart, in Vietnamese.",
+    "sheet": [["Skill", "Reads the source so you don't have to."], ["Passive", "Every front-page story gets its own art."], ["Weakness", "Written by AI. Sometimes wrong."]],
     "glow": ["190 226 232", "44 124 138", "14 54 66"],
     "kind": "AI-written · In Vietnamese",
-    "summary": "An observatory for strange software. AI takes unusual public GitHub repositories apart and explains in Vietnamese how they work, from Windows running inside Android to an LTE network on a single chip.",
-    "points": [
-      "Articles are written by AI and can be wrong, so each one links to the repository it describes.",
-      "Every story on the front page gets its own artwork.",
-      "Save articles in your browser, with no account."
-    ],
     "tags": ["AI-written", "React", "RSS", "Tiếng Việt"],
     "media": { "type": "image", "fit": "star", "src": "/assets/starlight.webp", "alt": "Three glowing layers float in a starry sky: glass Windows tiles on top, a dark chip in the middle, and a green Android circuit board below" },
     "links": [{ "label": "Visit Starlight", "href": "https://starlight.morunai.com" }]

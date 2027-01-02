@@ -1,16 +1,17 @@
 ---
 interface Props {
   project: {
-    name: string; key: string; line: string; sheet: string[][]; glow: string[]; kind: string; summary: string; points: string[]; tags: string[];
+    name: string; key: string; line: string; lead: string; sheet: string[][]; glow: string[]; kind: string; tags: string[];
     media: { type: string; src: string; fit?: string; poster?: string; start?: number; label?: string; alt?: string };
     links: { label: string; href: string }[];
   };
+  n: number;
   open?: boolean;
 }
-const { project: p, open = false } = Astro.props;
+const { project: p, n, open = false } = Astro.props;
 ---
 {/* One project, two layouts (home.css): a card in a swipe row, or a full scene on the stage of wide screens.
-    .set, .line and .sheet belong to the stage; summary, points and tags to the card. */}
+    .set belongs to the stage, tags to the card. */}
 <article id={`p-${p.key}`} class:list={['proj', p.key, { open }, 'lit spot reveal']} style={`--c1: ${p.glow[0]}; --c2: ${p.glow[1]}; --c3: ${p.glow[2]}`}>
   <div class="set" aria-hidden="true">
     {p.key === 'overtake' && <><i class="win far"></i><i class="win mid"></i></>}
@@ -25,15 +26,14 @@ const { project: p, open = false } = Astro.props;
   </div>
   <div class="body">
     <div class="about">
-      <span class="kind">{p.kind}</span>
+      <span class="kind">{String(n).padStart(2, '0')} / {p.kind}</span>
       <h3>{p.name.split(' ').map((w) => <><span class="word"><span>{w}</span></span>{' '}</>)}</h3>
       <p class="line">{p.line}</p>
-      <p class="summary">{p.summary}</p>
+      <p class="lead">{p.lead}</p>
     </div>
-    <ul>{p.points.map((t) => <li>{t}</li>)}</ul>
     <dl class="sheet">{p.sheet.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     <div class="foot">
-      <div class="links">{p.links.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={l.href}>{l.label}</a>)}</div>
+      <div class="links">{p.links.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={l.href} aria-label={l.label === 'Source code' ? `Source code of ${p.name}` : undefined}>{l.label}{l.label.startsWith('Visit') && <span aria-hidden="true">↗</span>}</a>)}</div>
       <div class="tags">{p.tags.map((t) => <span>{t}</span>)}</div>
     </div>
   </div>
